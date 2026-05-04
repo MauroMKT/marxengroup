@@ -1,0 +1,96 @@
+{
+  "theme": "dark",
+  "archetype": "5 (Jewel & Luxury)",
+  "colors": {
+    "background": {
+      "primary": "#0A1F44",
+      "secondary": "#081630",
+      "surface": "#122854",
+      "glass": "rgba(255, 255, 255, 0.03)"
+    },
+    "text": {
+      "primary": "#FFFFFF",
+      "secondary": "#E2E4E9",
+      "muted": "#A0AABF",
+      "accent": "#C0C0C0"
+    },
+    "border": {
+      "subtle": "rgba(255, 255, 255, 0.1)",
+      "strong": "rgba(192, 192, 192, 0.4)"
+    },
+    "brand": {
+      "navy": "#0B1E3F",
+      "silver": "#C0C0C0",
+      "chrome_gradient": "linear-gradient(135deg, #FFFFFF 0%, #C0C0C0 50%, #8A8D91 100%)"
+    }
+  },
+  "typography": {
+    "fonts": {
+      "heading": "Playfair Display, serif",
+      "body": "Manrope, sans-serif"
+    },
+    "scales": {
+      "h1": "text-5xl md:text-6xl tracking-tighter leading-tight",
+      "h2": "text-4xl md:text-5xl tracking-tight leading-tight",
+      "h3": "text-2xl md:text-3xl tracking-tight",
+      "body_lg": "text-lg leading-relaxed",
+      "body": "text-base leading-relaxed"
+    }
+  },
+  "layout": {
+    "spacing": "Generous spacing philosophy (p-12 to p-24 for sections)",
+    "container": "max-w-7xl mx-auto px-6",
+    "grid": "Bento Grid Protocol Mode A (Tetris Grid) for Marketing/Case Studies. Wide gaps (gap-8 to gap-12)."
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-white text-[#0B1E3F] rounded-none px-8 py-4 font-semibold hover:bg-[#C0C0C0] transition-colors",
+      "secondary": "bg-transparent border border-white/20 text-white rounded-none px-8 py-4 hover:bg-white/5 backdrop-blur-md transition-all"
+    },
+    "cards": {
+      "glass": "bg-white/5 backdrop-blur-xl border border-white/10 rounded-none p-8 shadow-[0_8px_32px_rgba(0,0,0,0.2)]",
+      "solid": "bg-[#081630] border border-white/10 rounded-none p-8 hover:-translate-y-1 transition-transform"
+    },
+    "header": {
+      "style": "fixed w-full z-50 bg-[#0A1F44]/80 backdrop-blur-xl border-b border-white/10"
+    }
+  },
+  "media": {
+    "logos": {
+      "primary": "https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png"
+    },
+    "images": {
+      "hero": {
+        "abstract_growth": "https://static.prod-images.emergentagent.com/jobs/ad6efc3b-d3b6-480c-9493-bf203d365a7b/images/71b163d5a29f06e4d72e408a1ce8419104217b272580b879c3cfa8fafc2c4d87.png",
+        "global_network": "https://static.prod-images.emergentagent.com/jobs/ad6efc3b-d3b6-480c-9493-bf203d365a7b/images/d7a79957d6e9267b19631b9ceb995f77dd514cc04286cf69bbdeb6d3824f98a8.png"
+      },
+      "services": {
+        "marketing": "https://images.unsplash.com/photo-1763739530672-4aadafbd81ff?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxjb3Jwb3JhdGUlMjBidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzc3OTEyMTc3fDA&ixlib=rb-4.1.0&q=85",
+        "business_dev": "https://images.unsplash.com/photo-1758518727343-e578b7795ad5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxjb3Jwb3JhdGUlMjBidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzc3OTEyMTc3fDA&ixlib=rb-4.1.0&q=85",
+        "real_estate": "https://images.unsplash.com/photo-1761706885595-02fdd9fe91bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBnbGFzcyUyMGFyY2hpdGVjdHVyZSUyMHN1bnNldHxlbnwwfHx8fDE3Nzc5MTIxNzZ8MA&ixlib=rb-4.1.0&q=85"
+      },
+      "case_studies": {
+        "new_york": "https://images.pexels.com/photos/33619969/pexels-photo-33619969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+        "tbilisi": "https://images.unsplash.com/photo-1673200123361-0b51f215410a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHx0YmlsaXNpJTIwZ2VvcmdpYSUyMHNreWxpbmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
+        "frankfurt": "https://images.unsplash.com/photo-1607879344639-d5f8dec22a60?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxmcmFua2Z1cnQlMjBza3lsaW5lfGVufDB8fHx8MTc3NzkxMjE3Nnww&ixlib=rb-4.1.0&q=85",
+        "rome": "https://images.unsplash.com/photo-1603475845559-7f45802958db?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxyb21lJTIwaXRhbHklMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
+        "buenos_aires": "https://images.unsplash.com/photo-1611865422861-391cf5f3ba49?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxidWVub3MlMjBhaXJlcyUyMHNreWxpbmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
+        "madrid": "https://images.unsplash.com/photo-1682282910440-0e054ff0dce5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxtYWRyaWQlMjBzcGFpbiUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3Nzc5MTIxODh8MA&ixlib=rb-4.1.0&q=85",
+        "lima": "https://images.unsplash.com/photo-1730063527029-74df8363fd76?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwNTYxODF8MHwxfHNlYXJjaHwyfHxsaW1hJTIwcGVydSUyMGNpdHl8ZW58MHx8fHwxNzc3OTEyMTg5fDA&ixlib=rb-4.1.0&q=85"
+      }
+    }
+  },
+  "instructions_to_main_agent": [
+    "Build the UI strictly using React (.js files, NOT .tsx) and Tailwind CSS with Shadcn components where necessary.",
+    "Brand colors are deep navy (#0A1F44) and metallic silver. Never use purple or teal gradients. Backgrounds should be primarily #0A1F44 or #081630.",
+    "Implement the 'Crystal Glass' variant for the sticky multilingual header (bg-[#0A1F44]/80, backdrop-blur-xl, border-b border-white/10).",
+    "Typography MUST NOT use Inter or Roboto. Use 'Playfair Display' for high-end headings and 'Manrope' for body/UI text.",
+    "Every key interaction element (buttons, form inputs, language switcher) MUST include a 'data-testid' attribute (e.g., data-testid='language-switcher-button').",
+    "Hero section must overlay text on the provided abstract_growth or global_network images using bg-black/40 or bg-[#0A1F44]/40 overlay so text is readable.",
+    "Implement the language translation system. The prompt requires English, Italian, Spanish, French, German, Russian, Chinese, Arabic, Portuguese. Make sure the dropdown is beautifully styled with glassmorphism.",
+    "Layouts should be spacious (p-12, p-16, p-24) to create a premium, editorial feel.",
+    "For case studies, implement a Bento Grid layout. The 15 case studies (5 per category) should use the provided city skylines.",
+    "Forms must use Shadcn components customized to match the brand (no Vercel look). Input backgrounds should be bg-white/5 with border-white/20.",
+    "Animations: Use framer-motion for smooth entrance transitions, staggering lists, and subtle hover lifts (-translate-y-1). Avoid bouncy or overly fast animations; keep it cinematic and smooth."
+  ]
+}
