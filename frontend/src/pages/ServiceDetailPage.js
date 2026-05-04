@@ -105,6 +105,92 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
+      {/* TECH STACK — only on marketing-digital */}
+      {macro.slug === 'marketing-digital' && (
+        <section className="relative mt-28 lg:mt-36">
+          <div className="container-prose">
+            <Reveal>
+              <span className="eyebrow">{locale === 'it' ? 'Stack tecnologico' : 'Tech stack'}</span>
+            </Reveal>
+            <Reveal delay={120}>
+              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-6 mb-3 max-w-3xl tracking-tight">
+                {locale === 'it'
+                  ? 'Lavoriamo con CMS o codice proprietario.'
+                  : 'We work with CMS or proprietary code.'}
+              </h2>
+            </Reveal>
+            <Reveal delay={200}>
+              <p className="max-w-2xl text-chrome-100 text-lg leading-relaxed mb-12">
+                {locale === 'it'
+                  ? 'La scelta dipende dai tuoi obiettivi: time-to-market, customizzazione, performance, governance del prodotto. Ti guidiamo nella decisione e poi costruiamo.'
+                  : 'The choice depends on your goals: time-to-market, customization, performance, product governance. We guide the decision and then build.'}
+              </p>
+            </Reveal>
+
+            <div className="grid md:grid-cols-2 gap-6">
+              <Reveal>
+                <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
+                  <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
+                    {locale === 'it' ? 'Piattaforme CMS' : 'CMS Platforms'}
+                  </span>
+                  <h3 className="font-display text-2xl text-white mt-4 mb-5 leading-tight">
+                    {locale === 'it'
+                      ? 'Velocità di delivery, governance editoriale'
+                      : 'Delivery speed, editorial governance'}
+                  </h3>
+                  <div className="flex flex-wrap gap-2.5">
+                    {['WordPress', 'Shopify', 'Webflow', 'Sanity', 'Contentful', 'Storyblok', 'Drupal'].map(
+                      (tech) => (
+                        <span
+                          key={tech}
+                          className="text-[0.72rem] tracking-[0.18em] uppercase text-chrome-100 border border-chrome-200/30 px-3 py-1.5 font-semibold"
+                        >
+                          {tech}
+                        </span>
+                      )
+                    )}
+                  </div>
+                </div>
+              </Reveal>
+
+              <Reveal delay={120}>
+                <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
+                  <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
+                    {locale === 'it' ? 'Codice proprietario' : 'Proprietary code'}
+                  </span>
+                  <h3 className="font-display text-2xl text-white mt-4 mb-5 leading-tight">
+                    {locale === 'it'
+                      ? 'Esperienze uniche, performance estrema'
+                      : 'Unique experiences, extreme performance'}
+                  </h3>
+                  <div className="flex flex-wrap gap-2.5">
+                    {[
+                      'React',
+                      'Next.js',
+                      'Astro',
+                      'Node.js',
+                      'Python',
+                      'PostgreSQL',
+                      'MongoDB',
+                      'Stripe',
+                      'Commercetools',
+                      'Saleor',
+                    ].map((tech) => (
+                      <span
+                        key={tech}
+                        className="text-[0.72rem] tracking-[0.18em] uppercase text-chrome-100 border border-chrome-200/30 px-3 py-1.5 font-semibold"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </Reveal>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* RELATED CASES */}
       {cases.length > 0 && (
         <section className="relative mt-28 lg:mt-36">

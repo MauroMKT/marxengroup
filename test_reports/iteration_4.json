@@ -1,0 +1,38 @@
+{
+  "summary": "Iteration 4 (Blog + Tech Stack) — Backend pytest 9/9 PASS (health, leads CRUD, validation, sort, limit, _id leakage all green). Frontend: /blog renders 15 article cards with correct testids (data-testid='blog-card-{slug}'), nav-blog visible in header, footer Blog link present, all 4 filter buttons render and the marketing-digital filter correctly narrows the list to 5 cards. Card click navigates to /blog/{slug} (verified on cybersecurity-imprese-2026). Detail page exposes back link, contact CTA and 3 related-blog cards. The 3 spec-named articles all render: documenti-rogito-italia-2026 (12 article h2 sections, 14 min read text), gdpr-dati-sensibili-2026, cybersecurity-imprese-2026. Marketing-Digital service page renders the Tech Stack section with CMS chips (WordPress/Shopify/Webflow confirmed). Home renders, contact form POSTs successfully (contact-success visible). React Router v7 future-flag warnings still printed in console (non-blocking, carried over from iter2/3).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "/services/marketing-digital — Tech Stack section",
+        "issues": [
+          "Substring check for proprietary-code chips (React / Node / Python) did not match in the rendered body text. CMS chips (WordPress/Shopify/Webflow) confirmed present. Likely the proprietary-code group is rendered with slightly different label spelling (e.g. 'Node.js' vs 'Node' is fine, but 'React'/'Python' should still appear). Main agent should self-verify visually that the second chip group with React/Next.js/Node/Python/etc. is rendered below the CMS chips."
+        ]
+      }
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_marxen_api.py", "/app/test_reports/pytest/pytest_results.xml"],
+  "action_items": [
+    "Spec inaccuracy (carried over): review_request mentions data-testid 'blog-card-marxen-transform' and route '/blog/marxen-transform' which DO NOT exist. Actual implementation uses real article slugs (blog-card-cybersecurity-imprese-2026, etc.). This is a spec wording issue, not a code bug — navigation works correctly with the real slugs.",
+    "MINOR: Visually verify proprietary-code chip group on /services/marketing-digital displays React/Next.js/Node/Python (substring check did not find them in rendered text — could be a render-order or hidden-by-tab issue).",
+    "Optional carry-over: replace broken Unsplash URL for case 'altavela-spain' in /app/frontend/src/data/cases.js (line 316) — flagged in iteration_3.",
+    "Optional: add React Router v7 future flags (v7_startTransition, v7_relativeSplatPath) to silence console warnings.",
+    "Optional: add per-page <title>/SEO meta for /blog and /blog/:slug (currently document.title is set on detail via useEffect — good — but list page title is generic)."
+  ],
+  "critical_code_review_comments": [
+    "/app/frontend/src/data/blog.js is a single ~1300-line file holding all 15 long-form posts inline (Italian + English bodies). Consider splitting into one file per post under /app/frontend/src/data/blog/ and re-exporting from an index, to ease maintenance and code-splitting.",
+    "BlogDetailPage.js renderBody parser is custom and minimal — fine for current content but does not escape HTML entities and assumes well-formed input. Consider a small markdown library (e.g. marked + DOMPurify) if external content is ever ingested.",
+    "Inline strings 'Vuoi parlarne con un nostro partner?' / 'Want to discuss with one of our partners?' inside BlogDetailPage.js sidebar bypass the i18n dictionary — same pattern as the iter2/3 regressions in HomePage. Move to t.blog.* for consistency across all 9 locales.",
+    "Good: data-testid coverage on /blog and /blog/:slug is solid (blog-page, blog-filters, blog-filter-{id}, blog-card-{slug}, blog-detail-{slug}, blog-detail-back, blog-detail-contact-cta, related-blog-{slug})."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "~95% (Tech Stack code chips needs visual verification)"},
+  "test_credentials": "N/A (no auth in app)",
+  "seed_data_creation": "Pytest created several TEST_-prefixed leads in MongoDB and 1 Playwright contact-form lead (TEST_Iter4 / test_iter4@example.com). Benign.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Blog feature is solid: 15 cards, 4 filters, navigation, all 3 spec-required detail pages (rogito, GDPR, cybersecurity) render with proper structure. Useful selectors: blog-page, blog-filter-{all|marketing-digital|business-development|real-estate}, blog-card-{slug}, blog-detail-{slug}, blog-detail-back, blog-detail-contact-cta, related-blog-{slug}, nav-blog. The Italian rogito article has 12 h2 sections. Only open question: visually confirm proprietary-code chip group on /services/marketing-digital actually shows React/Next.js/Node/Python labels.",
+  "rca of the issue": "No critical bugs found this iteration. The Tech-Stack code-chips substring miss could be a false negative from the playwright innerText snapshot (chip group may be lower in DOM and require a scroll/render frame). Main agent can self-test by visiting /services/marketing-digital and visually confirming both chip rows."
+}

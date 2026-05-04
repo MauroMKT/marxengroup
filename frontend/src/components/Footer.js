@@ -56,6 +56,9 @@ export default function Footer() {
               <Link to="/case-studies" className="hover:text-white">{t.nav.cases}</Link>
             </li>
             <li>
+              <Link to="/blog" className="hover:text-white">{t.nav.blog}</Link>
+            </li>
+            <li>
               <Link to="/about" className="hover:text-white">{t.nav.about}</Link>
             </li>
             <li>

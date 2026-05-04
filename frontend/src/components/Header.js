@@ -30,6 +30,7 @@ export default function Header() {
     { to: '/', label: t.nav.home, end: true, testid: 'nav-home' },
     { to: '/services', label: t.nav.services, testid: 'nav-services' },
     { to: '/case-studies', label: t.nav.cases, testid: 'nav-cases' },
+    { to: '/blog', label: t.nav.blog, testid: 'nav-blog' },
     { to: '/about', label: t.nav.about, testid: 'nav-about' },
     { to: '/contact', label: t.nav.contact, testid: 'nav-contact' },
   ];
