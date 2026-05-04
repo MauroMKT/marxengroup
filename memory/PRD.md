@@ -38,7 +38,9 @@ Costruisci un sito web ed app mobile per Marxen Group, startup internazionale ch
 - ✅ 15 case studies covering USA, Peru, Italy, Spain, Georgia, Germany, Argentina with KPIs and city imagery.
 - ✅ Contact form with axios → backend, success/error states, locale-aware payload.
 - ✅ Brand-aligned design (logo loaded from emergent assets, navy 800 background, silver/chrome accents).
-- ✅ Tested end-to-end: 100% backend, 100% frontend (testing agent iteration_1).
+- ✅ **Iteration 2 — Premium graphic redesign**: dramatic Toronto skyline hero, massive Playfair display H1 (clamp 2.8–6.8rem) with chrome shimmer animation, animated count-up metrics, scrolling cities marquee, 4-step Method section, manifesto Quote section, corner-chrome + card-lift hover on cards, decorative deco-numbers (01/02/03/04), stronger header with logo + MARXEN/GROUP wordmark, gradient CTA strip with chrome glow.
+- ✅ Reveal animations refactored to pure CSS (animation-fill-mode: both) — no JS state race, content always renders.
+- ✅ Tested end-to-end: 100% backend, 100% frontend (testing agent iteration_1 + iteration_2). No regressions.
 
 ## Backlog (P1)
 - [ ] Full native translations for FR, DE, ES, PT, RU, ZH, AR (currently shorter / partial fallbacks).
