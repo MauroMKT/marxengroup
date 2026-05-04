@@ -313,7 +313,7 @@ export const CASE_STUDIES = [
     sector: { it: 'CleanTech', en: 'CleanTech' },
     client: 'AltaVela Energía',
     image:
-      'https://images.unsplash.com/photo-1558102822-da570eb113c1?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Strutturazione di un round growth da €24M',
       en: 'Structuring a €24M growth round',
