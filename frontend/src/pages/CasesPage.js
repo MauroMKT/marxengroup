@@ -42,10 +42,10 @@ export default function CasesPage() {
                 type="button"
                 onClick={() => setFilter(f.id)}
                 data-testid={`cases-filter-${f.id}`}
-                className={`px-5 py-2.5 text-xs uppercase tracking-[0.22em] border transition-colors ${
+                className={`px-6 py-3 text-[0.7rem] uppercase tracking-[0.28em] font-semibold border transition-all ${
                   filter === f.id
-                    ? 'border-white bg-white text-navy-800'
-                    : 'border-white/15 text-chrome-100 hover:border-white/40'
+                    ? 'border-white bg-white text-navy-800 shadow-[0_8px_30px_-12px_rgba(192,192,192,0.4)]'
+                    : 'border-chrome-200/30 text-chrome-100 hover:border-chrome-200/70 hover:text-white'
                 }`}
               >
                 {f.label}
@@ -79,20 +79,23 @@ export default function CasesPage() {
               <Reveal key={c.slug} delay={(i % 6) * 100} className={span}>
                 <Link
                   to={`/case-studies/${c.slug}`}
-                  className="group block relative overflow-hidden bg-navy-900 border border-white/10 hover:border-white/30 transition-colors h-full"
+                  className="group corner-chrome card-lift block relative overflow-hidden bg-navy-900 border border-white/10 h-full"
                   data-testid={`case-card-${c.slug}`}
                 >
-                  <div className={`overflow-hidden ${big ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
+                  <div className={`overflow-hidden relative ${big ? 'aspect-[16/9]' : 'aspect-[4/3]'}`}>
                     <img
                       src={c.image}
                       alt=""
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
+                      className="w-full h-full object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/20 to-transparent" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-navy-900/95 via-navy-900/30 to-transparent" />
+                    <span className="absolute top-5 left-5 px-3 py-1.5 text-[0.65rem] tracking-[0.3em] uppercase border border-chrome-200/60 text-chrome-100 font-semibold backdrop-blur-md bg-navy-900/40">
+                      {c.country}
+                    </span>
                   </div>
                   <div className="p-7 lg:p-9">
-                    <div className="flex items-center gap-3 text-chrome-200 text-xs uppercase tracking-[0.28em] mb-4">
+                    <div className="flex items-center gap-3 text-chrome-200 text-[0.7rem] uppercase tracking-[0.3em] mb-4 font-semibold">
                       <MapPin className="w-3.5 h-3.5" />
                       <span>{c.city}</span>
                       <span className="opacity-50">·</span>
@@ -100,13 +103,13 @@ export default function CasesPage() {
                       <span className="opacity-50">·</span>
                       <span>{c.year}</span>
                     </div>
-                    <h3 className={`font-display text-white leading-tight mb-3 ${big ? 'text-3xl md:text-4xl' : 'text-2xl'}`}>
+                    <h3 className={`font-display text-white leading-[1.1] mb-3 ${big ? 'text-3xl md:text-[2.4rem]' : 'text-2xl'}`}>
                       {localized(c.title, locale)}
                     </h3>
                     <p className="text-chrome-100 leading-relaxed line-clamp-3">
                       {localized(c.summary, locale)}
                     </p>
-                    <div className="mt-6 inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.22em]">
+                    <div className="mt-6 inline-flex items-center gap-2 text-chrome-100 text-xs uppercase tracking-[0.28em] font-semibold">
                       {t.cta.learn_more}
                       <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                     </div>

@@ -39,8 +39,8 @@ export default function Header() {
       data-testid="site-header"
       className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
         scrolled
-          ? 'bg-navy-800/80 backdrop-blur-xl border-b border-white/10'
-          : 'bg-transparent'
+          ? 'bg-navy-900/85 backdrop-blur-2xl border-b border-chrome-200/15'
+          : 'bg-gradient-to-b from-navy-950/40 to-transparent'
       }`}
     >
       <div className="container-prose flex items-center justify-between h-20 lg:h-24">
@@ -48,11 +48,16 @@ export default function Header() {
           <img
             src={LOGO_URL}
             alt="Marxen Group"
-            className="h-9 lg:h-11 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.03]"
+            className="h-10 lg:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]"
           />
-          <span className="hidden sm:inline-block text-chrome-100 text-xs tracking-[0.32em] uppercase">
-            Marxen Group
-          </span>
+          <div className="hidden sm:flex flex-col leading-none">
+            <span className="text-white text-sm font-semibold tracking-[0.32em] uppercase">
+              Marxen
+            </span>
+            <span className="text-chrome-200 text-[0.6rem] tracking-[0.4em] uppercase mt-1">
+              Group
+            </span>
+          </div>
         </Link>
 
         <nav className="hidden lg:flex items-center gap-9" data-testid="primary-nav">

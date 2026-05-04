@@ -1,0 +1,35 @@
+{
+  "summary": "Iteration 2 smoke test (graphic redesign). Backend pytest 9/9 PASS (health, leads CRUD, validation, sort, limit). Frontend regression: hero (title + CTAs + count-up metrics 7/3/9), all redesigned sections (manifesto, services, method, quote, featured-cases, cta-strip) render and visible — Reveal CSS-only animation does not hide content. Macro service cards now expose data-testid='macro-card-{slug}' (marketing-digital, business-development, real-estate) and navigate correctly to /services/{slug}. Language switch EN↔IT updates hero (EN: 'Strategy from your side.' → IT: 'Strategia dalla tua parte.'). Routes /services, /case-studies, /about, /contact all load. /case-studies shows 15 cards, real-estate filter narrows to 5, card click opens detail. Contact form POSTs to /api/leads and shows success state. Mobile menu opens at 390x844.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_marxen_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "Optional: React Router v7 future flag warnings appear in console (v7_startTransition, v7_relativeSplatPath). Non-blocking, but adding the future flags now will silence warnings and ease v7 migration.",
+    "Optional: page <title> is identical ('Marxen Group — Strategy from your side') across /services, /case-studies, /about, /contact. For SEO/UX consider per-route titles (react-helmet or document.title in each page)."
+  ],
+  "critical_code_review_comments": [
+    "Reveal.js refactor to pure CSS (animation-fill-mode: both, animationDelay) is correct — eliminates the prior race where hidden state could persist. Verified all reveal-wrapped sections render visible.",
+    "CountUp uses IntersectionObserver with threshold 0.4 and once-only flag — solid implementation, no leaks (obs.disconnect() in cleanup).",
+    "HomePage.js has good data-testid coverage for new sections (manifesto-section, services-overview, method-section, featured-cases, home-cta-strip, hero-metric-0/1/2, macro-card-{slug}, featured-case-{slug}, home-quote, home-strip-cta-primary/secondary).",
+    "HomePage.js is ~480 lines — close to the 700 line guideline but still acceptable. If future sections are added, consider extracting Hero/Manifesto/Method/Quote into separate components.",
+    "Inline string literals for IT/EN copy inside HomePage method/quote sections bypass the i18n dictionary — for consistency, all human-readable strings should be moved into /app/frontend/src/i18n translations files (this is a regression vs the rest of the app which uses t.* keys)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "N/A (no auth in app)",
+  "seed_data_creation": "Created 1 TEST_-prefixed lead via the contact form (TEST_Reveal Smoke / test_reveal@example.com) plus pytest-created leads. No cleanup performed; benign.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Iteration 2 verified: HomePage now uses macro-card-{marketing-digital|business-development|real-estate} test IDs (different from ServicesPage which still uses service-row-{slug}). Hero metrics testids: hero-metric-0/1/2 (target 7/3/9). New section testids: manifesto-section, services-overview, method-section, featured-cases, home-cta-strip, home-quote. Reveal.js is now CSS-only — content is always rendered. Contact form, lead persistence, language switcher, mobile menu, case filters all unchanged and working.",
+  "rca of the issue": "No bugs found. Reveal.js refactor (CSS animation with fill-mode: both) successfully prevents the JS state race that could leave wrapped content hidden — every reveal section was confirmed visible in DOM and rendered with correct text content."
+}

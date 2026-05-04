@@ -80,16 +80,18 @@ export default function ServiceDetailPage() {
               return (
                 <Reveal key={s.slug} delay={i * 80}>
                   <div
-                    className="group h-full bg-navy-800 border border-white/10 hover:border-white/30 p-8 lg:p-10 transition-colors"
+                    className="group corner-chrome card-lift h-full bg-navy-800 border border-white/10 p-8 lg:p-10 relative"
                     data-testid={`service-item-${s.slug}`}
                   >
-                    <div className="flex items-start justify-between mb-6">
-                      <SvcIcon className="w-7 h-7 text-chrome-200" strokeWidth={1.4} />
-                      <span className="text-chrome-200 text-xs tracking-[0.32em]">
+                    <div className="flex items-start justify-between mb-7">
+                      <div className="w-14 h-14 border border-chrome-200/40 flex items-center justify-center">
+                        <SvcIcon className="w-7 h-7 text-chrome-100" strokeWidth={1.4} />
+                      </div>
+                      <span className="font-display italic text-3xl text-chrome-200/60">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                     </div>
-                    <h3 className="font-display text-2xl md:text-3xl text-white leading-tight mb-4">
+                    <h3 className="font-display text-2xl md:text-[1.7rem] text-white leading-[1.15] mb-4">
                       {localized(s.title, locale)}
                     </h3>
                     <p className="text-chrome-100 leading-relaxed">
