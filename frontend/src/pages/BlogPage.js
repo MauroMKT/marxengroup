@@ -38,7 +38,7 @@ export default function BlogPage() {
           <span className="eyebrow">{t.blog.eyebrow}</span>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-[5.5rem] text-white mt-8 leading-[0.98] max-w-4xl tracking-tight">
+          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-white mt-8 leading-[0.98] max-w-4xl tracking-tight">
             {t.blog.title}
           </h1>
         </Reveal>
