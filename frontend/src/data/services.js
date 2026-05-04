@@ -20,6 +20,9 @@ import {
   HardHat,
   PiggyBank,
   Landmark,
+  Code2,
+  ShoppingBag,
+  Database,
 } from 'lucide-react';
 
 export const MACRO_CATEGORIES = [
@@ -115,6 +118,30 @@ export const MACRO_CATEGORIES = [
           en: 'We open new markets with real localization: multilingual SEO, local partnerships, rigorous GTM.',
         },
       },
+      {
+        slug: 'web-ecommerce-app-development',
+        icon: Code2,
+        title: {
+          it: 'Sviluppo Siti, E-commerce & App',
+          en: 'Web, E-commerce & App Development',
+        },
+        body: {
+          it: 'Costruiamo siti, e-commerce e app mobile su misura: dalle piattaforme CMS più diffuse (WordPress, Shopify, Webflow) fino a soluzioni interamente in codice proprietario per esperienze uniche e performance senza compromessi.',
+          en: 'We build websites, e-commerce platforms and mobile apps tailored to your needs: from leading CMS platforms (WordPress, Shopify, Webflow) to fully proprietary code for unique experiences and uncompromising performance.',
+        },
+      },
+      {
+        slug: 'cms-headless-platforms',
+        icon: ShoppingBag,
+        title: {
+          it: 'Piattaforme CMS & Headless Commerce',
+          en: 'CMS & Headless Commerce Platforms',
+        },
+        body: {
+          it: 'Architetture content e shop scalabili: WordPress, Webflow, Shopify, Sanity e setup headless per portare la stessa esperienza su web, app e canali fisici.',
+          en: 'Scalable content and shop architectures: WordPress, Webflow, Shopify, Sanity and headless setups to deliver the same experience across web, app and physical channels.',
+        },
+      },
     ],
   },
 
@@ -205,6 +232,30 @@ export const MACRO_CATEGORIES = [
         body: {
           it: 'Programmi end-to-end di espansione: legale, fiscale, operativo, marketing, recruiting locale.',
           en: 'End-to-end expansion programs: legal, tax, operations, marketing, local recruiting.',
+        },
+      },
+      {
+        slug: 'crm-erp-development',
+        icon: Database,
+        title: {
+          it: 'Sviluppo CRM & Gestionali su misura',
+          en: 'Custom CRM & ERP Development',
+        },
+        body: {
+          it: 'Progettiamo e sviluppiamo CRM e software gestionali ad-hoc per le imprese: dalla mappatura dei processi all\'integrazione con sistemi esistenti, fino al rilascio in produzione con team operativi formati.',
+          en: 'We design and develop custom CRMs and management software for enterprises: from process mapping to integration with existing systems, all the way to production release with trained operating teams.',
+        },
+      },
+      {
+        slug: 'business-process-automation',
+        icon: Cpu,
+        title: {
+          it: 'Business Process Automation',
+          en: 'Business Process Automation',
+        },
+        body: {
+          it: 'Automatizziamo flussi commerciali, finanziari e operativi con integrazioni native (API, ETL, RPA) per liberare il tempo dei team e ridurre il costo per transazione.',
+          en: 'We automate commercial, financial and operational workflows through native integrations (API, ETL, RPA) to free up team time and reduce cost per transaction.',
         },
       },
     ],

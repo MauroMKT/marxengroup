@@ -68,7 +68,7 @@ export default function ServicesPage() {
 
                 <Reveal delay={320}>
                   <ul className="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-3">
-                    {m.services.slice(0, 6).map((s) => (
+                    {m.services.map((s) => (
                       <li
                         key={s.slug}
                         className="flex items-start gap-3 text-chrome-100"
