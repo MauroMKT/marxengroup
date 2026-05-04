@@ -1,0 +1,43 @@
+{
+  "summary": "Iteration 3 visual-redesign regression. Backend pytest 9/9 PASS (health, leads CRUD, validation, sort, limit). Frontend: HomePage fully verified — all new editorial sections render visible (opacity 1), manifesto-section/services-overview/method-section/home-quote/featured-cases/home-cta-strip all present. Hero count-up displays 7/3/9. 3 macro-cards (marketing-digital, business-development, real-estate) and 4 featured-cases (helios-retail-usa, caucasus-tech-georgia, palmera-resort-peru, manhattan-tower-usa) render and navigate correctly. All 13 HomePage images load (naturalWidth>0). Cases page: 15/15 cards render, 4 filter buttons work (real-estate filter → 5 cards). Contact form POSTs successfully and shows success state. 1 BROKEN IMAGE detected on Cases page (altavela-spain / Barcelona CleanTech) — Unsplash URL returns HTTP 404. Note: review spec mentioned testids 'macro-card-marxen-transform' and 'featured-case-marxen-transform' but actual code uses real slugs (marketing-digital, helios-retail-usa, etc.); this is a spec inaccuracy, not a code bug — navigation works correctly with the real slugs.",
+  "backend_issues": {
+    "critical": [],
+    "minor": []
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {
+        "screen": "Case Studies (/case-studies) and Cases detail",
+        "issues": [
+          "BROKEN IMAGE (HTTP 404): https://images.unsplash.com/photo-1558102822-da570eb113c1?auto=format&fit=crop&w=1600&q=85 is referenced by the 'altavela-spain' case in /app/frontend/src/data/cases.js line 316. Confirmed 404 via curl. Review request said earlier iteration already replaced 4 broken URLs — this one slipped through. naturalWidth=0 in DOM."
+        ]
+      }
+    ]
+  },
+  "test_report_links": [
+    "/app/backend/tests/test_marxen_api.py",
+    "/app/test_reports/pytest/pytest_results.xml"
+  ],
+  "action_items": [
+    "CRITICAL: Replace broken Unsplash URL for case 'altavela-spain' in /app/frontend/src/data/cases.js (line 316). Current: photo-1558102822-da570eb113c1 returns 404. Pick a verified-working Unsplash photo (CleanTech / solar / Barcelona skyline vibe) and paste a URL that is HTTP-200 verified.",
+    "Minor: review_request used testid slugs 'macro-card-marxen-transform' and 'featured-case-marxen-transform' which do not exist — actual slugs are marketing-digital/business-development/real-estate and the case slugs. Update the spec wording or align testids if a different convention is desired.",
+    "Optional (carried over from iter2): add React Router v7 future flags (v7_startTransition, v7_relativeSplatPath) to silence console warnings.",
+    "Optional: per-page <title> for SEO (currently identical across routes)."
+  ],
+  "critical_code_review_comments": [
+    "HomePage.js (≈645 lines) has grown past the 700-line soft-guideline; consider extracting Hero/Manifesto/Services/Method/Quote/FeaturedCases/CtaStrip into separate section components to improve maintainability and reuse.",
+    "Inline IT/EN string literals inside HomePage.js method section + quote section bypass the i18n dictionary (t.*). This regression vs the rest of the app was flagged in iter2 and is still present; move these strings into /app/frontend/src/i18n for consistency and to support all 9 locales.",
+    "All Unsplash URLs are hard-coded in the data layer without runtime fallback. Consider an <img onError> fallback or a build-time verifier script to prevent future 404 leaks (this iteration still has 1 broken URL).",
+    "Good: data-testid coverage for new editorial sections is comprehensive and navigation works. Reveal.js CSS-only implementation keeps all sections visible (opacity animates 0→1 with fill-mode both)."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "100% (9/9)", "frontend": "~95% (1 broken image on Cases page)"},
+  "test_credentials": "N/A (no auth in app)",
+  "seed_data_creation": "Pytest created several TEST_-prefixed leads in MongoDB plus 1 Playwright-submitted contact form lead (TEST_Iter3 / test_iter3@example.com). No cleanup performed; benign.",
+  "retest_needed": true,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Only remaining issue is the 404 image for case 'altavela-spain' in /app/frontend/src/data/cases.js (line 316). After fix, just re-run the image-integrity portion of the playwright script (naturalWidth>0 on /case-studies). Everything else (backend, hero, new editorial sections, navigation, filters, contact form) is verified green. Real testids to use: cases-filter-{all|marketing-digital|business-development|real-estate}, case-card-{slug}, contact-input-{name|email|company|phone|message}, contact-select-interest, contact-submit, contact-success, contact-error.",
+  "rca of the issue": "Broken image RCA: The Unsplash photo id 1558102822-da570eb113c1 used for the 'altavela-spain' case no longer resolves (HTTP 404). Reproduction: curl -I 'https://images.unsplash.com/photo-1558102822-da570eb113c1?auto=format&fit=crop&w=1600&q=85' → 404. In the browser, the <img> for this card has naturalWidth=0. Mitigation: replace the URL in /app/frontend/src/data/cases.js line 316 with a verified HTTP-200 Unsplash photo (pick a CleanTech / solar / Barcelona-vibe image and verify with curl before committing). The other 14 cases load correctly (naturalWidth>0)."
+}

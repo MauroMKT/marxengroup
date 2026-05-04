@@ -28,7 +28,7 @@ export const MACRO_CATEGORIES = [
     icon: Megaphone,
     accent: '#C0C0C0',
     image:
-      'https://images.unsplash.com/photo-1763739530672-4aadafbd81ff?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+      'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1800&q=85',
     name: {
       it: 'Marketing Management & Digital Transformation',
       en: 'Marketing Management & Digital Transformation',
@@ -123,7 +123,7 @@ export const MACRO_CATEGORIES = [
     icon: TrendingUp,
     accent: '#C0C0C0',
     image:
-      'https://images.unsplash.com/photo-1758518727343-e578b7795ad5?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+      'https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&w=1800&q=85',
     name: {
       it: 'Business Development',
       en: 'Business Development',
@@ -215,7 +215,7 @@ export const MACRO_CATEGORIES = [
     icon: Building2,
     accent: '#C0C0C0',
     image:
-      'https://images.unsplash.com/photo-1761706885595-02fdd9fe91bb?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+      'https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=1800&q=85',
     name: {
       it: 'Real Estate Investments',
       en: 'Real Estate Investments',

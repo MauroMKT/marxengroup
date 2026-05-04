@@ -15,7 +15,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Retail Omnicanale', en: 'Omnichannel Retail' },
     client: 'Helios Retail Group',
     image:
-      'https://images.pexels.com/photos/33619969/pexels-photo-33619969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400',
+      'https://images.unsplash.com/photo-1522083165195-3424ed129620?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Da catena regionale a brand digitale nazionale',
       en: 'From regional chain to national digital brand',
@@ -52,7 +52,7 @@ export const CASE_STUDIES = [
     sector: { it: 'E-commerce Fashion', en: 'Fashion E-commerce' },
     client: 'Andes Atelier',
     image:
-      'https://images.unsplash.com/photo-1730063527029-74df8363fd76?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1589909202802-8f4aadce1849?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Lancio internazionale di un brand andino contemporaneo',
       en: 'International launch of a contemporary Andean brand',
@@ -89,7 +89,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Manifattura B2B', en: 'B2B Manufacturing' },
     client: 'Lattanzio Industriale',
     image:
-      'https://images.unsplash.com/photo-1603475845559-7f45802958db?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1520175480921-4edfa2983e0f?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Digital transformation per un\'azienda industriale storica',
       en: 'Digital transformation for a historic industrial firm',
@@ -126,7 +126,7 @@ export const CASE_STUDIES = [
     sector: { it: 'FoodTech', en: 'FoodTech' },
     client: 'Mercado Ibérica',
     image:
-      'https://images.unsplash.com/photo-1682282910440-0e054ff0dce5?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1543783207-ec64e4d95325?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Brand identity e crescita performance per una FoodTech',
       en: 'Brand identity & performance growth for a FoodTech',
@@ -163,7 +163,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Servizi Finanziari', en: 'Financial Services' },
     client: 'Rheinwerk Capital',
     image:
-      'https://images.unsplash.com/photo-1607879344639-d5f8dec22a60?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1448630360428-65456885c650?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Marketing compliance-first per un asset manager',
       en: 'Compliance-first marketing for an asset manager',
@@ -202,7 +202,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Agrifood Export', en: 'Agrifood Export' },
     client: 'Pampa Foods',
     image:
-      'https://images.unsplash.com/photo-1611865422861-391cf5f3ba49?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1592595896616-c37162298647?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Espansione di un brand agrifood argentino in Europa',
       en: 'European expansion for an Argentine agrifood brand',
@@ -239,7 +239,7 @@ export const CASE_STUDIES = [
     sector: { it: 'B2B SaaS', en: 'B2B SaaS' },
     client: 'Caucasus Tech',
     image:
-      'https://images.unsplash.com/photo-1673200123361-0b51f215410a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Da hub regionale a player europeo per una SaaS georgiana',
       en: 'From regional hub to European player for a Georgian SaaS',
@@ -276,7 +276,7 @@ export const CASE_STUDIES = [
     sector: { it: 'HealthTech', en: 'HealthTech' },
     client: 'Meridian Health Systems',
     image:
-      'https://images.pexels.com/photos/33619969/pexels-photo-33619969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400',
+      'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Acquisizione strategica di una clinica digitale',
       en: 'Strategic acquisition of a digital clinic',
@@ -313,7 +313,7 @@ export const CASE_STUDIES = [
     sector: { it: 'CleanTech', en: 'CleanTech' },
     client: 'AltaVela Energía',
     image:
-      'https://images.unsplash.com/photo-1682282910440-0e054ff0dce5?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1558102822-da570eb113c1?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Strutturazione di un round growth da €24M',
       en: 'Structuring a €24M growth round',
@@ -350,7 +350,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Hospitality', en: 'Hospitality' },
     client: 'Borgo Antico Collection',
     image:
-      'https://images.unsplash.com/photo-1603475845559-7f45802958db?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1529260830199-42c24126f198?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Joint venture internazionale per una collezione di hotel',
       en: 'International joint venture for a hotel collection',
@@ -389,7 +389,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Hospitality Luxury', en: 'Luxury Hospitality' },
     client: 'Palmera Resort Holdings',
     image:
-      'https://images.unsplash.com/photo-1730063527029-74df8363fd76?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Sviluppo greenfield di un resort eco-luxury',
       en: 'Greenfield development of an eco-luxury resort',
@@ -426,7 +426,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Mixed-use Urban', en: 'Mixed-use Urban' },
     client: 'Hudson Pier Partners',
     image:
-      'https://images.pexels.com/photos/33619969/pexels-photo-33619969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=900&w=1400',
+      'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Riqualificazione mixed-use a Manhattan',
       en: 'Mixed-use repositioning in Manhattan',
@@ -463,7 +463,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Residenziale Premium', en: 'Premium Residential' },
     client: 'Mtatsminda Residences',
     image:
-      'https://images.unsplash.com/photo-1673200123361-0b51f215410a?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1527824404775-dce343118ebc?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Strutturazione di un fondo immobiliare per la nuova Tbilisi',
       en: 'Real estate fund for the new Tbilisi',
@@ -500,7 +500,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Residenziale BTR', en: 'Build-to-Rent' },
     client: 'München Living Capital',
     image:
-      'https://images.unsplash.com/photo-1607879344639-d5f8dec22a60?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Portfolio Build-to-Rent in area metropolitana',
       en: 'Build-to-Rent portfolio across the metro area',
@@ -537,7 +537,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Luxury Resort', en: 'Luxury Resort' },
     client: 'Costa Mediterranea Group',
     image:
-      'https://images.unsplash.com/photo-1603475845559-7f45802958db?crop=entropy&cs=srgb&fm=jpg&q=85&w=1400',
+      'https://images.unsplash.com/photo-1444723121867-7a241cacace9?auto=format&fit=crop&w=1600&q=85',
     title: {
       it: 'Riposizionamento di un resort 5 stelle italiano',
       en: 'Repositioning of an Italian 5-star resort',

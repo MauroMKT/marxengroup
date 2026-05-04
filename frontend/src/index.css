@@ -295,10 +295,11 @@ h3.font-display {
   font-weight: 400;
   font-size: clamp(4rem, 12vw, 11rem);
   line-height: 0.85;
-  background: linear-gradient(135deg, rgba(192, 192, 192, 0.14) 0%, rgba(192, 192, 192, 0.02) 100%);
+  background: linear-gradient(135deg, rgba(192, 192, 192, 0.18) 0%, rgba(192, 192, 192, 0.02) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
+  letter-spacing: -0.02em;
 }
 
 /* Marquee for cities ribbon */

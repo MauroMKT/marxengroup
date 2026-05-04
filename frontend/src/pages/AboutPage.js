@@ -5,7 +5,7 @@ import Reveal from '../components/Reveal';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
 const MANIFESTO_IMG =
-  'https://images.unsplash.com/photo-1758518727343-e578b7795ad5?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600';
+  'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85';
 
 export default function AboutPage() {
   const { t, locale } = useI18n();
