@@ -1,0 +1,31 @@
+/* App-level supplemental styles. Tailwind handles the heavy lifting. */
+
+.line-clamp-3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #c0c0c0;
+  outline-offset: 2px;
+}
+
+select.input-marxen {
+  appearance: none;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%23C0C0C0' stroke-width='2'><polyline points='6 9 12 15 18 9'/></svg>");
+  background-repeat: no-repeat;
+  background-position: right 1rem center;
+  padding-right: 2.5rem;
+}
+
+[dir='rtl'] select.input-marxen {
+  background-position: left 1rem center;
+  padding-right: 1.05rem;
+  padding-left: 2.5rem;
+}
