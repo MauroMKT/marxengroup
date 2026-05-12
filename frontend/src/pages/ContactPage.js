@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import { createLead } from '../lib/api';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { Send, CheckCircle2, AlertTriangle, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function ContactPage() {
@@ -51,6 +52,10 @@ export default function ContactPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid="contact-page">
+      <SEOHead
+        title={`${t.contact.title_a} ${t.contact.title_b}${t.meta.suffix}`}
+        description={t.contact.subtitle}
+      />
       <section className="container-prose">
         <Reveal>
           <span className="eyebrow">{t.contact.eyebrow}</span>

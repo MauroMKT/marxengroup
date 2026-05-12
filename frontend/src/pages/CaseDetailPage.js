@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { getCaseBySlug, CASE_STUDIES } from '../data/cases';
 import { getMacroBySlug, localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowLeft, ArrowRight, MapPin, Calendar, Briefcase } from 'lucide-react';
 
 export default function CaseDetailPage() {
@@ -18,6 +19,12 @@ export default function CaseDetailPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid={`case-detail-${slug}`}>
+      <SEOHead
+        title={`${localized(c.title, locale)}${t.meta.suffix}`}
+        description={localized(c.summary, locale)}
+        image={c.image}
+        type="article"
+      />
       <section className="container-prose">
         <Link
           to="/case-studies"

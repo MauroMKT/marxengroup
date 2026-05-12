@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { CASE_STUDIES } from '../data/cases';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowRight, MapPin } from 'lucide-react';
 
 export default function CasesPage() {
@@ -19,6 +20,10 @@ export default function CasesPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid="cases-page">
+      <SEOHead
+        title={`${t.cases.title}${t.meta.suffix}`}
+        description={t.cases.subtitle}
+      />
       <section className="container-prose">
         <Reveal>
           <span className="eyebrow">{t.cases.eyebrow}</span>

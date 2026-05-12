@@ -131,7 +131,7 @@ const it = {
     cookies: 'Cookie Policy',
   },
   meta: {
-    suffix: '— Marxen Group',
+    suffix: ' — Marxen Group',
   },
 };
 
@@ -251,7 +251,7 @@ const en = {
     cookies: 'Cookie Policy',
   },
   meta: {
-    suffix: '— Marxen Group',
+    suffix: ' — Marxen Group',
   },
 };
 
@@ -265,7 +265,7 @@ const es = {
   blog: { eyebrow: 'Análisis & Perspectivas', title: 'Lecturas largas, hechas para usarse', subtitle: 'Análisis profundos sobre los temas que mueven los mercados: marketing, business development, real estate, seguridad, regulación.', filter_all: 'Todos', read_time: 'min de lectura', by: 'Por', published: 'Publicado el', related: 'Artículos relacionados', back: 'Volver al blog', keep_reading: 'Seguir leyendo' },
   contact: { eyebrow: 'Contacto', title_a: 'Cuéntanos tu meta.', title_b: 'Trazamos la ruta juntos.', subtitle: 'Completa el formulario. Respondemos en 24 horas laborables.', name: 'Nombre completo', email: 'Email profesional', company: 'Empresa', phone: 'Teléfono (opcional)', interest: 'Área de interés', interest_choose: 'Elige un área', message: 'Tu proyecto', message_placeholder: 'Cuéntanos a dónde quieres llegar.', submit: 'Enviar mensaje', success_title: 'Mensaje recibido.', success_body: 'Responderemos en 24 horas laborables.', error: 'Algo salió mal. Inténtalo de nuevo.', offices: 'Sedes operativas', offices_text: 'Roma · Madrid · Nueva York · Buenos Aires · Tiflis' },
   footer: { tagline: 'Estrategia desde tu lado.', rights: 'Todos los derechos reservados.', nav_title: 'Navegación', services_title: 'Servicios', contact_title: 'Contacto', legal_title: 'Legal', privacy: 'Política de Privacidad', terms: 'Términos & Condiciones', cookies: 'Política de Cookies' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const fr = {
@@ -278,7 +278,7 @@ const fr = {
   blog: { eyebrow: 'Analyses & Perspectives', title: 'Lectures longues, faites pour servir', subtitle: 'Analyses approfondies sur les sujets qui font bouger les marchés : marketing, business development, real estate, sécurité, réglementation.', filter_all: 'Tous', read_time: 'min de lecture', by: 'Par', published: 'Publié le', related: 'Articles associés', back: 'Retour au blog', keep_reading: 'Continuer la lecture' },
   contact: { eyebrow: 'Contact', title_a: 'Dites-nous votre destination.', title_b: 'Traçons la route ensemble.', subtitle: 'Réponse sous 24h ouvrées.', name: 'Nom complet', email: 'Email professionnel', company: 'Entreprise', phone: 'Téléphone (optionnel)', interest: 'Domaine d\'intérêt', interest_choose: 'Choisir un domaine', message: 'Votre projet', message_placeholder: 'Dites-nous où vous voulez aller.', submit: 'Envoyer', success_title: 'Message reçu.', success_body: 'Réponse sous 24h ouvrées.', error: 'Une erreur est survenue.', offices: 'Bureaux opérationnels', offices_text: 'Rome · Madrid · New York · Buenos Aires · Tbilissi' },
   footer: { tagline: 'La stratégie à vos côtés.', rights: 'Tous droits réservés.', nav_title: 'Navigation', services_title: 'Services', contact_title: 'Contact', legal_title: 'Légal', privacy: 'Confidentialité', terms: 'Conditions', cookies: 'Cookies' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const de = {
@@ -291,7 +291,7 @@ const de = {
   blog: { eyebrow: 'Analysen & Einblicke', title: 'Tiefgehende Lektüre, gemacht für die Praxis', subtitle: 'Vertiefende Beiträge zu den Themen, die Märkte bewegen: Marketing, Business Development, Real Estate, Sicherheit, Regulierung.', filter_all: 'Alle', read_time: 'Min. Lesezeit', by: 'Von', published: 'Veröffentlicht am', related: 'Verwandte Artikel', back: 'Zurück zum Blog', keep_reading: 'Weiterlesen' },
   contact: { eyebrow: 'Kontakt', title_a: 'Erzählen Sie uns Ihr Ziel.', title_b: 'Wir zeichnen den Weg zusammen.', subtitle: 'Antwort innerhalb von 24 Werkstunden.', name: 'Vollständiger Name', email: 'Geschäftliche E-Mail', company: 'Unternehmen', phone: 'Telefon (optional)', interest: 'Interessengebiet', interest_choose: 'Bereich wählen', message: 'Ihr Projekt', message_placeholder: 'Sagen Sie uns, wohin Sie möchten.', submit: 'Senden', success_title: 'Nachricht erhalten.', success_body: 'Antwort in 24 Werkstunden.', error: 'Ein Fehler ist aufgetreten.', offices: 'Standorte', offices_text: 'Rom · Madrid · New York · Buenos Aires · Tiflis' },
   footer: { tagline: 'Strategie an Ihrer Seite.', rights: 'Alle Rechte vorbehalten.', nav_title: 'Navigation', services_title: 'Leistungen', contact_title: 'Kontakt', legal_title: 'Rechtliches', privacy: 'Datenschutz', terms: 'AGB', cookies: 'Cookies' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const pt = {
@@ -304,7 +304,7 @@ const pt = {
   blog: { eyebrow: 'Análises & Insights', title: 'Leituras longas, feitas para usar', subtitle: 'Conteúdos aprofundados sobre os temas que movem os mercados: marketing, business development, real estate, segurança, regulação.', filter_all: 'Todos', read_time: 'min de leitura', by: 'Por', published: 'Publicado em', related: 'Artigos relacionados', back: 'Voltar ao blog', keep_reading: 'Continuar lendo' },
   contact: { eyebrow: 'Contato', title_a: 'Conte sua meta.', title_b: 'Traçamos a rota juntos.', subtitle: 'Resposta em 24 horas úteis.', name: 'Nome completo', email: 'Email profissional', company: 'Empresa', phone: 'Telefone (opcional)', interest: 'Área de interesse', interest_choose: 'Escolha uma área', message: 'Seu projeto', message_placeholder: 'Conte-nos onde quer chegar.', submit: 'Enviar', success_title: 'Mensagem recebida.', success_body: 'Resposta em 24h úteis.', error: 'Algo deu errado.', offices: 'Sedes operativas', offices_text: 'Roma · Madri · Nova York · Buenos Aires · Tbilisi' },
   footer: { tagline: 'Estratégia ao seu lado.', rights: 'Todos os direitos reservados.', nav_title: 'Navegação', services_title: 'Serviços', contact_title: 'Contato', legal_title: 'Legal', privacy: 'Privacidade', terms: 'Termos', cookies: 'Cookies' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const ru = {
@@ -317,7 +317,7 @@ const ru = {
   blog: { eyebrow: 'Аналитика & Инсайты', title: 'Длинные материалы для практики', subtitle: 'Глубокие материалы по темам, которые двигают рынки: маркетинг, развитие бизнеса, недвижимость, безопасность, регулирование.', filter_all: 'Все', read_time: 'мин чтения', by: 'Автор:', published: 'Опубликовано', related: 'Похожие статьи', back: 'Назад к блогу', keep_reading: 'Читать дальше' },
   contact: { eyebrow: 'Контакты', title_a: 'Расскажите о вашей цели.', title_b: 'Проложим путь вместе.', subtitle: 'Ответ в течение 24 рабочих часов.', name: 'Имя и фамилия', email: 'Рабочий email', company: 'Компания', phone: 'Телефон (опц.)', interest: 'Область интереса', interest_choose: 'Выберите область', message: 'Ваш проект', message_placeholder: 'Куда вы хотите прийти?', submit: 'Отправить', success_title: 'Сообщение получено.', success_body: 'Ответим в течение 24 рабочих часов.', error: 'Произошла ошибка.', offices: 'Офисы', offices_text: 'Рим · Мадрид · Нью-Йорк · Буэнос-Айрес · Тбилиси' },
   footer: { tagline: 'Стратегия на вашей стороне.', rights: 'Все права защищены.', nav_title: 'Навигация', services_title: 'Услуги', contact_title: 'Контакты', legal_title: 'Юр. информация', privacy: 'Конфиденциальность', terms: 'Условия', cookies: 'Cookies' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const zh = {
@@ -330,7 +330,7 @@ const zh = {
   blog: { eyebrow: '洞察与分析', title: '深度长文，落地可用', subtitle: '聚焦推动市场的主题：营销、业务发展、房地产、安全与监管。', filter_all: '全部', read_time: '分钟阅读', by: '作者：', published: '发布于', related: '相关文章', back: '返回博客', keep_reading: '继续阅读' },
   contact: { eyebrow: '联系', title_a: '告诉我们您的目标。', title_b: '我们一起描绘路线。', subtitle: '24个工作小时内回复。', name: '姓名', email: '工作邮箱', company: '公司', phone: '电话（选填）', interest: '兴趣领域', interest_choose: '请选择', message: '您的项目', message_placeholder: '告诉我们您想去哪里。', submit: '发送', success_title: '已收到。', success_body: '我们将在24小时内回复。', error: '出现错误。', offices: '办公地点', offices_text: '罗马 · 马德里 · 纽约 · 布宜诺斯艾利斯 · 第比利斯' },
   footer: { tagline: '与您并肩的战略。', rights: '版权所有。', nav_title: '导航', services_title: '服务', contact_title: '联系', legal_title: '法律', privacy: '隐私政策', terms: '条款', cookies: 'Cookie 政策' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 const ar = {
@@ -343,7 +343,7 @@ const ar = {
   blog: { eyebrow: 'تحليلات ورؤى', title: 'قراءات معمّقة، صُنعت للتطبيق', subtitle: 'محتوى متعمق حول الموضوعات التي تحرّك الأسواق: التسويق، تطوير الأعمال، العقارات، الأمن، التنظيم.', filter_all: 'الكل', read_time: 'دقيقة قراءة', by: 'بقلم', published: 'نُشر في', related: 'مقالات ذات صلة', back: 'العودة إلى المدونة', keep_reading: 'متابعة القراءة' },
   contact: { eyebrow: 'اتصل', title_a: 'أخبرنا بوجهتك.', title_b: 'سنرسم الطريق معاً.', subtitle: 'نرد خلال 24 ساعة عمل.', name: 'الاسم الكامل', email: 'البريد المهني', company: 'الشركة', phone: 'الهاتف (اختياري)', interest: 'مجال الاهتمام', interest_choose: 'اختر مجالاً', message: 'مشروعك', message_placeholder: 'أخبرنا أين تريد أن تصل.', submit: 'إرسال', success_title: 'تم الاستلام.', success_body: 'سنرد خلال 24 ساعة عمل.', error: 'حدث خطأ.', offices: 'المكاتب', offices_text: 'روما · مدريد · نيويورك · بوينس آيرس · تبليسي' },
   footer: { tagline: 'استراتيجية إلى جانبك.', rights: 'جميع الحقوق محفوظة.', nav_title: 'التنقل', services_title: 'الخدمات', contact_title: 'اتصل', legal_title: 'قانوني', privacy: 'سياسة الخصوصية', terms: 'الشروط', cookies: 'سياسة الكوكيز' },
-  meta: { suffix: '— Marxen Group' },
+  meta: { suffix: ' — Marxen Group' },
 };
 
 export const dictionaries = { it, en, es, fr, de, pt, ru, zh, ar };

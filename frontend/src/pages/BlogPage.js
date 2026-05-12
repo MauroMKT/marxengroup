@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { BLOG_POSTS } from '../data/blog';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowUpRight, Clock, Tag as TagIcon } from 'lucide-react';
 
 const LOCALE_BCP47 = {
@@ -38,6 +39,10 @@ export default function BlogPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid="blog-page">
+      <SEOHead
+        title={`${t.blog.title}${t.meta.suffix}`}
+        description={t.blog.subtitle}
+      />
       <section className="container-prose">
         <Reveal>
           <span className="eyebrow">{t.blog.eyebrow}</span>

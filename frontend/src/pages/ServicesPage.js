@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowRight } from 'lucide-react';
 
 export default function ServicesPage() {
@@ -10,6 +11,10 @@ export default function ServicesPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid="services-page">
+      <SEOHead
+        title={`${t.services.title}${t.meta.suffix}`}
+        description={t.services.subtitle}
+      />
       <section className="container-prose">
         <Reveal>
           <span className="eyebrow">{t.services.eyebrow}</span>

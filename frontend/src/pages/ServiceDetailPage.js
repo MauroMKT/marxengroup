@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 
 export default function ServiceDetailPage() {
@@ -18,6 +19,11 @@ export default function ServiceDetailPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid={`service-detail-${slug}`}>
+      <SEOHead
+        title={`${localized(macro.name, locale)}${t.meta.suffix}`}
+        description={localized(macro.short, locale)}
+        image={macro.image}
+      />
       {/* HERO */}
       <section className="relative">
         <div className="container-prose">

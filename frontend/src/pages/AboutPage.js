@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import { localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
 const MANIFESTO_IMG =
@@ -13,6 +14,11 @@ export default function AboutPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid="about-page">
+      <SEOHead
+        title={`${t.manifesto.title_a} ${t.manifesto.title_b}${t.meta.suffix}`}
+        description={t.manifesto.body}
+        image={MANIFESTO_IMG}
+      />
       <section className="container-prose">
         <Reveal>
           <span className="eyebrow">{t.manifesto.eyebrow}</span>

@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import Reveal from '../components/Reveal';
 import CountUp from '../components/CountUp';
 import Marquee from '../components/Marquee';
+import SEOHead from '../components/SEOHead';
 import { localized, MACRO_CATEGORIES } from '../data/services';
 import { CASE_STUDIES } from '../data/cases';
 import {
@@ -114,6 +115,11 @@ export default function HomePage() {
 
   return (
     <main data-testid="home-page" className="overflow-x-hidden">
+      <SEOHead
+        title={`${t.hero.title_a} ${t.hero.title_b}${t.meta.suffix}`}
+        description={t.hero.subtitle}
+        image={HERO_IMG}
+      />
       {/* ============== HERO ============== */}
       <section className="relative min-h-[100svh] overflow-hidden flex items-center pt-32 pb-16">
         <div className="absolute inset-0">

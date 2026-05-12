@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { getPostBySlug, getRelatedPosts } from '../data/blog';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
+import SEOHead from '../components/SEOHead';
 import { ArrowLeft, ArrowRight, Clock, Calendar, User, ArrowUpRight } from 'lucide-react';
 
 const LOCALE_BCP47 = {
@@ -183,15 +184,6 @@ export default function BlogDetailPage() {
   const [translatedBody, setTranslatedBody] = React.useState(null);
   const [bodyLoading, setBodyLoading] = React.useState(false);
 
-  React.useEffect(() => {
-    if (!post) return;
-    const title = `${localized(post.title, locale)}${t.meta.suffix}`;
-    document.title = title;
-    return () => {
-      document.title = `Marxen Group${t.meta.suffix ? '' : ''}`;
-    };
-  }, [post, locale, t.meta.suffix]);
-
   // Lazy-fetch translated markdown body for non-default locales.
   React.useEffect(() => {
     if (!post) return;
@@ -232,6 +224,12 @@ export default function BlogDetailPage() {
 
   return (
     <main className="pt-32 pb-24" data-testid={`blog-detail-${slug}`}>
+      <SEOHead
+        title={`${localized(post.title, locale)}${t.meta.suffix}`}
+        description={localized(post.excerpt, locale)}
+        image={post.image}
+        type="article"
+      />
       <article className="container-prose">
         <Link
           to="/blog"
