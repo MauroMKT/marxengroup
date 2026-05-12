@@ -47,7 +47,6 @@ const CITY_LIST = [
 
 export default function HomePage() {
   const { t, locale } = useI18n();
-  const isIt = locale === 'it';
 
   const featuredCases = React.useMemo(
     () =>
@@ -64,34 +63,53 @@ export default function HomePage() {
     () => [
       {
         icon: Eye,
-        title: isIt ? 'Ascolto strategico' : 'Strategic listening',
-        body: isIt
-          ? 'Sediamo dalla tua parte del tavolo. Capiamo dove vuoi andare prima di parlare di come arrivarci.'
-          : 'We sit on your side of the table. We learn where you want to go before discussing how to get there.',
+        title: localized({ it: 'Ascolto strategico', en: 'Strategic listening' }, locale),
+        body: localized(
+          {
+            it: 'Sediamo dalla tua parte del tavolo. Capiamo dove vuoi andare prima di parlare di come arrivarci.',
+            en: 'We sit on your side of the table. We learn where you want to go before discussing how to get there.',
+          },
+          locale
+        ),
       },
       {
         icon: Compass,
-        title: isIt ? 'Mappatura del territorio' : 'Terrain mapping',
-        body: isIt
-          ? 'Mercati, persone, capitale, vincoli: trasformiamo il contesto in un terreno conosciuto.'
-          : 'Markets, people, capital, constraints: we turn context into known terrain.',
+        title: localized({ it: 'Mappatura del territorio', en: 'Terrain mapping' }, locale),
+        body: localized(
+          {
+            it: 'Mercati, persone, capitale, vincoli: trasformiamo il contesto in un terreno conosciuto.',
+            en: 'Markets, people, capital, constraints: we turn context into known terrain.',
+          },
+          locale
+        ),
       },
       {
         icon: Layers,
-        title: isIt ? 'Strategia integrata' : 'Integrated strategy',
-        body: isIt
-          ? 'Marketing, business development e real estate dialogano in un unico piano coerente.'
-          : 'Marketing, business development and real estate speak in a single coherent plan.',
+        title: localized({ it: 'Strategia integrata', en: 'Integrated strategy' }, locale),
+        body: localized(
+          {
+            it: 'Marketing, business development e real estate dialogano in un unico piano coerente.',
+            en: 'Marketing, business development and real estate speak in a single coherent plan.',
+          },
+          locale
+        ),
       },
       {
         icon: Workflow,
-        title: isIt ? 'Esecuzione fianco a fianco' : 'Side-by-side execution',
-        body: isIt
-          ? 'Restiamo operativi finché i risultati non sono parte della tua nuova normalità.'
-          : 'We stay operational until the results become part of your new normal.',
+        title: localized(
+          { it: 'Esecuzione fianco a fianco', en: 'Side-by-side execution' },
+          locale
+        ),
+        body: localized(
+          {
+            it: 'Restiamo operativi finché i risultati non sono parte della tua nuova normalità.',
+            en: 'We stay operational until the results become part of your new normal.',
+          },
+          locale
+        ),
       },
     ],
-    [isIt]
+    [locale]
   );
 
   return (
@@ -187,7 +205,7 @@ export default function HomePage() {
               </span>
               <div className="pt-3">
                 <span className="text-chrome-200 text-[0.65rem] uppercase tracking-[0.4em] font-semibold block">
-                  {isIt ? 'Capitolo' : 'Chapter'}
+                  {localized({ it: 'Capitolo', en: 'Chapter' }, locale)}
                 </span>
                 <span className="text-white text-sm tracking-[0.3em] uppercase font-semibold block mt-1">
                   {t.manifesto.eyebrow}
@@ -255,19 +273,11 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={120}>
                 <h2 className="font-display text-[2.6rem] md:text-6xl lg:text-[5rem] text-white leading-[0.98] mt-7 tracking-tight">
-                  {isIt ? (
-                    <>
-                      Tre orizzonti.
-                      <br />
-                      <span className="text-chrome italic">Un solo metodo.</span>
-                    </>
-                  ) : (
-                    <>
-                      Three horizons.
-                      <br />
-                      <span className="text-chrome italic">One method.</span>
-                    </>
-                  )}
+                  {localized({ it: 'Tre orizzonti.', en: 'Three horizons.' }, locale)}
+                  <br />
+                  <span className="text-chrome italic">
+                    {localized({ it: 'Un solo metodo.', en: 'One method.' }, locale)}
+                  </span>
                 </h2>
               </Reveal>
             </div>
@@ -354,32 +364,31 @@ export default function HomePage() {
             <div className="max-w-2xl">
               <Reveal>
                 <span className="eyebrow">
-                  {isIt ? 'Il metodo' : 'The method'}
+                  {localized({ it: 'Il metodo', en: 'The method' }, locale)}
                 </span>
               </Reveal>
               <Reveal delay={120}>
                 <h2 className="font-display text-[2.4rem] md:text-5xl lg:text-[4.6rem] text-white leading-[1] mt-7 tracking-tight">
-                  {isIt ? (
-                    <>
-                      Quattro passi.
-                      <br />
-                      <span className="text-chrome-shimmer italic">Un solo principio.</span>
-                    </>
-                  ) : (
-                    <>
-                      Four steps.
-                      <br />
-                      <span className="text-chrome-shimmer italic">One principle.</span>
-                    </>
-                  )}
+                  {localized({ it: 'Quattro passi.', en: 'Four steps.' }, locale)}
+                  <br />
+                  <span className="text-chrome-shimmer italic">
+                    {localized(
+                      { it: 'Un solo principio.', en: 'One principle.' },
+                      locale
+                    )}
+                  </span>
                 </h2>
               </Reveal>
 
               <Reveal delay={220}>
                 <p className="mt-10 text-chrome-100 text-lg leading-relaxed">
-                  {isIt
-                    ? "Non applichiamo template. Costruiamo il percorso intorno al tuo obiettivo, dalla prima conversazione al risultato che vivi ogni giorno."
-                    : "We don't apply templates. We build the path around your goal, from the first conversation to the outcome you live with daily."}
+                  {localized(
+                    {
+                      it: 'Non applichiamo template. Costruiamo il percorso intorno al tuo obiettivo, dalla prima conversazione al risultato che vivi ogni giorno.',
+                      en: "We don't apply templates. We build the path around your goal, from the first conversation to the outcome you live with daily.",
+                    },
+                    locale
+                  )}
                 </p>
               </Reveal>
 
@@ -428,10 +437,10 @@ export default function HomePage() {
             <div className="absolute bottom-10 right-10 lg:bottom-16 lg:right-16 flex items-end gap-4 text-right">
               <div className="pb-3">
                 <span className="text-chrome-200 text-[0.65rem] uppercase tracking-[0.4em] font-semibold block">
-                  {isIt ? 'Capitolo' : 'Chapter'}
+                  {localized({ it: 'Capitolo', en: 'Chapter' }, locale)}
                 </span>
                 <span className="text-white text-sm tracking-[0.3em] uppercase font-semibold block mt-1">
-                  {isIt ? 'Il metodo' : 'The method'}
+                  {localized({ it: 'Il metodo', en: 'The method' }, locale)}
                 </span>
               </div>
               <span className="font-display italic text-7xl lg:text-8xl text-white leading-none drop-shadow-2xl">
@@ -460,19 +469,26 @@ export default function HomePage() {
               data-testid="home-quote"
             >
               <span className="italic">
-                {isIt
-                  ? '"La differenza tra un consulente e un partner è da che parte del tavolo si siede.'
-                  : '"The difference between a consultant and a partner is which side of the table they sit on.'}
+                {localized(
+                  {
+                    it: '"La differenza tra un consulente e un partner è da che parte del tavolo si siede.',
+                    en: '"The difference between a consultant and a partner is which side of the table they sit on.',
+                  },
+                  locale
+                )}
               </span>{' '}
               <span className="text-chrome-shimmer italic">
-                {isIt ? 'Noi siamo dalla tua."' : 'We sit on yours."'}
+                {localized(
+                  { it: 'Noi siamo dalla tua."', en: 'We sit on yours."' },
+                  locale
+                )}
               </span>
             </blockquote>
           </Reveal>
           <Reveal delay={300}>
             <div className="divider-chrome mt-16 mx-auto max-w-md">
               <span className="text-chrome-200 text-xs tracking-[0.4em] uppercase font-semibold">
-                {isIt ? 'Manifesto Marxen' : 'Marxen Manifesto'}
+                {localized({ it: 'Manifesto Marxen', en: 'Marxen Manifesto' }, locale)}
               </span>
             </div>
           </Reveal>

@@ -1,0 +1,25 @@
+{
+  "summary": "Frontend-only smoke pass post-refactor (HomePage/AboutPage/ContactPage/ServiceDetailPage/BlogDetailPage now use localized() against i18n_overlay.json). Matrix tested: 9 locales (it/en/es/fr/de/pt/ru/zh/ar) x 6 pages (/, /services, /case-studies, /blog, /about, /contact) = 54 page loads. Result: 200/OK, ZERO JS pageerror, ZERO console errors, ZERO English/Italian source-string leaks. AR is dir=rtl, all others dir=ltr (verified document.documentElement.dir). REGRESSION-FREE: /blog renders fully populated in all 9 locales (body lengths: it=5465, en=5097, es=5753, fr=5845, de=5787, pt=5582, ru=5550, zh=2267, ar=4982). Translated string spot-checks (case-insensitive substring on body.innerText) all PASS in ES/FR/DE: HomePage shows 'manifiesto marxen', 'el método', 'tres horizontes', 'escucha estratégica', 'mapeo del territorio', 'cuatro pasos', 'capítulo' (ES); 'manifeste marxen', 'la méthode', 'trois horizons', 'écoute stratégique' (FR); 'marxen manifest', 'die methode', 'drei horizonte' (DE). AboutPage long paragraphs translated: 'marxen group nace del encuentro' (ES), 'marxen group est né de la rencontre' (FR), 'marxen group entsteht aus' (DE - visible in screenshot, complete two-paragraph block in German). ContactPage: 'tiempo de respuesta', 'en 24h laborables' (ES); 'temps de réponse', 'sous 24h ouvrées' (FR); 'reaktionszeit' (DE). ServiceDetailPage /services/marketing-digital ES: 'stack tecnológico', 'código propietario', 'plataformas cms', 'los servicios específicos de esta área', 'casos de estudio' all rendered. BlogDetailPage lazy-fetch network capture confirmed: each of es/fr/de/ar triggers exactly ONE request to /blog_bodies/{loc}.json on /blog/documenti-rogito-italia-2026; 13 H2 sections rendered in each locale; body length 5612-7485 chars. i18n_overlay.json has 263 keys per non-EN/IT locale (es,fr,de,pt,ru,zh,ar) as advertised.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [],
+  "critical_code_review_comments": [
+    "Refactor goal met: HomePage/AboutPage/ContactPage/ServiceDetailPage/BlogDetailPage no longer contain isIt/locale==='it' ternaries on user-visible strings — all routed through localized(overlay, locale). Maintainability significantly improved.",
+    "i18n_overlay.json is now 1856 lines / 263 keys × 7 locales — consider splitting per-locale (es.json, fr.json, ...) for code-splitting and easier diffing if it grows further.",
+    "Two strings ('Envoyer une autre demande' FR, 'Eine weitere Anfrage senden' DE, plus 'Enviando…' / 'Sending…') exist in overlay but only render post-submit/in-flight; verified by reading source — they ARE wired via localized(). Not a leak, just conditional UI, not exercised by smoke pass.",
+    "Carry-over (still optional, not blocking): split /app/frontend/src/data/blog.js (~1300 lines) into per-post files; silence React Router v7 future-flag warnings."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "100% (54/54 page loads green, 0 leaks, 0 runtime errors, RTL OK, lazy-fetch OK, all spot-checked translations rendered)"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "None this iteration (no form submission performed).",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "9-locale x 6-page i18n smoke matrix is now stable. Use page.evaluate(\"localStorage.setItem('marxen.locale','{loc}')\") + reload to switch locales without UI. Strings the overlay still translates that the smoke pass cannot easily verify (because they only render under transient conditions): contact-form success message 'Send another message'/'Sending…' equivalents — exercise these by actually submitting the contact form in es/fr/de if needed (testids: contact-input-name/email/company/phone/message/submit, success state -> data-testid='contact-success'). Lazy-fetch interceptor pattern: page.on('request', lambda r: ... if 'blog_bodies' in r.url). RTL: document.documentElement.dir === 'rtl' only for 'ar'. Overlay file: /app/frontend/src/data/i18n_overlay.json — top-level keys are locale codes (es/fr/de/pt/ru/zh/ar); each maps Italian-source-string → translated-string.",
+  "rca of the issue": "No bugs found this iteration. Previous iter-5 action item ('* REQUIRED FIELDS' hardcoded English) appears resolved — overlay now contains 'Campi obbligatori' → translations in all 7 non-EN/IT locales (e.g., 'Campos obligatorios' ES)."
+}

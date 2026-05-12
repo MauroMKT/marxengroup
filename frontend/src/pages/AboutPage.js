@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
+import { localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
@@ -9,8 +10,6 @@ const MANIFESTO_IMG =
 
 export default function AboutPage() {
   const { t, locale } = useI18n();
-
-  const isIt = locale === 'it';
 
   return (
     <main className="pt-32 pb-24" data-testid="about-page">
@@ -37,14 +36,22 @@ export default function AboutPage() {
             {t.manifesto.body}
           </p>
           <p className="text-chrome-100 text-lg leading-relaxed">
-            {isIt
-              ? 'Marxen Group nasce dall\'incontro tra esperienze internazionali in marketing, sviluppo aziendale e investimenti immobiliari. Quando le tre discipline dialogano davvero, i risultati cambiano scala.'
-              : 'Marxen Group was born from the intersection of international experiences in marketing, business development and real estate. When the three disciplines truly speak to each other, results change scale.'}
+            {localized(
+              {
+                it: 'Marxen Group nasce dall\'incontro tra esperienze internazionali in marketing, sviluppo aziendale e investimenti immobiliari. Quando le tre discipline dialogano davvero, i risultati cambiano scala.',
+                en: 'Marxen Group was born from the intersection of international experiences in marketing, business development and real estate. When the three disciplines truly speak to each other, results change scale.',
+              },
+              locale
+            )}
           </p>
           <p className="text-chrome-100 text-lg leading-relaxed">
-            {isIt
-              ? 'Il nostro impegno: portare la stessa cura e lo stesso linguaggio ai nostri clienti, in ognuna delle nove lingue di servizio, in qualunque mercato.'
-              : 'Our commitment: bring the same care and the same language to our clients, in each of our nine service languages, across any market.'}
+            {localized(
+              {
+                it: 'Il nostro impegno: portare la stessa cura e lo stesso linguaggio ai nostri clienti, in ognuna delle nove lingue di servizio, in qualunque mercato.',
+                en: 'Our commitment: bring the same care and the same language to our clients, in each of our nine service languages, across any market.',
+              },
+              locale
+            )}
           </p>
           <Link to="/services" className="btn-secondary inline-flex" data-testid="about-services-cta">
             {t.cta.explore} <ArrowRight className="w-4 h-4" />

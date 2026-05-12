@@ -308,9 +308,13 @@ export default function BlogDetailPage() {
               <div className="bg-navy-800 border border-white/10 p-7">
                 <span className="eyebrow">{t.contact.eyebrow}</span>
                 <p className="font-display text-2xl text-white mt-5 leading-snug">
-                  {locale === 'it'
-                    ? 'Vuoi parlarne con un nostro partner?'
-                    : 'Want to discuss with one of our partners?'}
+                  {localized(
+                    {
+                      it: 'Vuoi parlarne con un nostro partner?',
+                      en: 'Want to discuss with one of our partners?',
+                    },
+                    locale
+                  )}
                 </p>
                 <Link
                   to={`/contact?interest=${post.macro}`}
@@ -324,7 +328,7 @@ export default function BlogDetailPage() {
               {macro && (
                 <div>
                   <span className="eyebrow">
-                    {locale === 'it' ? 'Approfondisci l\'area' : 'Deep dive'}
+                    {localized({ it: 'Approfondisci l\'area', en: 'Deep dive' }, locale)}
                   </span>
                   <Link
                     to={`/services/${macro.slug}`}

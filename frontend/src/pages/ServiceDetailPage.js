@@ -66,10 +66,16 @@ export default function ServiceDetailPage() {
           <Reveal>
             <div className="flex items-end justify-between mb-12">
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight max-w-2xl">
-                {locale === 'it' ? 'I servizi specifici di quest\'area' : 'Specific services within this area'}
+                {localized(
+                  {
+                    it: 'I servizi specifici di quest\'area',
+                    en: 'Specific services within this area',
+                  },
+                  locale
+                )}
               </h2>
               <span className="hidden md:inline text-chrome-200 text-xs uppercase tracking-[0.28em]">
-                {macro.services.length} {locale === 'it' ? 'servizi' : 'services'}
+                {macro.services.length} {localized({ it: 'servizi', en: 'services' }, locale)}
               </span>
             </div>
           </Reveal>
@@ -110,20 +116,30 @@ export default function ServiceDetailPage() {
         <section className="relative mt-28 lg:mt-36">
           <div className="container-prose">
             <Reveal>
-              <span className="eyebrow">{locale === 'it' ? 'Stack tecnologico' : 'Tech stack'}</span>
+              <span className="eyebrow">
+                {localized({ it: 'Stack tecnologico', en: 'Tech stack' }, locale)}
+              </span>
             </Reveal>
             <Reveal delay={120}>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-6 mb-3 max-w-3xl tracking-tight">
-                {locale === 'it'
-                  ? 'Lavoriamo con CMS o codice proprietario.'
-                  : 'We work with CMS or proprietary code.'}
+                {localized(
+                  {
+                    it: 'Lavoriamo con CMS o codice proprietario.',
+                    en: 'We work with CMS or proprietary code.',
+                  },
+                  locale
+                )}
               </h2>
             </Reveal>
             <Reveal delay={200}>
               <p className="max-w-2xl text-chrome-100 text-lg leading-relaxed mb-12">
-                {locale === 'it'
-                  ? 'La scelta dipende dai tuoi obiettivi: time-to-market, customizzazione, performance, governance del prodotto. Ti guidiamo nella decisione e poi costruiamo.'
-                  : 'The choice depends on your goals: time-to-market, customization, performance, product governance. We guide the decision and then build.'}
+                {localized(
+                  {
+                    it: 'La scelta dipende dai tuoi obiettivi: time-to-market, customizzazione, performance, governance del prodotto. Ti guidiamo nella decisione e poi costruiamo.',
+                    en: 'The choice depends on your goals: time-to-market, customization, performance, product governance. We guide the decision and then build.',
+                  },
+                  locale
+                )}
               </p>
             </Reveal>
 
@@ -131,12 +147,16 @@ export default function ServiceDetailPage() {
               <Reveal>
                 <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
                   <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
-                    {locale === 'it' ? 'Piattaforme CMS' : 'CMS Platforms'}
+                    {localized({ it: 'Piattaforme CMS', en: 'CMS Platforms' }, locale)}
                   </span>
                   <h3 className="font-display text-2xl text-white mt-4 mb-5 leading-tight">
-                    {locale === 'it'
-                      ? 'Velocità di delivery, governance editoriale'
-                      : 'Delivery speed, editorial governance'}
+                    {localized(
+                      {
+                        it: 'Velocità di delivery, governance editoriale',
+                        en: 'Delivery speed, editorial governance',
+                      },
+                      locale
+                    )}
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
                     {['WordPress', 'Shopify', 'Webflow', 'Sanity', 'Contentful', 'Storyblok', 'Drupal'].map(
@@ -156,12 +176,16 @@ export default function ServiceDetailPage() {
               <Reveal delay={120}>
                 <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
                   <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
-                    {locale === 'it' ? 'Codice proprietario' : 'Proprietary code'}
+                    {localized({ it: 'Codice proprietario', en: 'Proprietary code' }, locale)}
                   </span>
                   <h3 className="font-display text-2xl text-white mt-4 mb-5 leading-tight">
-                    {locale === 'it'
-                      ? 'Esperienze uniche, performance estrema'
-                      : 'Unique experiences, extreme performance'}
+                    {localized(
+                      {
+                        it: 'Esperienze uniche, performance estrema',
+                        en: 'Unique experiences, extreme performance',
+                      },
+                      locale
+                    )}
                   </h3>
                   <div className="flex flex-wrap gap-2.5">
                     {[
@@ -200,9 +224,13 @@ export default function ServiceDetailPage() {
             </Reveal>
             <Reveal delay={100}>
               <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-6 mb-12 max-w-3xl">
-                {locale === 'it'
-                  ? 'Casi studio in quest\'area di competenza'
-                  : 'Case studies in this area of expertise'}
+                {localized(
+                  {
+                    it: 'Casi studio in quest\'area di competenza',
+                    en: 'Case studies in this area of expertise',
+                  },
+                  locale
+                )}
               </h2>
             </Reveal>
 

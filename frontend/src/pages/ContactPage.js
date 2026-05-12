@@ -89,7 +89,7 @@ export default function ContactPage() {
                 className="mt-8 btn-secondary"
                 data-testid="contact-send-another"
               >
-                {locale === 'it' ? 'Invia un\'altra richiesta' : 'Send another message'}
+                {localized({ it: 'Invia un\'altra richiesta', en: 'Send another message' }, locale)}
               </button>
             </div>
           ) : (
@@ -204,7 +204,7 @@ export default function ContactPage() {
 
               <div className="flex items-center justify-between pt-2">
                 <span className="text-chrome-300 text-xs uppercase tracking-[0.22em]">
-                  * {locale === 'it' ? 'Campi obbligatori' : 'Required fields'}
+                  * {localized({ it: 'Campi obbligatori', en: 'Required fields' }, locale)}
                 </span>
                 <button
                   type="submit"
@@ -213,9 +213,7 @@ export default function ContactPage() {
                   data-testid="contact-submit"
                 >
                   {status === 'sending'
-                    ? locale === 'it'
-                      ? 'Invio in corso...'
-                      : 'Sending...'
+                    ? localized({ it: 'Invio in corso...', en: 'Sending...' }, locale)
                     : t.contact.submit}{' '}
                   <Send className="w-4 h-4" />
                 </button>
@@ -252,19 +250,26 @@ export default function ContactPage() {
             <p className="flex items-start gap-3">
               <MapPin className="w-5 h-5 text-chrome-200 mt-0.5" />
               <span>
-                {locale === 'it'
-                  ? 'Operatività distribuita: i nostri team locali parlano la lingua del tuo mercato.'
-                  : 'Distributed operations: our local teams speak the language of your market.'}
+                {localized(
+                  {
+                    it: 'Operatività distribuita: i nostri team locali parlano la lingua del tuo mercato.',
+                    en: 'Distributed operations: our local teams speak the language of your market.',
+                  },
+                  locale
+                )}
               </span>
             </p>
           </div>
 
           <div className="bg-navy-800 border border-white/10 p-7">
             <p className="text-chrome-200 text-xs uppercase tracking-[0.28em] mb-3">
-              {locale === 'it' ? 'Tempo di risposta' : 'Response time'}
+              {localized({ it: 'Tempo di risposta', en: 'Response time' }, locale)}
             </p>
             <p className="font-display text-3xl text-white">
-              {locale === 'it' ? 'entro 24h lavorative' : 'within 24 working hours'}
+              {localized(
+                { it: 'entro 24h lavorative', en: 'within 24 working hours' },
+                locale
+              )}
             </p>
           </div>
         </Reveal>
