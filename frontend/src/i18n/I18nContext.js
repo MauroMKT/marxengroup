@@ -12,12 +12,13 @@ function detectInitialLocale() {
   } catch (e) {
     // ignore malformed URL
   }
-  // Priority 2: previously saved choice
+  // Priority 2: previously saved choice (returning user)
   const stored = window.localStorage.getItem('marxen.locale');
   if (stored && LOCALES.find((l) => l.code === stored)) return stored;
-  // Priority 3: browser language
-  const nav = (navigator.language || 'it').slice(0, 2).toLowerCase();
-  return LOCALES.find((l) => l.code === nav) ? nav : 'it';
+  // Priority 3: documented default — keeps SEO consistent with sitemap.xml,
+  // which declares the bare path as the Italian canonical. First-time visitors
+  // can still switch via the dropdown.
+  return 'it';
 }
 
 const DEFAULT_LOCALE = 'it';
