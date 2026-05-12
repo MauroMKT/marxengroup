@@ -5,6 +5,7 @@ import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { serviceSchema, breadcrumbSchema } from '../lib/jsonld';
 import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
 
 export default function ServiceDetailPage() {
@@ -23,6 +24,22 @@ export default function ServiceDetailPage() {
         title={`${localized(macro.name, locale)}${t.meta.suffix}`}
         description={localized(macro.short, locale)}
         image={macro.image}
+        jsonLd={[
+          serviceSchema({
+            macro,
+            locale,
+            name: localized(macro.name, locale),
+            description: localized(macro.short, locale),
+          }),
+          breadcrumbSchema({
+            locale,
+            items: [
+              { name: t.nav.home, path: '/' },
+              { name: t.nav.services, path: '/services' },
+              { name: localized(macro.name, locale), path: `/services/${macro.slug}` },
+            ],
+          }),
+        ]}
       />
       {/* HERO */}
       <section className="relative">

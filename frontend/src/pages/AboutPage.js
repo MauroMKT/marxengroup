@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { aboutPageSchema } from '../lib/jsonld';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
 const MANIFESTO_IMG =
@@ -18,6 +19,11 @@ export default function AboutPage() {
         title={`${t.manifesto.title_a} ${t.manifesto.title_b}${t.meta.suffix}`}
         description={t.manifesto.body}
         image={MANIFESTO_IMG}
+        jsonLd={aboutPageSchema({
+          locale,
+          name: `${t.manifesto.title_a} ${t.manifesto.title_b}`,
+          description: t.manifesto.body,
+        })}
       />
       <section className="container-prose">
         <Reveal>

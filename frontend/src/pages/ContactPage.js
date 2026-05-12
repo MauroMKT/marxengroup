@@ -5,6 +5,7 @@ import { MACRO_CATEGORIES, localized } from '../data/services';
 import { createLead } from '../lib/api';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { contactPageSchema } from '../lib/jsonld';
 import { Send, CheckCircle2, AlertTriangle, Mail, MapPin, Phone } from 'lucide-react';
 
 export default function ContactPage() {
@@ -55,6 +56,11 @@ export default function ContactPage() {
       <SEOHead
         title={`${t.contact.title_a} ${t.contact.title_b}${t.meta.suffix}`}
         description={t.contact.subtitle}
+        jsonLd={contactPageSchema({
+          locale,
+          name: `${t.contact.title_a} ${t.contact.title_b}`,
+          description: t.contact.subtitle,
+        })}
       />
       <section className="container-prose">
         <Reveal>

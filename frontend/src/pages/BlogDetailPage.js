@@ -5,6 +5,7 @@ import { getPostBySlug, getRelatedPosts } from '../data/blog';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { blogPostingSchema, breadcrumbSchema } from '../lib/jsonld';
 import { ArrowLeft, ArrowRight, Clock, Calendar, User, ArrowUpRight } from 'lucide-react';
 
 const LOCALE_BCP47 = {
@@ -229,6 +230,22 @@ export default function BlogDetailPage() {
         description={localized(post.excerpt, locale)}
         image={post.image}
         type="article"
+        jsonLd={[
+          blogPostingSchema({
+            post,
+            locale,
+            headline: localized(post.title, locale),
+            description: localized(post.excerpt, locale),
+          }),
+          breadcrumbSchema({
+            locale,
+            items: [
+              { name: t.nav.home, path: '/' },
+              { name: t.nav.blog, path: '/blog' },
+              { name: localized(post.title, locale), path: `/blog/${post.slug}` },
+            ],
+          }),
+        ]}
       />
       <article className="container-prose">
         <Link

@@ -41,6 +41,46 @@ function clearAllHreflangs() {
     .forEach((n) => n.remove());
 }
 
+function clearJsonLd() {
+  document.head
+    .querySelectorAll('script[type="application/ld+json"][data-marxen]')
+    .forEach((n) => n.remove());
+}
+
+function addJsonLd(obj) {
+  if (!obj) return;
+  const s = document.createElement('script');
+  s.type = 'application/ld+json';
+  s.setAttribute('data-marxen', '1');
+  s.textContent = JSON.stringify(obj);
+  document.head.appendChild(s);
+}
+
+// Sitewide Organization payload — emitted on every page.
+const ORG_NODE = {
+  '@type': 'Organization',
+  '@id': 'https://marxen-transform.preview.emergentagent.com/#organization',
+  name: 'Marxen Group',
+  url: 'https://marxen-transform.preview.emergentagent.com/',
+  logo: 'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png',
+  sameAs: [],
+  contactPoint: [
+    {
+      '@type': 'ContactPoint',
+      contactType: 'customer service',
+      email: 'hello@marxengroup.com',
+      availableLanguage: ['Italian', 'English', 'Spanish', 'French', 'German', 'Portuguese', 'Russian', 'Chinese', 'Arabic'],
+    },
+  ],
+  address: [
+    { '@type': 'PostalAddress', addressLocality: 'Roma', addressCountry: 'IT' },
+    { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
+    { '@type': 'PostalAddress', addressLocality: 'New York', addressCountry: 'US' },
+    { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
+    { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
+  ],
+};
+
 function buildLocaleUrl(pathname, code) {
   const url = new URL(pathname, SITE_ORIGIN || 'https://marxen-transform.preview.emergentagent.com');
   if (code === DEFAULT_LOCALE) {
@@ -60,8 +100,17 @@ function buildLocaleUrl(pathname, code) {
  *   image       string — absolute OG image URL (optional)
  *   type        string — og:type, default 'website' (use 'article' on blog detail)
  *   noindex     bool   — when true, sets robots noindex (e.g., 404)
+ *   jsonLd      object | array — page-specific schema.org node(s). Organization
+ *                                is always emitted in addition.
  */
-export default function SEOHead({ title, description, image, type = 'website', noindex = false }) {
+export default function SEOHead({
+  title,
+  description,
+  image,
+  type = 'website',
+  noindex = false,
+  jsonLd = null,
+}) {
   const { locale, isRtl } = useI18n();
   const location = useLocation();
 
@@ -97,10 +146,21 @@ export default function SEOHead({ title, description, image, type = 'website', n
     });
     setLink('alternate', buildLocaleUrl(location.pathname, DEFAULT_LOCALE), 'x-default');
 
+    // schema.org JSON-LD: sitewide Organization + page-specific node(s).
+    clearJsonLd();
+    addJsonLd({ '@context': 'https://schema.org', ...ORG_NODE });
+    if (jsonLd) {
+      const nodes = Array.isArray(jsonLd) ? jsonLd : [jsonLd];
+      nodes.forEach((n) => {
+        if (!n) return;
+        addJsonLd(n['@context'] ? n : { '@context': 'https://schema.org', ...n });
+      });
+    }
+
     // Document language & direction
     document.documentElement.lang = locale;
     document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
-  }, [title, description, image, type, noindex, locale, location.pathname, location.search, isRtl]);
+  }, [title, description, image, type, noindex, jsonLd, locale, location.pathname, location.search, isRtl]);
 
   return null;
 }

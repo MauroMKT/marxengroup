@@ -5,6 +5,7 @@ import { getCaseBySlug, CASE_STUDIES } from '../data/cases';
 import { getMacroBySlug, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { caseStudyArticleSchema, breadcrumbSchema } from '../lib/jsonld';
 import { ArrowLeft, ArrowRight, MapPin, Calendar, Briefcase } from 'lucide-react';
 
 export default function CaseDetailPage() {
@@ -24,6 +25,22 @@ export default function CaseDetailPage() {
         description={localized(c.summary, locale)}
         image={c.image}
         type="article"
+        jsonLd={[
+          caseStudyArticleSchema({
+            caseItem: c,
+            locale,
+            headline: localized(c.title, locale),
+            description: localized(c.summary, locale),
+          }),
+          breadcrumbSchema({
+            locale,
+            items: [
+              { name: t.nav.home, path: '/' },
+              { name: t.nav.cases, path: '/case-studies' },
+              { name: localized(c.title, locale), path: `/case-studies/${c.slug}` },
+            ],
+          }),
+        ]}
       />
       <section className="container-prose">
         <Link
