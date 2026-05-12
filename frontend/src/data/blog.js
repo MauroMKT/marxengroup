@@ -652,7 +652,7 @@ Il 2026 si apre con tassi di interesse più stabili e valutazioni più razionali
 
 **Italia → Stati Uniti**: brand di lusso, hospitality e food&beverage cercano accesso al consumatore USA.
 **LATAM → Europa**: agritech, fintech e consumer brand argentini/peruviani vogliono valuta forte ed export stabili.
-**Germania → CEE/Caucaso**: software house tedesche scoprono il talento e la struttura costi di Tbilisi e Cracovia.
+**Germania → CEE/Caucaso**: software house tedesche scoprono il talento e la struttura costi di Batumi e Cracovia.
 
 ## Errori ricorrenti nella due diligence commerciale
 
@@ -686,7 +686,7 @@ Le M&A cross-border vincenti non sono quelle con il prezzo migliore: sono quelle
 
 **Italy → USA**: luxury, hospitality, F&B seeking US consumer access.
 **LATAM → Europe**: agritech, fintech, consumer brands chasing strong currency and stable exports.
-**Germany → CEE/Caucasus**: software houses discovering Tbilisi and Krakow talent + cost structure.
+**Germany → CEE/Caucasus**: software houses discovering Batumi and Krakow talent + cost structure.
 
 ## Recurring DD mistakes
 
@@ -1419,25 +1419,25 @@ The 2025 season confirmed Costa Smeralda as one of Europe's most resilient hospi
 We support 5-star resort owners in end-to-end repositioning: brand audit, design refresh, staff training, revenue strategy, 3-year capex plan. Our "Costa Mediterranea" case delivered +41% ADR and guest NPS from 41 to 78 in season one.`,
   }),
   post({
-    slug: 'mercato-immobiliare-tbilisi-2026',
+    slug: 'mercato-immobiliare-batumi-2026',
     macro: 'real-estate',
     date: '2026-01-09',
     readMinutes: 8,
     author: 'Marxen Editorial',
     image:
       'https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1800&q=85',
-    tags: ['Tbilisi', 'Emerging Markets', 'Investment'],
+    tags: ['Batumi', 'Emerging Markets', 'Investment'],
     title: {
-      it: 'Mercato immobiliare di Tbilisi nel 2026: la frontiera europea che gli investitori istituzionali stanno scoprendo',
-      en: 'Tbilisi real estate in 2026: the European frontier institutional investors are discovering',
+      it: 'Mercato immobiliare di Batumi nel 2026: la frontiera europea che gli investitori istituzionali stanno scoprendo',
+      en: 'Batumi real estate in 2026: the European frontier institutional investors are discovering',
     },
     excerpt: {
-      it: 'Crescita demografica, infrastrutture in espansione, fiscalità favorevole: cosa rende oggi Tbilisi una delle opportunità più interessanti del Caucaso.',
-      en: 'Demographic growth, expanding infrastructure, favorable taxation: why Tbilisi is one of the most compelling Caucasus opportunities.',
+      it: 'Crescita demografica, infrastrutture in espansione, fiscalità favorevole: cosa rende oggi Batumi una delle opportunità più interessanti del Caucaso.',
+      en: 'Demographic growth, expanding infrastructure, favorable taxation: why Batumi is one of the most compelling Caucasus opportunities.',
     },
-    bodyIt: `## Tbilisi, la frontiera
+    bodyIt: `## Batumi, la frontiera
 
-Per anni Tbilisi è stata una destinazione turistica di nicchia. Nel 2026 è diventata una delle opportunità immobiliari più interessanti dell'area extra-UE accessibile a investitori europei.
+Per anni Batumi è stata una destinazione turistica di nicchia. Nel 2026 è diventata una delle opportunità immobiliari più interessanti dell'area extra-UE accessibile a investitori europei.
 
 ## I fondamentali
 
@@ -1448,7 +1448,7 @@ Per anni Tbilisi è stata una destinazione turistica di nicchia. Nel 2026 è div
 
 ## Tre tipologie di asset interessanti
 
-**1. Residenziale premium nel quartiere Vake**: yield 7-9%, prezzi ancora 40-60% sotto Bratislava o Budapest.
+**1. Residenziale premium sulla Riviera del Mar Nero**: yield 7-9%, prezzi ancora 40-60% sotto Bratislava o Budapest.
 
 **2. Boutique hotel**: il flusso turistico è raddoppiato in tre anni; gli hotel 4-5 stelle ben gestiti raggiungono ADR €180-260.
 
@@ -1462,10 +1462,10 @@ Per anni Tbilisi è stata una destinazione turistica di nicchia. Nel 2026 è div
 
 ## Il framework Marxen
 
-Operiamo a Tbilisi tramite veicoli strutturati Lussemburgo + GP locale, con due diligence rigorosa e governance investor-friendly. Il nostro fondo "Mtatsminda Residences" ha chiuso €18M di AUM in due closing successivi e gestisce 9 asset in pipeline.`,
-    bodyEn: `## Tbilisi, the frontier
+Operiamo a Batumi tramite veicoli strutturati Lussemburgo + GP locale, con due diligence rigorosa e governance investor-friendly. Il nostro fondo "Batumi Boulevard Residences" ha chiuso €18M di AUM in due closing successivi e gestisce 9 asset in pipeline.`,
+    bodyEn: `## Batumi, the frontier
 
-For years Tbilisi was a niche tourist destination. In 2026 it became one of the most compelling extra-EU real estate opportunities accessible to European investors.
+For years Batumi was a niche tourist destination. In 2026 it became one of the most compelling extra-EU real estate opportunities accessible to European investors.
 
 ## Fundamentals
 
@@ -1476,7 +1476,7 @@ For years Tbilisi was a niche tourist destination. In 2026 it became one of the 
 
 ## Three interesting asset types
 
-**1. Premium residential in Vake**: yield 7-9%, prices 40-60% below Bratislava or Budapest.
+**1. Premium residential on the Black Sea Riviera**: yield 7-9%, prices 40-60% below Bratislava or Budapest.
 **2. Boutique hotels**: tourist flow doubled in three years; well-managed 4-5 stars reach ADR €180-260.
 **3. Historic-center mixed-use redevelopment**: value-add on underused premium buildings.
 
@@ -1488,7 +1488,7 @@ For years Tbilisi was a niche tourist destination. In 2026 it became one of the 
 
 ## The Marxen framework
 
-We operate in Tbilisi via Luxembourg + local GP structures, with rigorous DD and investor-friendly governance. Our "Mtatsminda Residences" fund closed €18M AUM across two closings and manages 9 pipeline assets.`,
+We operate in Batumi via Luxembourg + local GP structures, with rigorous DD and investor-friendly governance. Our "Batumi Boulevard Residences" fund closed €18M AUM across two closings and manages 9 pipeline assets.`,
   }),
 ];
 

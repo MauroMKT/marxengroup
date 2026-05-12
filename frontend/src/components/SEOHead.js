@@ -77,7 +77,7 @@ const ORG_NODE = {
     { '@type': 'PostalAddress', addressLocality: 'Madrid', addressCountry: 'ES' },
     { '@type': 'PostalAddress', addressLocality: 'New York', addressCountry: 'US' },
     { '@type': 'PostalAddress', addressLocality: 'Buenos Aires', addressCountry: 'AR' },
-    { '@type': 'PostalAddress', addressLocality: 'Tbilisi', addressCountry: 'GE' },
+    { '@type': 'PostalAddress', addressLocality: 'Batumi', addressCountry: 'GE' },
   ],
 };
 

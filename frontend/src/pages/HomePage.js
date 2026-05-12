@@ -38,7 +38,7 @@ const CITY_LIST = [
   'Roma',
   'Madrid',
   'Buenos Aires',
-  'Tbilisi',
+  'Batumi',
   'Frankfurt',
   'Lima',
   'Milano',
