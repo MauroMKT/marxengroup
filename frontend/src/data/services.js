@@ -354,6 +354,8 @@ export const MACRO_CATEGORIES = [
   },
 ];
 
+import overlay from './i18n_overlay.json';
+
 export function getMacroBySlug(slug) {
   return MACRO_CATEGORIES.find((m) => m.slug === slug);
 }
@@ -361,5 +363,11 @@ export function getMacroBySlug(slug) {
 export function localized(field, locale, fallback = 'en') {
   if (!field) return '';
   if (typeof field === 'string') return field;
-  return field[locale] || field[fallback] || field.en || field.it || '';
+  // Direct hit on the requested locale.
+  if (field[locale]) return field[locale];
+  // Fallback to translation overlay keyed by the IT source string.
+  if (field.it && overlay && overlay[locale] && overlay[locale][field.it]) {
+    return overlay[locale][field.it];
+  }
+  return field[fallback] || field.en || field.it || '';
 }

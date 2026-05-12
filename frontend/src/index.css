@@ -28,6 +28,33 @@ body {
   font-feature-settings: 'ss01', 'ss02';
 }
 
+/* RTL & CJK locale overrides: serif display font has poor Arabic/CJK coverage,
+   so we fall back to native system fonts and disable negative letter-spacing
+   which breaks Arabic letter joining and Chinese rendering. */
+html[lang='ar'] .font-display,
+html[lang='ar'] h1,
+html[lang='ar'] h2,
+html[lang='ar'] h3 {
+  font-family: 'Tajawal', 'Cairo', 'Noto Naskh Arabic', 'Segoe UI', system-ui, sans-serif !important;
+  letter-spacing: 0 !important;
+  word-break: normal;
+}
+html[lang='ar'] body,
+html[lang='ar'] {
+  font-family: 'Tajawal', 'Cairo', 'Noto Naskh Arabic', system-ui, sans-serif;
+}
+html[lang='zh'] .font-display,
+html[lang='zh'] h1,
+html[lang='zh'] h2,
+html[lang='zh'] h3 {
+  font-family: '"Noto Serif SC"', 'Source Han Serif SC', 'PingFang SC', 'Songti SC', serif !important;
+  letter-spacing: 0 !important;
+}
+html[lang='ru'] .font-display {
+  /* Playfair Display has Cyrillic but tighten spacing slightly */
+  letter-spacing: -0.01em;
+}
+
 /* Hero H1 */
 .hero-h1 {
   font-size: clamp(2.8rem, 7.5vw, 6.8rem);

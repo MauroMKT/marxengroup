@@ -6,10 +6,15 @@ import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import { ArrowLeft, ArrowRight, Clock, Calendar, User, ArrowUpRight } from 'lucide-react';
 
+const LOCALE_BCP47 = {
+  it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
+  pt: 'pt-PT', ru: 'ru-RU', zh: 'zh-CN', ar: 'ar-SA',
+};
+
 function formatDate(dateStr, locale) {
   try {
     const d = new Date(dateStr);
-    return d.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', {
+    return d.toLocaleDateString(LOCALE_BCP47[locale] || 'en-US', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
@@ -175,6 +180,8 @@ export default function BlogDetailPage() {
   const { slug } = useParams();
   const { t, locale } = useI18n();
   const post = getPostBySlug(slug);
+  const [translatedBody, setTranslatedBody] = React.useState(null);
+  const [bodyLoading, setBodyLoading] = React.useState(false);
 
   React.useEffect(() => {
     if (!post) return;
@@ -185,11 +192,43 @@ export default function BlogDetailPage() {
     };
   }, [post, locale, t.meta.suffix]);
 
+  // Lazy-fetch translated markdown body for non-default locales.
+  React.useEffect(() => {
+    if (!post) return;
+    if (locale === 'it' || locale === 'en') {
+      setTranslatedBody(null);
+      return;
+    }
+    let cancelled = false;
+    setBodyLoading(true);
+    setTranslatedBody(null);
+    fetch(`/blog_bodies/${locale}.json`)
+      .then((r) => (r.ok ? r.json() : {}))
+      .then((map) => {
+        if (cancelled) return;
+        setTranslatedBody(map && map[post.slug] ? map[post.slug] : null);
+      })
+      .catch(() => {
+        if (!cancelled) setTranslatedBody(null);
+      })
+      .finally(() => {
+        if (!cancelled) setBodyLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [post, locale]);
+
   if (!post) return <Navigate to="/blog" replace />;
 
   const macro = MACRO_CATEGORIES.find((m) => m.slug === post.macro);
   const related = getRelatedPosts(post);
-  const body = locale === 'it' ? post.bodyIt : post.bodyEn;
+  const body =
+    locale === 'it'
+      ? post.bodyIt
+      : locale === 'en'
+      ? post.bodyEn
+      : translatedBody || post.bodyEn;
 
   return (
     <main className="pt-32 pb-24" data-testid={`blog-detail-${slug}`}>

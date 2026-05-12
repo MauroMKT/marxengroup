@@ -1,0 +1,38 @@
+{
+  "summary": "Iteration 5 (Multilingual i18n full pass) — Tested all 9 locales (IT/EN/ES/FR/DE/PT/RU/ZH/AR) on Home, /services, /services/marketing-digital, /case-studies, /case-studies/helios-retail-usa, /blog, /blog/documenti-rogito-italia-2026, /contact. ZERO white pages, ZERO JS pageerror/console-error across all 63 page loads. CRITICAL REGRESSION RESOLVED: /blog renders 15 cards in EVERY locale (it=5465 chars, en=5097, es=5753, fr=5845, de=5787, pt=5582, ru=5550, zh=2267, ar=4982). Services 'Tre orizzonti' marker translated correctly in all 9 locales (Tres horizontes / Trois horizons / Drei Horizonte / Três horizontes / Три горизонт / 三 / ثلاثة). Blog detail lazy-fetch of /blog_bodies/{locale}.json confirmed via network listener: ES/FR/DE/PT/RU/ZH/AR each triggered exactly ONE fetch of their respective JSON; IT/EN correctly skipped the fetch (inline bodyIt/bodyEn). 13 H2 sections rendered in every locale for the rogito article. Language switcher dropdown exposes all 9 data-testids (language-option-{it,en,es,fr,de,pt,ru,zh,ar}-desktop); clicking ES persists 'es' in localStorage 'marxen.locale'. RTL: document.documentElement.dir='rtl' for ar, 'ltr' for others. AR h1 font-family = 'Tajawal, Cairo, Noto Naskh Arabic, ...' with letter-spacing=normal (negative ls correctly disabled). ZH h1 font-family = 'Noto Serif SC, Source Han Serif SC, PingFang SC, ...'. Tag filter blog-filter-marketing-digital in FR narrows list from 15 to 5 cards. FR blog list dates render with 'janvier' / 'mai'; DE renders 'JANUAR' (uppercased via CSS — visually verified in screenshot). Contact form ES: testids contact-input-{name,email,company,phone,message,submit} present, full form labels translated (NOMBRE COMPLETO / EMAIL PROFESIONAL / EMPRESA / TELÉFONO / ÁREA DE INTERÉS / TU PROYECTO / ENVIAR MENSAJE), submit succeeded (data-testid='contact-success' rendered). FR case-detail hero/category/PAYS/ANNÉE/SECTEUR all translated.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {
+        "component": "ContactPage form footer",
+        "issue": "Hardcoded English string '* REQUIRED FIELDS' is shown in non-EN locales (ES/FR/DE/AR and presumably PT/RU/ZH). The rest of the form (labels, placeholders, submit button) is properly translated via i18n dictionary, but this small note bypasses translations.js.",
+        "selector": "form text node containing '* REQUIRED FIELDS'",
+        "priority": "LOW"
+      }
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "LOW: Move the '* REQUIRED FIELDS' string in ContactPage.js into translations.js (t.contact.required_fields_hint or similar) so it translates across all 9 locales. Currently visible verbatim in ES/FR/DE/AR (and PT/RU/ZH).",
+    "Carry-over from iter4 (still open, optional): Inline strings in BlogDetailPage sidebar ('Vuoi parlarne con un nostro partner?' / 'Want to discuss with one of our partners?') should also use the dictionary — same pattern as the bug above.",
+    "Optional (carry-over): Splitting /app/frontend/src/data/blog.js (~1300 lines) into one file per post.",
+    "Optional (carry-over): silence React Router v7 future-flag console warnings."
+  ],
+  "critical_code_review_comments": [
+    "i18n overlay design is sound: 225-key short-string overlay (i18n_overlay.json) + lazy-loaded long-body JSON files (/blog_bodies/{locale}.json) keep initial JS bundle small while still serving full translations on demand.",
+    "Single residual hardcoded English string in ContactPage shows the i18n audit isn't 100% complete — recommend a quick grep for /[A-Z]{4,}/ and English-only words in JSX text nodes inside src/pages/*.js to find any remaining leaks.",
+    "RTL handling is clean: I18nContext sets dir=rtl only for 'ar', and src/index.css scopes Tajawal + letter-spacing:normal to [lang=ar]. Verified visually that AR home + AR blog list + AR case-detail layouts flip correctly.",
+    "Network behavior is optimal: confirmed via request interception that /blog_bodies/{locale}.json is fetched exactly once per blog-detail visit in non-IT/EN locales and not at all in IT/EN — no duplicate fetches or fallback waterfall in dev.",
+    "Data-testid coverage on the language switcher is excellent (language-switcher-button-desktop + language-option-{code}-desktop for all 9 locales), enabling deterministic tests."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped per request)", "frontend": "~98% (all 9 locales pass on all 7 page types; one minor hardcoded English string in contact form footer)"},
+  "test_credentials": "N/A",
+  "seed_data_creation": "1 new TEST_-prefixed lead in MongoDB from contact form ES submission (TEST_Iter5_ES / test_iter5_es@example.com). Benign.",
+  "retest_needed": false,
+  "main_agent_can_self_test": true,
+  "context_for_next_testing_agent": "Multilingual coverage verified across 63 page loads (9 locales × 7 critical pages) with zero JS errors and zero white pages. Use localStorage 'marxen.locale' to switch locales without clicking the dropdown (faster). Lazy-fetch confirmed via page.on('request') filtering for 'blog_bodies' substring. Language switcher testids: language-switcher-button-desktop, language-option-{it|en|es|fr|de|pt|ru|zh|ar}-desktop. The /blog regression (white page in non-EN locales) is FIXED. The only outstanding i18n leak is '* REQUIRED FIELDS' in ContactPage which is hardcoded English in all non-EN locales. AR RTL + Tajawal font + ZH Noto Serif SC font all properly loaded.",
+  "rca of the issue": "No critical bugs this iteration. The '* REQUIRED FIELDS' string is the last remaining i18n leak — likely originates from a literal in ContactPage.js JSX (around the form footer) that wasn't moved to the t.contact namespace when the translation pipeline ran. The translation pipeline auto-generated overlays for known IT source keys but didn't see this English-only literal because it isn't in the IT source. Mitigation: add `required_fields_hint: '* Campi obbligatori'` to t.contact and replace the JSX literal with {t.contact.required_fields_hint}."
+}

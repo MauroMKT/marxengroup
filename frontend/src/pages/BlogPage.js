@@ -6,10 +6,15 @@ import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import { ArrowUpRight, Clock, Tag as TagIcon } from 'lucide-react';
 
+const LOCALE_BCP47 = {
+  it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
+  pt: 'pt-PT', ru: 'ru-RU', zh: 'zh-CN', ar: 'ar-SA',
+};
+
 function formatDate(dateStr, locale) {
   try {
     const d = new Date(dateStr);
-    return d.toLocaleDateString(locale === 'it' ? 'it-IT' : 'en-US', {
+    return d.toLocaleDateString(LOCALE_BCP47[locale] || 'en-US', {
       day: 'numeric',
       month: 'long',
       year: 'numeric',
