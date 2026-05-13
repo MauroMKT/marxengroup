@@ -25,6 +25,13 @@ export default function ContactPage() {
   const [status, setStatus] = React.useState('idle'); // idle | sending | success | error
   const [error, setError] = React.useState(null);
 
+  // Anti-spam guards (zero UX cost for humans):
+  //   - mountedAt: timestamp set when the page mounts; the backend rejects
+  //     submissions faster than 3 seconds (bots fill forms instantly).
+  //   - honeypot: a CSS-hidden field humans never see; bots fill every input.
+  const mountedAt = React.useRef(Date.now());
+  const [honeypot, setHoneypot] = React.useState('');
+
   function update(k) {
     return (e) => setForm((f) => ({ ...f, [k]: e.target.value }));
   }
@@ -42,6 +49,9 @@ export default function ContactPage() {
         interest: form.interest || null,
         message: form.message,
         locale,
+        // Anti-spam payload — silently consumed by the backend.
+        website: honeypot,
+        elapsed_ms: Date.now() - mountedAt.current,
       });
       setStatus('success');
       setForm({ name: '', email: '', company: '', phone: '', interest: '', message: '' });
@@ -109,6 +119,31 @@ export default function ContactPage() {
               className="bg-navy-800 border border-white/10 p-8 md:p-12 space-y-6"
               data-testid="contact-form"
             >
+              {/* Honeypot — invisible to humans, irresistible for bots.
+                  Real users never fill this; the backend rejects submissions
+                  where this is non-empty. Hidden via CSS off-screen positioning
+                  (more reliable than display:none, which some bots detect). */}
+              <div
+                aria-hidden="true"
+                style={{
+                  position: 'absolute',
+                  left: '-10000px',
+                  width: '1px',
+                  height: '1px',
+                  overflow: 'hidden',
+                }}
+              >
+                <label htmlFor="website-url">Website (leave blank)</label>
+                <input
+                  id="website-url"
+                  type="text"
+                  name="website"
+                  tabIndex={-1}
+                  autoComplete="off"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                />
+              </div>
               <div className="grid md:grid-cols-2 gap-5">
                 <div>
                   <label className="block text-chrome-200 text-xs uppercase tracking-[0.28em] mb-2">

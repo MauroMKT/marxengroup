@@ -1,12 +1,14 @@
-from fastapi import FastAPI, APIRouter, HTTPException, status
+from fastapi import FastAPI, APIRouter, HTTPException, Request, status
 from fastapi.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr
 from typing import Optional, List
+from collections import deque
 from datetime import datetime, timezone
 from dotenv import load_dotenv
 from pathlib import Path
 import os
+import time
 import uuid
 import logging
 
@@ -26,6 +28,35 @@ logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("marxen")
 
 
+# ---------- Anti-spam: rate limiter (in-memory sliding window) ----------
+# Simple per-IP sliding window. In a multi-replica deployment swap for Redis,
+# but for the current single-process backend this is sufficient and dependency-free.
+_RATE_LIMIT_WINDOW_S = 3600          # 1 hour
+_RATE_LIMIT_MAX_REQUESTS = 5         # leads per IP per hour
+_MIN_FORM_FILL_MS = 3000             # bot if submission lands faster than this
+_rate_buckets: dict[str, deque] = {}
+
+
+def _client_ip(request: Request) -> str:
+    fwd = request.headers.get("x-forwarded-for")
+    if fwd:
+        return fwd.split(",")[0].strip()
+    return request.client.host if request.client else "unknown"
+
+
+def _rate_check(ip: str) -> bool:
+    """Return True if the request is within the rate limit, False otherwise."""
+    now = time.monotonic()
+    bucket = _rate_buckets.setdefault(ip, deque())
+    cutoff = now - _RATE_LIMIT_WINDOW_S
+    while bucket and bucket[0] < cutoff:
+        bucket.popleft()
+    if len(bucket) >= _RATE_LIMIT_MAX_REQUESTS:
+        return False
+    bucket.append(now)
+    return True
+
+
 # ---------- Models ----------
 
 class LeadCreate(BaseModel):
@@ -36,6 +67,11 @@ class LeadCreate(BaseModel):
     interest: Optional[str] = Field(default=None, max_length=80)  # macro category slug
     message: str = Field(min_length=5, max_length=4000)
     locale: Optional[str] = Field(default="it", max_length=8)
+    # ----- anti-spam fields (silently consumed, never persisted) -----
+    # Honeypot: hidden input legitimate users never see. Bots fill every field.
+    website: Optional[str] = Field(default=None, max_length=500)
+    # Milliseconds between page-mount and submission. Bots blast forms <1s.
+    elapsed_ms: Optional[int] = Field(default=None, ge=0)
 
 
 class Lead(BaseModel):
@@ -77,7 +113,39 @@ async def health():
 
 
 @api_router.post("/leads", response_model=Lead, status_code=status.HTTP_201_CREATED)
-async def create_lead(payload: LeadCreate):
+async def create_lead(payload: LeadCreate, request: Request):
+    ip = _client_ip(request)
+
+    # Honeypot — if filled, the request is from a bot. Pretend success so the
+    # bot logs a "win" and moves on; never persist.
+    if payload.website:
+        logger.warning("Honeypot triggered ip=%s email=%s", ip, payload.email)
+        fake_doc = {
+            "id": str(uuid.uuid4()),
+            "name": payload.name.strip(),
+            "email": payload.email.lower(),
+            "company": None,
+            "phone": None,
+            "interest": payload.interest,
+            "message": payload.message.strip()[:200],
+            "locale": (payload.locale or "it").lower(),
+            "created_at": datetime.now(timezone.utc).isoformat(),
+        }
+        return Lead(**fake_doc)
+
+    # Time-trap — submission faster than 3s after the page mounted is bot-like.
+    if payload.elapsed_ms is not None and payload.elapsed_ms < _MIN_FORM_FILL_MS:
+        logger.warning(
+            "Time-trap triggered ip=%s elapsed=%sms email=%s",
+            ip, payload.elapsed_ms, payload.email,
+        )
+        raise HTTPException(status_code=400, detail="invalid_submission")
+
+    # Per-IP rate limit.
+    if not _rate_check(ip):
+        logger.warning("Rate limit exceeded ip=%s email=%s", ip, payload.email)
+        raise HTTPException(status_code=429, detail="too_many_requests")
+
     doc = {
         "id": str(uuid.uuid4()),
         "name": payload.name.strip(),
@@ -87,11 +155,13 @@ async def create_lead(payload: LeadCreate):
         "interest": payload.interest,
         "message": payload.message.strip(),
         "locale": (payload.locale or "it").lower(),
+        "ip": ip,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.leads.insert_one(doc.copy())  # copy to avoid Mongo mutating with _id
     logger.info("New lead captured: %s (%s)", doc["email"], doc["interest"])
-    return Lead(**doc)
+    # Response model drops the IP (not in Lead schema).
+    return Lead(**{k: v for k, v in doc.items() if k != "ip"})
 
 
 @api_router.get("/leads", response_model=List[Lead])
