@@ -281,10 +281,10 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={120}>
                 <h2 className="font-display text-[2.6rem] md:text-6xl lg:text-[5rem] text-white leading-[0.98] mt-7 tracking-tight">
-                  {localized({ it: 'Tre orizzonti.', en: 'Three horizons.' }, locale)}
+                  {localized({ it: 'Tre orizzonti', en: 'Three horizons' }, locale)}
                   <br />
                   <span className="text-chrome italic">
-                    {localized({ it: 'Un solo metodo.', en: 'One method.' }, locale)}
+                    {localized({ it: 'Un solo metodo', en: 'One method' }, locale)}
                   </span>
                 </h2>
               </Reveal>
@@ -377,11 +377,11 @@ export default function HomePage() {
               </Reveal>
               <Reveal delay={120}>
                 <h2 className="font-display text-[2.4rem] md:text-5xl lg:text-[4.6rem] text-white leading-[1] mt-7 tracking-tight">
-                  {localized({ it: 'Quattro passi.', en: 'Four steps.' }, locale)}
+                  {localized({ it: 'Quattro passi', en: 'Four steps' }, locale)}
                   <br />
                   <span className="text-chrome-shimmer italic">
                     {localized(
-                      { it: 'Un solo principio.', en: 'One principle.' },
+                      { it: 'Un solo principio', en: 'One principle' },
                       locale
                     )}
                   </span>
