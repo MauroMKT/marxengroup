@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ComposableMap, Geographies, Geography, Line, Marker } from 'react-simple-maps';
+import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps';
+import { geoEqualEarth, geoPath } from 'd3-geo';
 import { useI18n } from '../i18n/I18nContext';
 import { CASE_STUDIES } from '../data/cases';
 import { localized } from '../data/services';
@@ -89,6 +90,25 @@ export default function WorldMap() {
 
   const headline = HEADLINE[locale] || HEADLINE.en;
 
+  // Pre-compute geodesic SVG paths for the 6 routes radiating from the Italian
+  // HQ. We mirror ComposableMap's projection config (geoEqualEarth, scale 165,
+  // center [10, 25], default 800x600 viewBox, translate [400, 300]) so paths
+  // align pixel-perfect with the underlying map.
+  const ROUTES = React.useMemo(() => {
+    const projection = geoEqualEarth()
+      .scale(165)
+      .center([10, 25])
+      .translate([400, 300]);
+    const pathGen = geoPath(projection);
+    return Object.entries(MARKERS)
+      .filter(([iso]) => iso !== 'IT')
+      .map(([iso, coords]) => ({
+        iso,
+        d: pathGen({ type: 'LineString', coordinates: [MARKERS.IT, coords] }),
+      }))
+      .filter((r) => r.d); // some lines clip out at extreme projections
+  }, []);
+
   return (
     <section className="container-prose" data-testid="world-map">
       <div className="grid lg:grid-cols-12 gap-10 lg:gap-16 items-start">
@@ -165,31 +185,51 @@ export default function WorldMap() {
                   })
                 }
               </Geographies>
-              {/* Flight routes: 6 geodesics radiating from the Rome HQ,
-                  each with a flowing dashed stroke and a luminous dot that
-                  travels along the great circle. CSS keyframes are declared
-                  inline so we don't pollute global styles. */}
-              {Object.entries(MARKERS)
-                .filter(([iso]) => iso !== 'IT')
-                .map(([iso, coords], idx) => {
-                  const delay = idx * 600; // staggered choreography
-                  return (
-                    <Line
-                      key={`route-${iso}`}
-                      from={MARKERS.IT}
-                      to={coords}
+              {/* Flight routes: custom geodesic SVG paths + a luminous dot that
+                  travels each path via <animateMotion>. Paths are pre-computed
+                  with the same d3-geo projection ComposableMap uses, so they
+                  align perfectly with the underlying countries. */}
+              {ROUTES.map(({ iso, d }, idx) => {
+                const pathId = `marxen-route-${iso}`;
+                const delay = idx * 0.6; // staggered choreography
+                return (
+                  <g key={`route-${iso}`}>
+                    <path
+                      id={pathId}
+                      d={d}
+                      fill="none"
                       stroke={activeIso === iso ? '#E8ECF1' : '#C0C5CC'}
                       strokeWidth={activeIso === iso ? 1.6 : 1}
                       strokeLinecap="round"
                       strokeDasharray="3 6"
                       style={{
                         opacity: activeIso && activeIso !== iso ? 0.18 : 0.55,
-                        animation: `marxen-route-flow 6s linear infinite ${delay}ms`,
+                        animation: `marxen-route-flow 6s linear infinite ${delay}s`,
                         transition: 'opacity 320ms ease, stroke 320ms ease',
                       }}
                     />
-                  );
-                })}
+                    {/* Travelling luminous dot — premium airline-style cue. */}
+                    <circle
+                      r={2.6}
+                      fill="#ffffff"
+                      style={{
+                        filter: 'drop-shadow(0 0 4px rgba(232,236,241,0.9))',
+                        opacity: activeIso && activeIso !== iso ? 0.25 : 1,
+                        transition: 'opacity 320ms ease',
+                      }}
+                    >
+                      <animateMotion
+                        dur="5.6s"
+                        repeatCount="indefinite"
+                        begin={`${delay}s`}
+                        rotate="auto"
+                      >
+                        <mpath href={`#${pathId}`} />
+                      </animateMotion>
+                    </circle>
+                  </g>
+                );
+              })}
               {Object.entries(MARKERS).map(([iso, coords], idx) => {
                 const isActive = activeIso === iso;
                 return (
