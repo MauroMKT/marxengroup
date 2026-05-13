@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ComposableMap, Geographies, Geography, Marker } from 'react-simple-maps';
+import { ComposableMap, Geographies, Geography, Line, Marker } from 'react-simple-maps';
 import { useI18n } from '../i18n/I18nContext';
 import { CASE_STUDIES } from '../data/cases';
 import { localized } from '../data/services';
@@ -165,17 +165,51 @@ export default function WorldMap() {
                   })
                 }
               </Geographies>
-              {Object.entries(MARKERS).map(([iso, coords]) => {
+              {/* Flight routes: 6 geodesics radiating from the Rome HQ,
+                  each with a flowing dashed stroke and a luminous dot that
+                  travels along the great circle. CSS keyframes are declared
+                  inline so we don't pollute global styles. */}
+              {Object.entries(MARKERS)
+                .filter(([iso]) => iso !== 'IT')
+                .map(([iso, coords], idx) => {
+                  const delay = idx * 600; // staggered choreography
+                  return (
+                    <Line
+                      key={`route-${iso}`}
+                      from={MARKERS.IT}
+                      to={coords}
+                      stroke={activeIso === iso ? '#E8ECF1' : '#C0C5CC'}
+                      strokeWidth={activeIso === iso ? 1.6 : 1}
+                      strokeLinecap="round"
+                      strokeDasharray="3 6"
+                      style={{
+                        opacity: activeIso && activeIso !== iso ? 0.18 : 0.55,
+                        animation: `marxen-route-flow 6s linear infinite ${delay}ms`,
+                        transition: 'opacity 320ms ease, stroke 320ms ease',
+                      }}
+                    />
+                  );
+                })}
+              {Object.entries(MARKERS).map(([iso, coords], idx) => {
                 const isActive = activeIso === iso;
                 return (
                   <Marker key={iso} coordinates={coords}>
-                    {/* Pulse ring for active marker */}
+                    {/* Always-on subtle pulse ring (cinematic) */}
+                    <circle
+                      r={6}
+                      fill="rgba(192,197,204,0.7)"
+                      style={{
+                        transformOrigin: 'center',
+                        animation: `marxen-marker-pulse 2.8s ease-out ${idx * 0.32}s infinite`,
+                      }}
+                    />
+                    {/* Larger emphasis ring when active */}
                     {isActive && (
-                      <circle r={12} fill="rgba(192,197,204,0.18)" />
+                      <circle r={14} fill="rgba(232,236,241,0.22)" />
                     )}
                     <circle
                       r={isActive ? 5 : 3.5}
-                      fill="#C0C5CC"
+                      fill="#E8ECF1"
                       stroke="#0a0f17"
                       strokeWidth={1}
                       style={{ transition: 'r 280ms ease' }}
