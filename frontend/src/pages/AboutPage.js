@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/I18nContext';
 import { localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import WorldMap from '../components/WorldMap';
 import { aboutPageSchema } from '../lib/jsonld';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
@@ -91,6 +92,13 @@ export default function AboutPage() {
             </Reveal>
           );
         })}
+      </section>
+
+      {/* Global footprint map */}
+      <section className="mt-28">
+        <Reveal>
+          <WorldMap />
+        </Reveal>
       </section>
 
       <section className="container-prose mt-28">

@@ -5,6 +5,7 @@ import Reveal from '../components/Reveal';
 import CountUp from '../components/CountUp';
 import Marquee from '../components/Marquee';
 import SEOHead from '../components/SEOHead';
+import WorldMap from '../components/WorldMap';
 import { websiteSchema } from '../lib/jsonld';
 import { localized, MACRO_CATEGORIES } from '../data/services';
 import { CASE_STUDIES } from '../data/cases';
@@ -617,6 +618,14 @@ export default function HomePage() {
             ))}
           </div>
         </div>
+      </section>
+
+      {/* ============== WORLD MAP — global footprint ============== */}
+      <section className="relative bg-navy-900 section-pad overflow-hidden" data-testid="home-world-map-section">
+        <div className="absolute inset-0 grain pointer-events-none opacity-50" />
+        <Reveal>
+          <WorldMap />
+        </Reveal>
       </section>
 
       {/* ============== CTA STRIP ============== */}
