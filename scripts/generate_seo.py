@@ -29,8 +29,8 @@ def macro_slugs():
     # Pull top-level macro slugs (only inside MACRO_CATEGORIES block; we keep them
     # by listing the first occurrence after each "{" that has a known set).
     candidates = re.findall(r"slug:\s*'([^']+)'", text)
-    # Keep only the known 3 top-level macros to avoid sub-service slugs.
-    known = {"marketing-digital", "business-development", "real-estate"}
+    # Keep only the known top-level macros to avoid sub-service slugs.
+    known = {"marketing-digital", "business-development", "sistemi-integrati-gestione"}
     return [s for s in candidates if s in known]
 
 

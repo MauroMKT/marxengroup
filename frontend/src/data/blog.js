@@ -989,7 +989,7 @@ There's no right answer, only trade-offs. The right question isn't "which CRM is
   // ============== REAL ESTATE INVESTMENTS (5) ==============
   post({
     slug: 'documenti-rogito-italia-2026',
-    macro: 'real-estate',
+    macro: 'business-development',
     date: '2026-01-23',
     readMinutes: 14,
     author: 'Marxen Editorial',
@@ -1218,7 +1218,7 @@ At Marxen we support Italian and international investors in structuring and exec
   }),
   post({
     slug: 'btr-germania-2026',
-    macro: 'real-estate',
+    macro: 'business-development',
     date: '2026-01-18',
     readMinutes: 8,
     author: 'Marxen Editorial',
@@ -1295,7 +1295,7 @@ We select BTR assets via proprietary ESG scoring, work with German local GPs alo
   }),
   post({
     slug: 'cross-border-deals-usa-italia',
-    macro: 'real-estate',
+    macro: 'business-development',
     date: '2026-01-13',
     readMinutes: 9,
     author: 'Marxen Editorial',
@@ -1372,7 +1372,7 @@ We work with integrated Rome + New York teams: legal structuring, taxation, docu
   }),
   post({
     slug: 'hospitality-luxury-costa-smeralda',
-    macro: 'real-estate',
+    macro: 'business-development',
     date: '2026-01-11',
     readMinutes: 7,
     author: 'Marxen Editorial',
@@ -1420,7 +1420,7 @@ We support 5-star resort owners in end-to-end repositioning: brand audit, design
   }),
   post({
     slug: 'mercato-immobiliare-batumi-2026',
-    macro: 'real-estate',
+    macro: 'business-development',
     date: '2026-01-09',
     readMinutes: 8,
     author: 'Marxen Editorial',

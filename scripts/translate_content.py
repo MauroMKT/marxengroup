@@ -31,8 +31,8 @@ load_dotenv("/app/backend/.env")
 from emergentintegrations.llm.chat import LlmChat, UserMessage  # noqa: E402
 
 EMERGENT_KEY = os.environ["EMERGENT_LLM_KEY"]
-MODEL_PROVIDER = "anthropic"
-MODEL_NAME = "claude-sonnet-4-5-20250929"
+MODEL_PROVIDER = "openai"
+MODEL_NAME = "gpt-5"
 
 TARGET_LOCALES = ["es", "fr", "de", "pt", "ru", "zh", "ar"]
 LOCALE_NAMES = {

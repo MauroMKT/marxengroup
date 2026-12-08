@@ -51,8 +51,8 @@ export default function AboutPage() {
           <p className="text-chrome-100 text-lg leading-relaxed">
             {localized(
               {
-                it: 'Marxen Group nasce dall\'incontro tra esperienze internazionali in marketing, sviluppo aziendale e investimenti immobiliari. Quando le tre discipline dialogano davvero, i risultati cambiano scala.',
-                en: 'Marxen Group was born from the intersection of international experiences in marketing, business development and real estate. When the three disciplines truly speak to each other, results change scale.',
+                it: 'Marxen Group nasce dall\'incontro tra esperienze internazionali in marketing, sviluppo aziendale e sistemi integrati di gestione. Quando le tre discipline dialogano davvero, i risultati cambiano scala.',
+                en: 'Marxen Group was born from the intersection of international experiences in marketing, business development and integrated management. When the three disciplines truly speak to each other, results change scale.',
               },
               locale
             )}

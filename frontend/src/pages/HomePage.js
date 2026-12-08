@@ -91,8 +91,8 @@ export default function HomePage() {
         title: localized({ it: 'Strategia integrata', en: 'Integrated strategy' }, locale),
         body: localized(
           {
-            it: 'Marketing, business development e real estate dialogano in un unico piano coerente.',
-            en: 'Marketing, business development and real estate speak in a single coherent plan.',
+            it: 'Marketing, business development e sistemi integrati di gestione dialogano in un unico piano coerente.',
+            en: 'Marketing, business development and integrated management speak in a single coherent plan.',
           },
           locale
         ),
