@@ -1,4 +1,4 @@
-// 15 case studies — 5 per macro category — distributed across USA, Peru, Italy, Spain, Georgia, Germany, Argentina.
+// 13 case studies — 5 marketing, 5 business development, 3 sistemi integrati di gestione (qualità, sicurezza, ambiente).
 // Realistic but fictional client names. Multi-locale text (full IT/EN).
 
 const cs = (data) => data;
@@ -378,7 +378,118 @@ export const CASE_STUDIES = [
     ],
   }),
 
-  // ==================== REAL ESTATE INVESTMENTS (5) ====================
+  // ==================== SISTEMI INTEGRATI DI GESTIONE (3) ====================
+  cs({
+    slug: 'meccanica-iso9001-italia',
+    macro: 'sistemi-integrati-gestione',
+    country: 'ITA',
+    countryLabel: { it: 'Italia', en: 'Italy' },
+    city: 'Brescia',
+    year: 2024,
+    sector: { it: 'Meccanica di Precisione', en: 'Precision Engineering' },
+    client: 'Officine Valtrompia',
+    image:
+      'https://images.unsplash.com/photo-1700727448686-b314cb5f9948?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Qualità certificata ISO 9001 per entrare nella filiera automotive',
+      en: 'ISO 9001 certified quality to enter the automotive supply chain',
+    },
+    summary: {
+      it: 'Sistema di gestione qualità costruito da zero e certificato al primo audit per un fornitore di componenti meccanici.',
+      en: 'Quality management system built from scratch and certified at first audit for a mechanical components supplier.',
+    },
+    challenge: {
+      it: 'L\'azienda perdeva gare con i grandi gruppi automotive per assenza di certificazione: processi non documentati, scarti al 6% e tracciabilità dei lotti affidata alla memoria degli operatori.',
+      en: 'The company was losing tenders with major automotive groups due to lack of certification: undocumented processes, 6% scrap rate and batch traceability relying on operators\' memory.',
+    },
+    approach: {
+      it: 'Gap analysis iniziale, mappatura dei processi, definizione di procedure e indicatori, digitalizzazione della tracciabilità, formazione di 4 auditor interni e audit pre-certificazione.',
+      en: 'Initial gap analysis, process mapping, definition of procedures and KPIs, digital traceability, training of 4 internal auditors and pre-certification audit.',
+    },
+    outcome: {
+      it: 'Certificazione ISO 9001 ottenuta in 7 mesi senza non conformità maggiori e qualifica come fornitore di due gruppi automotive europei.',
+      en: 'ISO 9001 certification achieved in 7 months with no major non-conformities and qualification as supplier for two European automotive groups.',
+    },
+    kpis: [
+      { value: '7', label: { it: 'mesi alla certificazione', en: 'months to certification' } },
+      { value: '-58%', label: { it: 'scarti di produzione', en: 'production scrap' } },
+      { value: '2', label: { it: 'nuovi clienti automotive', en: 'new automotive clients' } },
+    ],
+  }),
+  cs({
+    slug: 'costruzioni-iso45001-peru',
+    macro: 'sistemi-integrati-gestione',
+    country: 'PER',
+    countryLabel: { it: 'Perù', en: 'Peru' },
+    city: 'Arequipa',
+    year: 2023,
+    sector: { it: 'Costruzioni e Infrastrutture', en: 'Construction & Infrastructure' },
+    client: 'Constructora Misti',
+    image:
+      'https://images.pexels.com/photos/11139140/pexels-photo-11139140.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    title: {
+      it: 'Sicurezza sul lavoro ISO 45001 per oltre 600 operai in cantiere',
+      en: 'ISO 45001 occupational safety for over 600 site workers',
+    },
+    summary: {
+      it: 'Sistema di gestione salute e sicurezza esteso a 9 cantieri attivi, con riduzione drastica degli infortuni.',
+      en: 'Health and safety management system rolled out across 9 active sites, with a sharp reduction in injuries.',
+    },
+    challenge: {
+      it: 'Un indice infortuni superiore alla media di settore e la richiesta dei committenti minerari di una certificazione ISO 45001 entro dodici mesi.',
+      en: 'An injury rate above the sector average and mining clients requiring ISO 45001 certification within twelve months.',
+    },
+    approach: {
+      it: 'Valutazione dei rischi per mansione, procedure operative di cantiere, programma di formazione in spagnolo e quechua, sistema digitale di segnalazione dei quasi-incidenti e audit interni mensili.',
+      en: 'Task-based risk assessment, site operating procedures, training programme in Spanish and Quechua, digital near-miss reporting system and monthly internal audits.',
+    },
+    outcome: {
+      it: 'Certificazione ISO 45001 in 10 mesi e un anno intero senza infortuni gravi su tutti i cantieri.',
+      en: 'ISO 45001 certification in 10 months and a full year without serious injuries across all sites.',
+    },
+    kpis: [
+      { value: '-72%', label: { it: 'infortuni con assenza', en: 'lost-time injuries' } },
+      { value: '600+', label: { it: 'lavoratori formati', en: 'workers trained' } },
+      { value: '9', label: { it: 'cantieri certificati', en: 'sites certified' } },
+    ],
+  }),
+  cs({
+    slug: 'agroalimentare-iso14001-spagna',
+    macro: 'sistemi-integrati-gestione',
+    country: 'ESP',
+    countryLabel: { it: 'Spagna', en: 'Spain' },
+    city: 'Valencia',
+    year: 2024,
+    sector: { it: 'Agroalimentare', en: 'Agri-food' },
+    client: 'Huerta Mediterránea',
+    image:
+      'https://images.unsplash.com/photo-1771178301028-49a922aefccd?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Gestione ambientale ISO 14001 per un gruppo agroalimentare esportatore',
+      en: 'ISO 14001 environmental management for an exporting agri-food group',
+    },
+    summary: {
+      it: 'Riduzione di consumi idrici, rifiuti ed emissioni con un sistema ambientale certificato richiesto dalla GDO del Nord Europa.',
+      en: 'Reduced water use, waste and emissions with a certified environmental system required by Northern European retailers.',
+    },
+    challenge: {
+      it: 'I principali clienti della grande distribuzione nordeuropea chiedevano prove misurabili di sostenibilità, mentre consumi idrici e rifiuti di lavorazione erano in crescita.',
+      en: 'Key Northern European retail clients demanded measurable proof of sustainability, while water consumption and processing waste were rising.',
+    },
+    approach: {
+      it: 'Analisi ambientale iniziale, registro degli aspetti e degli obblighi normativi, piano di efficienza idrica, recupero degli scarti organici, monitoraggio energetico e formazione del personale.',
+      en: 'Initial environmental review, register of aspects and legal obligations, water efficiency plan, organic waste recovery, energy monitoring and staff training.',
+    },
+    outcome: {
+      it: 'Certificazione ISO 14001 ottenuta in 8 mesi e contratti di fornitura rinnovati con tre catene della GDO europea.',
+      en: 'ISO 14001 certification obtained in 8 months and supply contracts renewed with three European retail chains.',
+    },
+    kpis: [
+      { value: '-34%', label: { it: 'consumi idrici', en: 'water consumption' } },
+      { value: '81%', label: { it: 'rifiuti recuperati', en: 'waste recovered' } },
+      { value: '-22%', label: { it: 'emissioni CO2', en: 'CO2 emissions' } },
+    ],
+  }),
 ];
 
 export function getCasesByMacro(slug) {

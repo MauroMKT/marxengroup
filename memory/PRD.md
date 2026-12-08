@@ -47,3 +47,6 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 
 ## API
 - `POST /api/leads` → `{name, email, company, service, message, locale}`
+
+## 2026-12 — Casi studio QHSE
+- Aggiunti 3 casi studio macro sistemi-integrati-gestione: ISO 9001 (Brescia, IT), ISO 45001 (Arequipa, PE), ISO 14001 (Valencia, ES); tradotti in 9 lingue; sitemap 333 URL
