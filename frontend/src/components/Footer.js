@@ -5,6 +5,8 @@ import { localized, MACRO_CATEGORIES } from '../data/services';
 import { Mail, MapPin } from 'lucide-react';
 import { InstallAppButton } from './InstallAppButton';
 import { QUIZ_TEXT } from '../data/isoQuiz';
+import { CONSENT_TEXT, SECTORS_TEXT } from '../data/extras';
+import { openConsentPreferences } from '../lib/consent';
 
 const LOGO_URL =
   'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png';
@@ -56,6 +58,9 @@ export default function Footer() {
               <Link to="/services" className="hover:text-white">{t.nav.services}</Link>
             </li>
             <li>
+              <Link to="/sectors" className="hover:text-white" data-testid="footer-sectors">{localized(SECTORS_TEXT.nav, locale)}</Link>
+            </li>
+            <li>
               <Link to="/case-studies" className="hover:text-white">{t.nav.cases}</Link>
             </li>
             <li>
@@ -103,6 +108,9 @@ export default function Footer() {
             <Link to="/privacy" className="hover:text-white" data-testid="footer-privacy">{t.footer.privacy}</Link>
             <Link to="/terms" className="hover:text-white" data-testid="footer-terms">{t.footer.terms}</Link>
             <Link to="/cookies" className="hover:text-white" data-testid="footer-cookies">{t.footer.cookies}</Link>
+            <button type="button" onClick={openConsentPreferences} className="hover:text-white" data-testid="footer-cookie-prefs">
+              {localized(CONSENT_TEXT.prefs, locale)}
+            </button>
           </div>
         </div>
       </div>

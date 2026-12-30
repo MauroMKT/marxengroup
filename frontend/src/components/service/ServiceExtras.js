@@ -5,6 +5,8 @@ import { useI18n } from '../../i18n/I18nContext';
 import { localized } from '../../data/services';
 import { METHOD, FAQ, SERVICE_DETAILS, SERVICE_TEXT } from '../../data/serviceDetails';
 import Reveal from '../Reveal';
+import { BOOKING_TEXT } from '../../data/extras';
+import { BookingWidget } from '../booking/BookingWidget';
 
 const L = (f, locale) => localized(f, locale);
 
@@ -113,12 +115,31 @@ export const ServiceCta = ({ macroSlug }) => {
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">{L(SERVICE_TEXT.cta_title, locale)}</h2>
           <p className="mt-4 text-chrome-100 text-base sm:text-lg max-w-xl">{L(SERVICE_TEXT.cta_body, locale)}</p>
         </div>
-        <div className="lg:col-span-4 lg:text-end relative">
-          <Link to={`/contact?interest=${macroSlug}`} className="btn-primary w-full sm:w-auto" data-testid="service-detail-contact-cta">
-            {t.cta.contact} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+        <div className="lg:col-span-4 flex flex-col sm:flex-row lg:flex-col gap-3 lg:items-end relative">
+          <a href="#book-call" className="btn-primary w-full sm:w-auto" data-testid="service-book-call-cta">
+            {L(BOOKING_TEXT.cta, locale)} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+          </a>
+          <Link to={`/contact?interest=${macroSlug}`} className="btn-secondary w-full sm:w-auto" data-testid="service-detail-contact-cta">
+            {t.cta.contact}
           </Link>
         </div>
       </div>
+    </section>
+  );
+};
+
+export const BookingSection = ({ macroSlug }) => {
+  const { locale } = useI18n();
+  return (
+    <section id="book-call" className="container-prose mt-20 lg:mt-28 scroll-mt-28 grid lg:grid-cols-12 gap-8 lg:gap-12" data-testid="service-booking">
+      <Reveal className="lg:col-span-4">
+        <span className="eyebrow">{L(BOOKING_TEXT.eyebrow, locale)}</span>
+        <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white mt-6 leading-tight">{L(BOOKING_TEXT.title, locale)}</h2>
+        <p className="mt-5 text-chrome-100 leading-relaxed">{L(BOOKING_TEXT.body, locale)}</p>
+      </Reveal>
+      <Reveal delay={120} className="lg:col-span-8">
+        <BookingWidget interest={macroSlug} />
+      </Reveal>
     </section>
   );
 };

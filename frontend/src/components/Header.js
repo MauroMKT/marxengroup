@@ -3,12 +3,14 @@ import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import LanguageSwitcher from './LanguageSwitcher';
 import { Menu, X } from 'lucide-react';
+import { localized } from '../data/services';
+import { SECTORS_TEXT } from '../data/extras';
 
 const LOGO_URL =
   'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png';
 
 export default function Header() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const location = useLocation();
@@ -29,6 +31,7 @@ export default function Header() {
   const navItems = [
     { to: '/', label: t.nav.home, end: true, testid: 'nav-home' },
     { to: '/services', label: t.nav.services, testid: 'nav-services' },
+    { to: '/sectors', label: localized(SECTORS_TEXT.nav, locale), testid: 'nav-sectors' },
     { to: '/case-studies', label: t.nav.cases, testid: 'nav-cases' },
     { to: '/blog', label: t.nav.blog, testid: 'nav-blog' },
     { to: '/about', label: t.nav.about, testid: 'nav-about' },
@@ -61,7 +64,7 @@ export default function Header() {
           </div>
         </Link>
 
-        <nav className="hidden lg:flex items-center gap-9" data-testid="primary-nav">
+        <nav className="hidden xl:flex items-center gap-7 2xl:gap-9 whitespace-nowrap" data-testid="primary-nav">
           {navItems.map((item) => (
             <NavLink
               key={item.to}
@@ -89,12 +92,12 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-3">
-          <div className="hidden lg:block">
+          <div className="hidden xl:block">
             <LanguageSwitcher id="desktop" />
           </div>
           <Link
             to="/contact"
-            className="hidden lg:inline-flex btn-primary text-xs"
+            className="hidden xl:inline-flex whitespace-nowrap btn-primary text-xs"
             data-testid="header-contact-cta"
           >
             {t.cta.contact}
@@ -102,7 +105,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="lg:hidden p-2 text-white border border-white/15"
+            className="xl:hidden p-2 text-white border border-white/15"
             data-testid="mobile-menu-toggle"
             aria-label="Menu"
           >
@@ -113,7 +116,7 @@ export default function Header() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="lg:hidden bg-navy-900/95 backdrop-blur-xl border-t border-white/10" data-testid="mobile-menu">
+        <div className="xl:hidden bg-navy-900/95 backdrop-blur-xl border-t border-white/10" data-testid="mobile-menu">
           <div className="container-prose py-8 flex flex-col gap-6">
             {navItems.map((item) => (
               <NavLink

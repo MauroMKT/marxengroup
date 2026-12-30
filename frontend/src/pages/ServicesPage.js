@@ -4,7 +4,9 @@ import { useI18n } from '../i18n/I18nContext';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, CalendarCheck } from 'lucide-react';
+import { BookingSection } from '../components/service/ServiceExtras';
+import { BOOKING_TEXT } from '../data/extras';
 
 export default function ServicesPage() {
   const { t, locale } = useI18n();
@@ -28,6 +30,11 @@ export default function ServicesPage() {
           <p className="mt-8 max-w-2xl text-chrome-100 text-lg md:text-xl leading-relaxed">
             {t.services.subtitle}
           </p>
+        </Reveal>
+        <Reveal delay={300}>
+          <a href="#book-call" className="mt-8 btn-primary" data-testid="services-book-call-cta">
+            <CalendarCheck className="w-4 h-4" /> {localized(BOOKING_TEXT.cta, locale)}
+          </a>
         </Reveal>
       </section>
 
@@ -100,6 +107,8 @@ export default function ServicesPage() {
           );
         })}
       </section>
+
+      <BookingSection />
     </main>
   );
 }

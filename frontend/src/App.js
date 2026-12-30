@@ -17,6 +17,8 @@ import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
 import IsoQuizPage from './pages/IsoQuizPage';
 import LegalPage from './pages/LegalPage';
+import SectorsPage from './pages/SectorsPage';
+import { CookieConsent } from './components/CookieConsent';
 
 function NotFound() {
   const { t } = useI18n();
@@ -48,12 +50,14 @@ function AppShell() {
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/iso-readiness" element={<IsoQuizPage />} />
+        <Route path="/sectors" element={<SectorsPage />} />
         <Route path="/privacy" element={<LegalPage />} />
         <Route path="/terms" element={<LegalPage />} />
         <Route path="/cookies" element={<LegalPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
+      <CookieConsent />
     </div>
   );
 }

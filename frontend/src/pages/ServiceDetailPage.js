@@ -5,7 +5,7 @@ import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
 import { QUIZ_TEXT } from '../data/isoQuiz';
 import { CaseCard } from '../components/CaseCard';
-import { IncludesList, AudienceBlock, MethodSteps, FaqList, ServiceCta } from '../components/service/ServiceExtras';
+import { IncludesList, AudienceBlock, MethodSteps, FaqList, ServiceCta, BookingSection } from '../components/service/ServiceExtras';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import { serviceSchema, breadcrumbSchema } from '../lib/jsonld';
@@ -305,8 +305,9 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      <FaqList macroSlug={macro.slug} />
       <ServiceCta macroSlug={macro.slug} />
+      <BookingSection macroSlug={macro.slug} />
+      <FaqList macroSlug={macro.slug} />
     </main>
   );
 }

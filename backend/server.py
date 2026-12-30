@@ -13,6 +13,7 @@ import uuid
 import logging
 
 from emailer import send_email, lead_notification_html
+from booking import build_router as build_booking_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -197,6 +198,12 @@ async def _notify_owner(lead: dict):
 
 
 app.include_router(api_router)
+app.include_router(build_booking_router(db, _rate_check, _client_ip, lambda: os.environ.get("OWNER_NOTIFY_EMAIL")))
+
+
+@app.on_event("startup")
+async def ensure_indexes():
+    await db.bookings.create_index("start", unique=True)
 
 app.add_middleware(
     CORSMiddleware,

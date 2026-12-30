@@ -154,6 +154,7 @@ export const LEGAL_DOCS = {
         title: { it: 'Come gestire i cookie', en: 'How to manage cookies' },
         body: [
           { it: 'Potete cancellare cookie e dati del sito in qualsiasi momento dalle impostazioni del vostro browser. Bloccare gli strumenti tecnici può impedire di ricordare la lingua scelta.', en: 'You can delete cookies and site data at any time from your browser settings. Blocking technical tools may prevent the site from remembering your chosen language.' },
+          { it: 'Al primo accesso un banner vi permette di accettare, rifiutare o personalizzare le categorie Statistiche e Marketing. Potete cambiare scelta in qualsiasi momento dal link Preferenze cookie nel footer.', en: 'On your first visit a banner lets you accept, reject or customise the Statistics and Marketing categories. You can change your choice at any time from the Cookie preferences link in the footer.' },
           { it: 'Per domande scrivete a [Email privacy].', en: 'For questions write to [Privacy email].' },
         ],
       },
