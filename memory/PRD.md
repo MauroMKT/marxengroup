@@ -153,3 +153,8 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Fix: se config enabled:false o fetch fallisce 3 volte (~3s) il sito si mostra senza Clerk; /admin, /sign-in, /sign-up protetti da ClerkOnly (messaggio 'Area riservata non ancora attiva')
 - Tester iteration_20: 3/3 ok; fix extra per config 404 verificato
 - VPS: Ubuntu 26.04, Docker (mongo:8 + backend python3.11), nginx host, certbot OK, repo MauroMKT/marxengroup in /var/www/marxen
+
+## 2026-12-30 — SITO ONLINE su https://marxengroup.com (VPS)
+- install.sh non sovrascrive più la config nginx di certbot; reinstalla il certificato se manca listen 443
+- Verificato live: Home, sotto-servizi, www, /admin mostra 'Area riservata non ancora attiva'
+- Da fare: Resend (RESEND_API_KEY, EMAIL_FROM con dominio verificato) e Clerk produzione (pk_live/sk_live + proxy https://marxengroup.com/api/__clerk) nel backend/.env della VPS, poi 'docker compose -f /var/www/marxen/deploy/docker-compose.yml up -d' (ricarica env)
