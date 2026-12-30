@@ -41,7 +41,7 @@ export default function Header() {
     <header
       data-testid="site-header"
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 border-b ${
-        scrolled || open ? 'bg-navy-950/92 backdrop-blur-2xl border-white/10' : 'bg-gradient-to-b from-navy-950/80 to-transparent border-transparent'
+        scrolled || open ? 'bg-navy-950/95 backdrop-blur-2xl border-white/10' : 'bg-gradient-to-b from-navy-950/80 to-transparent border-transparent'
       }`}
     >
       <div className="container-prose flex items-center h-[4.5rem] lg:h-20">

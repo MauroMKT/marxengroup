@@ -1,11 +1,273 @@
-// Blog articles — 15 long-form, SEO-oriented pieces.
-// 5 per macro: marketing-digital, business-development, real-estate.
+// Blog articles — long-form, SEO-oriented pieces.
 // Dated January 2026 for "freshness". Author byline: Marxen Editorial.
 // Body uses Markdown-like structure (h2, h3, paragraphs, lists) parsed in BlogDetailPage.
 
 const post = (data) => data;
 
 export const BLOG_POSTS = [
+  // ============== FASHION (3) ==============
+  post({
+    slug: 'ecommerce-moda-vendita-diretta-2026',
+    macro: 'marketing-digital',
+    date: '2026-12-15',
+    readMinutes: 8,
+    author: 'Marxen Editorial',
+    image:
+      'https://images.unsplash.com/photo-1596484552993-aec4311d3381?auto=format&fit=crop&w=1800&q=85',
+    tags: ['Moda', 'E-commerce', 'D2C'],
+    title: {
+      it: 'E-commerce di moda nel 2026: come vendere direttamente ai clienti e ridurre i resi',
+      en: 'Fashion e-commerce in 2026: how to sell direct to customers and cut returns',
+    },
+    excerpt: {
+      it: 'Marketplace sempre più costosi e resi fino al 40%: la guida pratica per brand e maison che vogliono un canale diretto redditizio.',
+      en: 'Increasingly expensive marketplaces and returns up to 40%: a practical guide for brands and luxury houses that want a profitable direct channel.',
+    },
+    bodyIt: `## Perché la vendita diretta è tornata una priorità
+
+Per anni molti brand di moda hanno affidato le vendite online ai grandi marketplace. Oggi commissioni, costi pubblicitari interni alle piattaforme e perdita del rapporto con le clienti stanno riducendo i margini. Chi vende direttamente controlla prezzo, esperienza e dati: tre leve decisive per un marchio che vuole crescere.
+
+## I tre numeri da guardare
+
+- **Costo di acquisizione cliente**: quanto spendete per ottenere il primo ordine
+- **Valore nel tempo**: quanto vale una cliente in 24 mesi, considerando i riacquisti
+- **Tasso di reso**: nella moda online può superare il 30% e cancella buona parte del margine
+
+Se il valore nel tempo è almeno tre volte il costo di acquisizione, il canale diretto è sano.
+
+## Come ridurre i resi senza perdere vendite
+
+### Guide alle taglie che funzionano davvero
+Tabelle per ogni capo, misure del modello indossato e suggerimenti basati sugli acquisti precedenti riducono i resi per taglia sbagliata, la prima causa nella moda.
+
+### Foto e video che mostrano il tessuto
+Primi piani, video in movimento e descrizioni precise di materiali e vestibilità avvicinano l'esperienza online a quella in negozio.
+
+### Politiche di reso chiare
+Resi semplici aumentano la fiducia, ma servono regole trasparenti su tempi e costi. Analizzate i motivi di reso ogni mese e correggete schede prodotto e taglie.
+
+## Il racconto della marca vende più dello sconto
+
+Le clienti della moda di qualità comprano storie: dove nasce il capo, chi lo produce, perché dura nel tempo. Un racconto coerente su sito, social, newsletter e packaging permette di vendere a prezzo pieno e costruire fedeltà.
+
+## Creator e community locali
+
+Nei nuovi mercati funzionano meglio molti creator piccoli e credibili che pochi grandi nomi. Contenuti autentici, codici dedicati e misurazione delle vendite per ciascun profilo trasformano l'influencer marketing in un canale misurabile.
+
+## Da dove iniziare
+
+1. Analizzate i dati di vendita e resi degli ultimi 12 mesi
+2. Sistemate taglie, schede prodotto e checkout
+3. Avviate campagne su un mercato pilota con budget limitato
+4. Costruite un programma fedeltà via email prima di aumentare la spesa pubblicitaria
+
+Marxen accompagna brand e maison in questo percorso, dalla strategia di marca allo sviluppo del negozio online e alle campagne nei mercati esteri.`,
+    bodyEn: `## Why direct selling is a priority again
+
+For years many fashion brands relied on large marketplaces for online sales. Today fees, in-platform advertising costs and the loss of the customer relationship are squeezing margins. Selling direct gives you control over price, experience and data: three decisive levers for a growing brand.
+
+## The three numbers to watch
+
+- **Customer acquisition cost**: what you spend to get the first order
+- **Lifetime value**: what a customer is worth over 24 months, including repeat purchases
+- **Return rate**: in online fashion it can exceed 30% and wipes out much of the margin
+
+If lifetime value is at least three times acquisition cost, the direct channel is healthy.
+
+## How to cut returns without losing sales
+
+### Size guides that really work
+Garment-specific charts, the model's measurements and suggestions based on past purchases reduce wrong-size returns, the number one cause in fashion.
+
+### Photos and videos that show the fabric
+Close-ups, movement videos and precise descriptions of materials and fit bring the online experience closer to the store.
+
+### Clear return policies
+Easy returns build trust, but you need transparent rules on timing and costs. Review return reasons every month and fix product pages and sizing.
+
+## Brand storytelling sells better than discounts
+
+Quality fashion customers buy stories: where a garment comes from, who makes it, why it lasts. A consistent story across website, social media, newsletter and packaging lets you sell at full price and build loyalty.
+
+## Creators and local communities
+
+In new markets many small, credible creators work better than a few big names. Authentic content, dedicated codes and sales tracking per profile turn influencer marketing into a measurable channel.
+
+## Where to start
+
+1. Analyse sales and return data for the last 12 months
+2. Fix sizing, product pages and checkout
+3. Launch campaigns in one pilot market with a limited budget
+4. Build an email loyalty programme before increasing ad spend
+
+Marxen supports brands and luxury houses along this path, from brand strategy to online store development and campaigns in foreign markets.`,
+  }),
+  post({
+    slug: 'brand-moda-italiano-stati-uniti',
+    macro: 'business-development',
+    date: '2026-12-08',
+    readMinutes: 9,
+    author: 'Marxen Editorial',
+    image:
+      'https://images.pexels.com/photos/11911863/pexels-photo-11911863.jpeg?auto=compress&cs=tinysrgb&w=1800',
+    tags: ['Moda', 'Stati Uniti', 'Internazionalizzazione'],
+    title: {
+      it: 'Portare un brand di moda italiano negli Stati Uniti: showroom, agenti e grandi magazzini',
+      en: 'Taking an Italian fashion brand to the United States: showrooms, agents and department stores',
+    },
+    excerpt: {
+      it: 'Il mercato americano premia il made in Italy, ma richiede prezzi, logistica e rete commerciale pensati per i buyer locali. Ecco il metodo.',
+      en: 'The US market rewards Made in Italy, but requires pricing, logistics and a sales network designed for local buyers. Here is the method.',
+    },
+    bodyIt: `## Un mercato grande, ma con regole proprie
+
+Gli Stati Uniti sono uno dei primi mercati al mondo per la moda di qualità e il made in Italy gode di grande prestigio. Eppure molti marchi italiani falliscono il primo tentativo perché portano il modello europeo senza adattarlo: prezzi non pensati per i margini dei negozi americani, tempi di consegna lunghi e nessuna presenza fisica.
+
+## Prima di partire: tre domande
+
+- **Chi è il vostro cliente americano?** Età, città, fascia di prezzo e canali di acquisto
+- **Il prezzo regge?** Dazi, trasporto, margine del negozio e dell'agente cambiano il prezzo finale
+- **Siete pronti a consegnare?** I buyer chiedono date certe e magazzino o logistica affidabile
+
+## Showroom e settimane della moda
+
+Uno showroom condiviso a New York è spesso il modo più efficiente per farsi vedere dai buyer senza aprire una sede. Le settimane della moda e le fiere di settore concentrano in pochi giorni gli incontri con boutique e grandi magazzini.
+
+## La rete commerciale
+
+### Agenti per area
+Gli Stati Uniti si dividono in grandi aree commerciali. Agenti esperti su East Coast, West Coast, Sud e Midwest aprono le porte giuste e conoscono i buyer.
+
+### Boutique prima dei grandi magazzini
+Le boutique indipendenti costruiscono credibilità e dati di vendita. Con risultati alla mano è più facile entrare nei grandi magazzini, che chiedono condizioni commerciali precise.
+
+## Il canale online
+
+Un negozio online in inglese con prezzi in dollari, spedizione rapida e resi semplici sostiene la rete fisica: le clienti che scoprono il marchio in negozio continuano ad acquistare online.
+
+## Errori da evitare
+
+1. Esportare il listino europeo senza ricalcolare i margini
+2. Firmare esclusive nazionali con un solo distributore
+3. Sottovalutare i tempi di consegna e la gestione dei resi
+4. Non misurare le vendite per punto vendita e per agente
+
+Marxen affianca le aziende della moda dall'analisi di mercato alla selezione di agenti e partner, fino alle trattative con i buyer.`,
+    bodyEn: `## A large market with its own rules
+
+The United States is one of the world's leading markets for quality fashion, and Made in Italy enjoys great prestige. Yet many Italian brands fail their first attempt because they bring the European model without adapting it: prices not designed for US store margins, long delivery times and no physical presence.
+
+## Before you start: three questions
+
+- **Who is your American customer?** Age, city, price range and buying channels
+- **Does the price hold?** Duties, shipping, store and agent margins change the final price
+- **Are you ready to deliver?** Buyers expect firm dates and reliable stock or logistics
+
+## Showrooms and fashion weeks
+
+A shared showroom in New York is often the most efficient way to get in front of buyers without opening an office. Fashion weeks and trade fairs concentrate meetings with boutiques and department stores into a few days.
+
+## The sales network
+
+### Regional agents
+The United States is split into large commercial regions. Experienced agents on the East Coast, West Coast, South and Midwest open the right doors and know the buyers.
+
+### Boutiques before department stores
+Independent boutiques build credibility and sales data. With results in hand it is easier to enter department stores, which require precise commercial terms.
+
+## The online channel
+
+An English online store with dollar pricing, fast shipping and easy returns supports the physical network: customers who discover the brand in store keep buying online.
+
+## Mistakes to avoid
+
+1. Exporting the European price list without recalculating margins
+2. Signing nationwide exclusives with a single distributor
+3. Underestimating delivery times and returns management
+4. Not measuring sales per point of sale and per agent
+
+Marxen supports fashion companies from market analysis to agent and partner selection, all the way to negotiations with buyers.`,
+  }),
+  post({
+    slug: 'sostenibilita-filiera-moda-iso-14001',
+    macro: 'sistemi-integrati-gestione',
+    date: '2026-11-28',
+    readMinutes: 9,
+    author: 'Marxen Editorial',
+    image:
+      'https://images.unsplash.com/photo-1670764732222-e787bccd934f?auto=format&fit=crop&w=1800&q=85',
+    tags: ['Moda', 'Sostenibilità', 'ISO 14001'],
+    title: {
+      it: 'Sostenibilità nella filiera della moda: ISO 14001, tracciabilità e passaporto digitale del prodotto',
+      en: 'Sustainability in the fashion supply chain: ISO 14001, traceability and the digital product passport',
+    },
+    excerpt: {
+      it: 'I grandi marchi e le nuove regole europee chiedono prove concrete. Come produttori tessili e brand possono prepararsi con un sistema certificato.',
+      en: 'Major brands and new EU rules demand concrete proof. How textile producers and brands can prepare with a certified system.',
+    },
+    bodyIt: `## Dalla promessa alla prova
+
+Per anni la sostenibilità nella moda è stata soprattutto comunicazione. Oggi grandi marchi, investitori e nuove norme europee chiedono dati verificabili: consumi di acqua ed energia, sostanze chimiche usate, origine delle fibre e condizioni di lavoro lungo la filiera.
+
+## Cosa sta cambiando in Europa
+
+- **Passaporto digitale del prodotto**: l'Unione europea sta introducendo per i tessili un sistema di informazioni digitali su materiali, origine e riparabilità
+- **Regole contro il greenwashing**: le dichiarazioni ambientali dovranno essere dimostrabili
+- **Responsabilità estesa del produttore**: chi immette capi sul mercato contribuirà alla gestione del fine vita
+
+Chi si prepara ora avrà un vantaggio sui concorrenti e sulle gare dei grandi marchi.
+
+## Il ruolo della ISO 14001
+
+La norma ISO 14001 non è un'etichetta ma un metodo: identificare gli impatti ambientali, rispettare gli obblighi di legge, fissare obiettivi di miglioramento e misurarli. Per un produttore tessile significa gestire acqua, coloranti, energia e rifiuti con regole chiare e dati affidabili.
+
+### Perché conviene integrarla con la ISO 9001
+Qualità costante e controllo ambientale si basano sugli stessi strumenti: procedure, controlli per lotto, indicatori e audit. Un sistema integrato riduce documenti e costi e semplifica gli audit dei clienti.
+
+## Tracciabilità dalla fibra al capo
+
+Un codice per ogni lotto, collegato a fornitori, analisi di laboratorio e fasi di lavorazione, permette di rispondere in pochi minuti alle domande dei clienti e prepara i dati per il passaporto digitale.
+
+## Un percorso in quattro passi
+
+1. Analisi iniziale di impatti, obblighi di legge e richieste dei clienti
+2. Procedure per acqua, sostanze chimiche, energia e rifiuti
+3. Sistema di tracciabilità per lotto e controllo dei fornitori
+4. Formazione del personale, audit interno e certificazione
+
+Marxen accompagna produttori tessili e brand nella costruzione di sistemi integrati qualità, ambiente e sicurezza, fino alla qualifica come fornitori dei grandi marchi.`,
+    bodyEn: `## From promise to proof
+
+For years sustainability in fashion was mostly communication. Today major brands, investors and new EU rules demand verifiable data: water and energy use, chemicals, fibre origin and working conditions along the supply chain.
+
+## What is changing in Europe
+
+- **Digital product passport**: the European Union is introducing a digital information system for textiles covering materials, origin and repairability
+- **Rules against greenwashing**: environmental claims will have to be provable
+- **Extended producer responsibility**: whoever places garments on the market will contribute to end-of-life management
+
+Those who prepare now will have an advantage over competitors and in major brands' tenders.
+
+## The role of ISO 14001
+
+ISO 14001 is not a label but a method: identify environmental impacts, comply with legal obligations, set improvement targets and measure them. For a textile producer it means managing water, dyes, energy and waste with clear rules and reliable data.
+
+### Why integrate it with ISO 9001
+Consistent quality and environmental control rely on the same tools: procedures, batch checks, indicators and audits. An integrated system reduces paperwork and costs and simplifies customer audits.
+
+## Traceability from fibre to garment
+
+A code for every batch, linked to suppliers, lab tests and processing steps, lets you answer customer questions in minutes and prepares the data for the digital passport.
+
+## A four-step path
+
+1. Initial analysis of impacts, legal obligations and customer requirements
+2. Procedures for water, chemicals, energy and waste
+3. Batch traceability and supplier control
+4. Staff training, internal audit and certification
+
+Marxen supports textile producers and brands in building integrated quality, environment and safety systems, through to qualification as suppliers to major brands.`,
+  }),
   // ============== MARKETING & DIGITAL TRANSFORMATION (5) ==============
   post({
     slug: 'cybersecurity-imprese-2026',

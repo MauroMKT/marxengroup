@@ -41,10 +41,13 @@ const HeroSlides = () => {
           key={s.city}
           src={s.img}
           alt={s.city}
-          className={`hero-slide ${i === active ? 'hero-slide-on' : ''}`}
+          className={`hero-slide kb-${i} ${i === active ? 'hero-slide-on' : ''}`}
+          style={{ animationDuration: `${SLIDE_MS + 2000}ms` }}
           data-testid={`hero-slide-${i}`}
         />
       ))}
+      <div className="absolute inset-0 hero-glow pointer-events-none" />
+      <div className="absolute inset-0 hero-grain pointer-events-none" />
       <div className="absolute inset-0 hero-shade" />
       <div className="absolute z-[3] top-24 lg:top-28 end-6 lg:end-10 flex items-center gap-3" data-testid="hero-slides-nav">
         {HERO_SLIDES.map((s, i) => (

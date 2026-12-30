@@ -91,3 +91,8 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 
 ## 2026-12 — Settore Moda
 - Settore 'Moda e Lusso' (slug moda, 2° in elenco) + 3 casi: brand-moda-milano-germania (marketing), moda-italiana-usa-retail (BD), tessile-alpaca-iso-peru (QHSE); 19 casi totali; foto Monaco hero sostituita (tramonto aereo); sitemap 81 route x 9 lingue
+
+## 2026-12 — Articoli moda
+- 3 articoli blog moda (ecommerce-moda-vendita-diretta-2026, brand-moda-italiano-stati-uniti, sostenibilita-filiera-moda-iso-14001) tradotti 9 lingue; 18 articoli; sitemap 84 route
+- Fix header: opacità sfondo non valida (/92 -> /95)
+- Hero: foto con movimento cinematografico (zoom e panoramiche diverse per città, bagliore caldo, grana pellicola), scelto dall utente al posto del video
