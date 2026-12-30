@@ -135,3 +135,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Casi: righe con filtri; Blog: articolo in evidenza + righe
 - Sotto-servizi (26): nuova apertura pulita + sezioni Il servizio (2 paragrafi + tempi), Per chi è, Cosa include, Cosa ottieni, 2 FAQ specifiche (data/serviceDeep.js generato con scripts/gen_service_deep.py, tradotto 9 lingue)
 - Metodo in 4 fasi a linee; tester iteration_19: 99%, fix applicati
+
+## 2026-12-30 — Dettaglio casi e articoli in stile pulito
+- CaseDetailPage: apertura testo + meta a righe + immagine 21:9 arrotondata + KPI a barra + blocchi Sfida/Approccio/Risultato + casi correlati a righe
+- BlogDetailPage: apertura testo, meta in una riga, immagine arrotondata, sidebar sticky a linee (overflow-x-clip), correlati a righe; liste numerate nel markdown; rimossi tag (erano solo in italiano)
+- Header: spazio garantito tra menu e selettore lingua (verificato 7 lingue, 1280–1920)
+- Verifica: screenshot + misure overflow (self-test, no testing agent)

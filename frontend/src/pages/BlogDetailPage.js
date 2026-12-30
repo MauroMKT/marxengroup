@@ -6,25 +6,9 @@ import { MACRO_CATEGORIES, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import { blogPostingSchema, breadcrumbSchema } from '../lib/jsonld';
-import { ArrowLeft, ArrowRight, Clock, Calendar, User, ArrowUpRight } from 'lucide-react';
-
-const LOCALE_BCP47 = {
-  it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE',
-  pt: 'pt-PT', ru: 'ru-RU', zh: 'zh-CN', ar: 'ar-SA',
-};
-
-function formatDate(dateStr, locale) {
-  try {
-    const d = new Date(dateStr);
-    return d.toLocaleDateString(LOCALE_BCP47[locale] || 'en-US', {
-      day: 'numeric',
-      month: 'long',
-      year: 'numeric',
-    });
-  } catch (e) {
-    return dateStr;
-  }
-}
+import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
+import { formatDate } from '../components/BlogCard';
+import { BlogRow } from '../components/ListRows';
 
 // Lightweight Markdown-ish parser for our blog body.
 // Supports: ## h2, ### h3, --- divider, > quote, - bullets, **bold**, *italic*, blank-line paragraphs.
@@ -34,16 +18,18 @@ function renderBody(md) {
   const blocks = [];
   let buffer = [];
   let inList = false;
+  let ordered = false;
 
   const flush = () => {
     if (!buffer.length) return;
     if (inList) {
-      blocks.push({ type: 'list', items: [...buffer] });
+      blocks.push({ type: 'list', items: [...buffer], ordered });
     } else {
       blocks.push({ type: 'p', text: buffer.join(' ') });
     }
     buffer = [];
     inList = false;
+    ordered = false;
   };
 
   for (const line of lines) {
@@ -72,12 +58,14 @@ function renderBody(md) {
       blocks.push({ type: 'quote', text: t.slice(2) });
       continue;
     }
-    if (t.startsWith('- ')) {
-      if (!inList) {
+    const num = t.match(/^\d+\.\s+(.*)$/);
+    if (t.startsWith('- ') || num) {
+      if (!inList || ordered !== !!num) {
         flush();
         inList = true;
+        ordered = !!num;
       }
-      buffer.push(t.slice(2));
+      buffer.push(num ? num[1] : t.slice(2));
       continue;
     }
     if (inList) flush();
@@ -164,7 +152,9 @@ function renderBody(md) {
         <ul key={i} className="my-6 space-y-2.5 list-none">
           {b.items.map((it, j) => (
             <li key={j} className="flex items-start gap-3 text-chrome-100 leading-relaxed">
-              <span className="mt-2.5 w-2 h-px bg-chrome-200 flex-shrink-0" />
+              {b.ordered
+                ? <span className="text-chrome-300 text-sm font-semibold w-6 flex-shrink-0 pt-0.5" dir="ltr">{String(j + 1).padStart(2, '0')}</span>
+                : <span className="mt-2.5 w-2 h-px bg-chrome-200 flex-shrink-0" />}
               <span>{inline(it)}</span>
             </li>
           ))}
@@ -224,7 +214,7 @@ export default function BlogDetailPage() {
       : translatedBody || post.bodyEn;
 
   return (
-    <main className="pt-32 pb-24" data-testid={`blog-detail-${slug}`}>
+    <main className="bg-navy-950 pt-36 sm:pt-44 pb-24 overflow-x-clip" data-testid={`blog-detail-${slug}`}>
       <SEOHead
         title={`${localized(post.title, locale)}${t.meta.suffix}`}
         description={localized(post.excerpt, locale)}
@@ -248,153 +238,69 @@ export default function BlogDetailPage() {
         ]}
       />
       <article className="container-prose">
-        <Link
-          to="/blog"
-          className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.28em] hover:text-white"
-          data-testid="blog-detail-back"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t.blog.back}
-        </Link>
-
-        <header className="mt-12 max-w-4xl">
-          {macro && (
-            <Reveal>
-              <span className="eyebrow">{localized(macro.name, locale)}</span>
-            </Reveal>
-          )}
+        <Reveal>
+          <Link to="/blog" className="inline-flex items-center gap-2 text-chrome-300 hover:text-white text-xs uppercase tracking-[0.2em]" data-testid="blog-detail-back">
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t.blog.back}
+          </Link>
+        </Reveal>
+        <header className="mt-10 max-w-4xl">
+          {macro && <Reveal delay={60}><span className="eyebrow">{localized(macro.name, locale)}</span></Reveal>}
           <Reveal delay={120}>
-            <h1 className="font-display text-4xl md:text-5xl lg:text-[4.4rem] text-white mt-7 leading-[1.04] tracking-tight">
+            <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white mt-6 leading-[1.06] tracking-tight break-words max-sm:hyphens-auto" data-testid="blog-detail-title">
               {localized(post.title, locale)}
             </h1>
           </Reveal>
-          <Reveal delay={220}>
-            <p className="mt-8 text-chrome-100 text-lg md:text-xl leading-relaxed font-light">
-              {localized(post.excerpt, locale)}
-            </p>
+          <Reveal delay={200}>
+            <p className="mt-7 text-chrome-100 text-base sm:text-lg leading-relaxed max-w-3xl">{localized(post.excerpt, locale)}</p>
           </Reveal>
-          <Reveal delay={300}>
-            <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 items-center text-chrome-200 text-[0.72rem] uppercase tracking-[0.28em] font-semibold">
-              <span className="flex items-center gap-2">
-                <Calendar className="w-3.5 h-3.5" />
-                {formatDate(post.date, locale)}
-              </span>
-              <span className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5" />
-                {post.readMinutes} {t.blog.read_time}
-              </span>
-              <span className="flex items-center gap-2">
-                <User className="w-3.5 h-3.5" />
-                {t.blog.by} {post.author}
-              </span>
-            </div>
+          <Reveal delay={260}>
+            <p className="mt-8 text-[0.7rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold" data-testid="blog-detail-meta">
+              {formatDate(post.date, locale)} · {post.readMinutes} {t.blog.read_time} · {t.blog.by} {post.author}
+            </p>
           </Reveal>
         </header>
 
-        <Reveal delay={400}>
-          <div className="mt-14 aspect-[16/9] overflow-hidden border border-white/10 relative">
-            <img src={post.image} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/30 via-transparent to-transparent" />
+        <Reveal delay={300}>
+          <div className="mt-12 aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-white/10">
+            <img src={post.image} alt="" className="w-full h-full object-cover hero-drift" />
           </div>
         </Reveal>
 
-        <div className="mt-16 grid lg:grid-cols-12 gap-12">
+        <div className="mt-16 grid lg:grid-cols-12 gap-12 lg:gap-16">
           <div className="lg:col-span-8 max-w-prose-narrow">
             <div className="prose-marxen">{renderBody(body)}</div>
-
-            <div className="mt-16 hairline" />
-
-            {/* Tags */}
-            <div className="mt-10 flex flex-wrap gap-2">
-              {post.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[0.7rem] tracking-[0.28em] uppercase text-chrome-200/80 border border-chrome-200/30 px-3 py-1.5 font-semibold"
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
           </div>
 
-          {/* Sidebar */}
           <aside className="lg:col-span-4">
-            <div className="sticky top-32 space-y-10">
-              <div className="bg-navy-800 border border-white/10 p-7">
+            <div className="sticky top-32 border-t border-white/10">
+              <div className="py-8 border-b border-white/10">
                 <span className="eyebrow">{t.contact.eyebrow}</span>
-                <p className="font-display text-2xl text-white mt-5 leading-snug">
-                  {localized(
-                    {
-                      it: 'Vuoi parlarne con un nostro partner?',
-                      en: 'Want to discuss with one of our partners?',
-                    },
-                    locale
-                  )}
+                <p className="font-display text-2xl text-white mt-4 leading-snug">
+                  {localized({ it: 'Vuoi parlarne con un nostro partner?', en: 'Want to discuss with one of our partners?' }, locale)}
                 </p>
-                <Link
-                  to={`/contact?interest=${post.macro}`}
-                  className="mt-7 inline-flex btn-primary"
-                  data-testid="blog-detail-contact-cta"
-                >
-                  {t.cta.contact} <ArrowRight className="w-4 h-4" />
+                <Link to={`/contact?interest=${post.macro}`} className="pill mt-6" data-testid="blog-detail-contact-cta">
+                  {t.cta.contact} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
                 </Link>
               </div>
-
               {macro && (
-                <div>
-                  <span className="eyebrow">
-                    {localized({ it: 'Approfondisci l\'area', en: 'Deep dive' }, locale)}
+                <Link to={`/services/${macro.slug}`} className="group flex items-center justify-between gap-4 py-6 border-b border-white/10" data-testid="blog-detail-macro-link">
+                  <span>
+                    <span className="block text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{localized({ it: 'Approfondisci l\'area', en: 'Deep dive' }, locale)}</span>
+                    <span className="block mt-2 text-white">{localized(macro.name, locale)}</span>
                   </span>
-                  <Link
-                    to={`/services/${macro.slug}`}
-                    className="mt-4 link-chrome flex items-center gap-2 text-chrome-100 text-sm tracking-[0.22em] uppercase font-semibold"
-                    data-testid="blog-detail-macro-link"
-                  >
-                    {localized(macro.name, locale)}
-                    <ArrowUpRight className="w-4 h-4" />
-                  </Link>
-                </div>
+                  <ArrowUpRight className="w-5 h-5 text-chrome-300 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white rtl:-scale-x-100" />
+                </Link>
               )}
             </div>
           </aside>
         </div>
       </article>
 
-      {/* Related */}
       {related.length > 0 && (
-        <section className="container-prose mt-28">
-          <Reveal>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-12 tracking-tight">
-              {t.blog.related}
-            </h2>
-          </Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
-            {related.map((r, i) => (
-              <Reveal key={r.slug} delay={i * 100}>
-                <Link
-                  to={`/blog/${r.slug}`}
-                  className="group block bg-navy-800 border border-white/10 hover:border-white/30 transition-colors h-full"
-                  data-testid={`related-blog-${r.slug}`}
-                >
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img
-                      src={r.image}
-                      alt=""
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <p className="text-chrome-200 text-[0.65rem] uppercase tracking-[0.3em] font-semibold mb-3">
-                      {formatDate(r.date, locale)} · {r.readMinutes} {t.blog.read_time}
-                    </p>
-                    <h3 className="font-display text-xl text-white leading-[1.15]">
-                      {localized(r.title, locale)}
-                    </h3>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+        <section className="container-prose mt-24" data-testid="blog-detail-related">
+          <Reveal><span className="eyebrow">{t.blog.related}</span></Reveal>
+          <div className="mt-8 border-t border-white/10">
+            {related.map((r, i) => <BlogRow key={r.slug} p={r} i={i} />)}
           </div>
         </section>
       )}

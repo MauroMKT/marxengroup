@@ -48,7 +48,7 @@ export default function Header() {
           </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-1 me-auto" data-testid="primary-nav">
+        <nav className="hidden xl:flex items-center gap-0.5 me-auto pe-6" data-testid="primary-nav">
           {menus.map((m) => (
             <NavLink
               key={m.key}

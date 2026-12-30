@@ -759,3 +759,4 @@ h3.font-display {
 @keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .mega-in { animation: mega-in .28s ease-out both; }
 .chip { border-radius: 9999px; }
+@media (max-width: 1535px) { .nav-link { padding: 0.55rem 0.6rem; letter-spacing: 0.03em; } }

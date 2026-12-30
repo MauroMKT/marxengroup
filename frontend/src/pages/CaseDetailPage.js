@@ -1,221 +1,102 @@
 import React from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { getCaseBySlug, CASE_STUDIES } from '../data/cases';
 import { getMacroBySlug, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { CaseRow, SideBlock } from '../components/ListRows';
 import { caseStudyArticleSchema, breadcrumbSchema } from '../lib/jsonld';
-import { ArrowLeft, ArrowRight, MapPin, Calendar, Briefcase } from 'lucide-react';
+
+const Meta = ({ label, value }) => (
+  <div className="py-5 border-b border-white/10 sm:border-b-0">
+    <span className="block text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{label}</span>
+    <span className="block mt-2 text-white">{value}</span>
+  </div>
+);
 
 export default function CaseDetailPage() {
   const { slug } = useParams();
   const { t, locale } = useI18n();
+  const L = (f) => localized(f, locale);
   const c = getCaseBySlug(slug);
-
   if (!c) return <Navigate to="/case-studies" replace />;
 
   const macro = getMacroBySlug(c.macro);
   const related = CASE_STUDIES.filter((x) => x.macro === c.macro && x.slug !== c.slug).slice(0, 3);
+  const title = L(c.title);
+  const story = [[t.cases.challenge, c.challenge, 'challenge'], [t.cases.approach, c.approach, 'approach'], [t.cases.outcome, c.outcome, 'outcome']];
 
   return (
-    <main className="pt-32 pb-24" data-testid={`case-detail-${slug}`}>
+    <main className="bg-navy-950 pt-36 sm:pt-44 pb-24 overflow-x-hidden" data-testid={`case-detail-${slug}`}>
       <SEOHead
-        title={`${localized(c.title, locale)}${t.meta.suffix}`}
-        description={localized(c.summary, locale)}
+        title={`${title}${t.meta.suffix}`}
+        description={L(c.summary)}
         image={c.image}
         type="article"
         jsonLd={[
-          caseStudyArticleSchema({
-            caseItem: c,
-            locale,
-            headline: localized(c.title, locale),
-            description: localized(c.summary, locale),
-          }),
-          breadcrumbSchema({
-            locale,
-            items: [
-              { name: t.nav.home, path: '/' },
-              { name: t.nav.cases, path: '/case-studies' },
-              { name: localized(c.title, locale), path: `/case-studies/${c.slug}` },
-            ],
-          }),
+          caseStudyArticleSchema({ caseItem: c, locale, headline: title, description: L(c.summary) }),
+          breadcrumbSchema({ locale, items: [
+            { name: t.nav.home, path: '/' }, { name: t.nav.cases, path: '/case-studies' }, { name: title, path: `/case-studies/${c.slug}` },
+          ] }),
         ]}
       />
       <section className="container-prose">
-        <Link
-          to="/case-studies"
-          className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.28em] hover:text-white"
-          data-testid="case-detail-back"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t.cases.eyebrow}
-        </Link>
-
         <Reveal>
-          <p className="eyebrow mt-10">{macro && localized(macro.name, locale)}</p>
+          <Link to="/case-studies" className="inline-flex items-center gap-2 text-chrome-300 hover:text-white text-xs uppercase tracking-[0.2em]" data-testid="case-detail-back">
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t.cases.eyebrow}
+          </Link>
         </Reveal>
-        <Reveal delay={100}>
-          <h1 className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl text-white mt-6 leading-[1.05] max-w-5xl hyphens-auto md:hyphens-manual break-words">
-            {localized(c.title, locale)}
-          </h1>
+        {macro && <Reveal delay={60}><p className="eyebrow mt-10">{L(macro.name)}</p></Reveal>}
+        <Reveal delay={120}>
+          <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white mt-6 leading-[1.06] tracking-tight max-w-5xl break-words max-sm:hyphens-auto" data-testid="case-detail-title">{title}</h1>
         </Reveal>
-
-        <Reveal delay={200}>
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-chrome-100 text-sm">
-            <div className="flex items-center gap-2.5">
-              <MapPin className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.country}
-                </span>
-                {c.city}, {localized(c.countryLabel, locale)}
-              </span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Calendar className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.year}
-                </span>
-                {c.year}
-              </span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Briefcase className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.sector}
-                </span>
-                {localized(c.sector, locale)}
-              </span>
-            </div>
-          </div>
+        <Reveal delay={200}><p className="mt-7 max-w-3xl text-chrome-100 text-base sm:text-lg leading-relaxed">{L(c.summary)}</p></Reveal>
+        <Reveal delay={260} className="mt-12 grid sm:grid-cols-3 sm:gap-8 border-t border-white/10 sm:border-b" >
+          <Meta label={t.cases.country} value={`${c.city}, ${L(c.countryLabel)}`} />
+          <Meta label={t.cases.year} value={c.year} />
+          <Meta label={t.cases.sector} value={L(c.sector)} />
         </Reveal>
       </section>
 
-      {/* Hero image */}
-      <section className="container-prose mt-14">
-        <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden border border-white/10">
-            <img src={c.image} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/40 to-transparent" />
-          </div>
-        </Reveal>
-      </section>
-
-      {/* Body */}
-      <section className="container-prose mt-20 grid lg:grid-cols-12 gap-12">
-        <div className="lg:col-span-8 space-y-14">
-          <Reveal>
-            <div>
-              <span className="eyebrow">{t.cases.challenge}</span>
-              <p className="mt-5 text-chrome-100 text-lg md:text-xl leading-relaxed">
-                {localized(c.challenge, locale)}
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={100}>
-            <div>
-              <span className="eyebrow">{t.cases.approach}</span>
-              <p className="mt-5 text-chrome-100 text-lg md:text-xl leading-relaxed">
-                {localized(c.approach, locale)}
-              </p>
-            </div>
-          </Reveal>
-          <Reveal delay={200}>
-            <div>
-              <span className="eyebrow">{t.cases.outcome}</span>
-              <p className="mt-5 text-chrome-100 text-lg md:text-xl leading-relaxed">
-                {localized(c.outcome, locale)}
-              </p>
-            </div>
-          </Reveal>
+      <Reveal className="container-prose mt-14">
+        <div className="aspect-[16/9] sm:aspect-[21/9] rounded-2xl overflow-hidden border border-white/10">
+          <img src={c.image} alt="" className="w-full h-full object-cover hero-drift" />
         </div>
+      </Reveal>
 
-        <Reveal delay={150} className="lg:col-span-4">
-          <div className="bg-navy-800 border border-white/10 p-8 sticky top-32">
-            <span className="eyebrow">{t.cases.kpis}</span>
-            <div className="mt-6 space-y-6">
-              {c.kpis.map((k, i) => (
-                <div key={i} className="border-t border-white/10 pt-5 first:border-t-0 first:pt-0">
-                  <div dir="ltr" className="font-display text-4xl md:text-5xl text-chrome">{k.value}</div>
-                  <div className="mt-2 text-chrome-100 text-sm uppercase tracking-[0.18em]">
-                    {localized(k.label, locale)}
-                  </div>
-                </div>
-              ))}
-            </div>
-            {macro && (
-              <Link
-                to={`/services/${macro.slug}`}
-                className="mt-8 inline-flex items-center gap-2 text-chrome-100 text-xs uppercase tracking-[0.22em] hover:text-white"
-                data-testid="case-detail-macro-link"
-              >
-                {t.services.discover}
-                <ArrowRight className="w-4 h-4" />
-              </Link>
-            )}
-          </div>
-        </Reveal>
+      <section className="container-prose mt-14" data-testid="case-detail-kpis">
+        <span className="eyebrow">{t.cases.kpis}</span>
+        <div className="mt-6 grid sm:grid-cols-3 border-y border-white/10">
+          {c.kpis.map((k, i) => (
+            <Reveal key={i} delay={i * 80} className={`py-8 sm:py-10 ${i ? 'border-t sm:border-t-0 sm:border-s border-white/10 sm:ps-8' : ''}`}>
+              <span className="font-display text-4xl sm:text-5xl text-white" dir="ltr">{k.value}</span>
+              <span className="block mt-3 text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{L(k.label)}</span>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
-      {/* Related */}
+      {story.map(([label, text, id]) => (
+        <SideBlock key={id} label={label} testid={`case-detail-${id}`}>
+          <Reveal><p className="text-white text-lg sm:text-xl leading-relaxed max-w-3xl">{L(text)}</p></Reveal>
+        </SideBlock>
+      ))}
+
+      <section className="container-prose mt-4 flex flex-col sm:flex-row gap-3">
+        <Link to={`/contact?interest=${c.macro}`} className="pill" data-testid="case-detail-contact-cta">{t.cta.contact} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></Link>
+        {macro && <Link to={`/services/${macro.slug}`} className="pill-ghost" data-testid="case-detail-macro-link">{t.services.discover}</Link>}
+      </section>
+
       {related.length > 0 && (
-        <section className="container-prose mt-28">
-          <Reveal>
-            <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mb-12">
-              {t.cases.related}
-            </h2>
-          </Reveal>
-          <div className="grid md:grid-cols-3 gap-6">
-            {related.map((r, i) => (
-              <Reveal key={r.slug} delay={i * 100}>
-                <Link
-                  to={`/case-studies/${r.slug}`}
-                  className="group block bg-navy-800 border border-white/10 hover:border-white/30 transition-colors h-full"
-                  data-testid={`related-case-link-${r.slug}`}
-                >
-                  <div className="aspect-[4/3] overflow-hidden">
-                    <img
-                      src={r.image}
-                      alt=""
-                      loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-                    />
-                  </div>
-                  <div className="p-6">
-                    <div className="text-chrome-200 text-xs uppercase tracking-[0.28em] mb-3">
-                      {r.city} · {localized(r.countryLabel, locale)}
-                    </div>
-                    <h3 className="font-display text-xl text-white leading-tight hyphens-auto lg:hyphens-manual break-words">
-                      {localized(r.title, locale)}
-                    </h3>
-                  </div>
-                </Link>
-              </Reveal>
-            ))}
+        <section className="container-prose mt-24" data-testid="case-detail-related">
+          <Reveal><span className="eyebrow">{t.cases.related}</span></Reveal>
+          <div className="mt-8 border-t border-white/10">
+            {related.map((r, i) => <CaseRow key={r.slug} c={r} i={i} testid={`related-case-link-${r.slug}`} />)}
           </div>
         </section>
       )}
-
-      {/* CTA */}
-      <section className="container-prose mt-24">
-        <div className="border border-white/10 p-10 md:p-16 bg-navy-900 relative overflow-hidden">
-          <div className="absolute inset-0 grain pointer-events-none" />
-          <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight max-w-3xl">
-            {t.contact.title_a}{' '}
-            <span className="text-chrome italic">{t.contact.title_b}</span>
-          </h2>
-          <Link
-            to={`/contact?interest=${c.macro}`}
-            className="mt-8 inline-flex btn-primary"
-            data-testid="case-detail-contact-cta"
-          >
-            {t.cta.contact} <ArrowRight className="w-4 h-4" />
-          </Link>
-        </div>
-      </section>
     </main>
   );
 }
