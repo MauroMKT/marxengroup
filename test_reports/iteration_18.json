@@ -1,0 +1,35 @@
+{
+  "summary": "Frontend-only Playwright test of the new Starlink-style mega menu (desktop) and mobile accordion menu, plus the real estate additions (seller campaigns and agent recruitment). No forms were submitted. Desktop (1920/1440/1280): hovering nav-services opens the full-width mega-panel-services. It has 26 mega-link-* links in 3 columns; mega-services-all goes to /services and mega-feature goes to /services/marketing-digital/real-estate-marketing. Hovering nav-sectors swaps it for mega-panel-sectors with 8 sector links; the data (SECTORS in extras.js) holds 8, not the 9 in the brief. nav-home/cases/blog/about open no panel. Moving the mouse off the header closes the panel, Escape closes it, and clicking a link navigates and closes it. Keyboard focus opens the panel. Checked all 9 locales for overflow: in DE, 'Internationalisierungsprogramme' overflowed into the ISO column and the feature-card title 'Immobilienmarketing' spilled past the card edge. The RU panel was 867px tall and the panel could not scroll, so links were cut off on short viewports. I fixed all three with CSS (see updated_files) and checked again: no overflow, and the panel scrolls at 1280x720. AR (RTL) mirrors correctly. Mobile/tablet (390/768/1279): header-contact-cta is hidden, mobile-menu-toggle opens the menu with home/services/sectors/cases/blog/about/contact, and the services and sectors accordions show 26 and 8 links. The menu closes after navigating, body scroll is unlocked again and there is no horizontal overflow; AR works. Real estate, in 9 locales: offer-extras has 2 cards with 4 bullets each, all translated. offer-extra-cta scrolls to #re-brief. offer-input-type includes the 2 new options, translated. The sub-service page lists 6 includes, and items 05/06 are the seller campaigns and agent search. The home spotlight has 5 dt/dd rows, with 'Servizi dedicati' as the 4th row, translated. No page errors.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "MegaPanel (DE)", "issue": "Long German compound words overflowed their columns ('Internationalisierungsprogramme' ran into the ISO column; 'Immobilienmarketing' ran past the feature card). FIXED: added min-w-0 on the columns and hyphens-auto break-words on the links and the feature title.", "selector": "[data-testid=mega-panel-services]", "priority": "MEDIUM (fixed)"},
+      {"component": "MegaPanel height", "issue": "The panel inside the fixed header had no max height (RU was 867px), so bottom links were out of reach on laptops 768-800px tall. FIXED: max-h-[calc(100dvh-5rem)] overflow-y-auto.", "selector": "[data-testid=mega-panel-services]", "priority": "MEDIUM (fixed)"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Mega menu feature card", "issues": ["The card stretched to the full panel height with a large empty lower half. FIXED with self-start, so it now hugs its content."]},
+      {"screen": "Mega menu keyboard a11y", "issues": ["Focusing nav-services opens the panel, but Tab moves on to nav-sectors (the panel comes later in the DOM, after the CTA), so keyboard users can't reach the panel links without tabbing through the whole header. Consider rendering the panel right after the trigger, or sending focus into the panel on ArrowDown/Enter."]},
+      {"screen": "Desktop nav active state", "issues": ["While a panel is open, both HOME (the active route) and the hovered item (SERVIZI) are underlined, which looks like two active items."]},
+      {"screen": "Home spotlight (ar)", "issues": ["The 'Channels' value 'Google وMeta وLinkedIn' renders as 'LinkedIng Metag Google' (the Arabic conjunction is attached to Latin words, a bidi issue). Add spaces or use the Arabic comma."]},
+      {"screen": "Mobile menu", "issues": ["The sub-links inside mobile-sub-* have no data-testid. The 'Servizi →' link inside the accordion doesn't close the menu when you are already on /services, because the pathname doesn't change."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: make the mega panel links reachable by keyboard (DOM order or focus management)",
+    "Optional: suppress the active underline on the current route while another nav item's panel is open",
+    "Optional: fix the Arabic bidi in the RE spotlight 'Channels' value",
+    "Optional: add data-testid to the mobile submenu links; close the menu on link click even when the path is unchanged"
+  ],
+  "critical_code_review_comments": [
+    "Header.js: onMouseLeave sits on the whole header, which is fine, but there is no hover-intent delay, so moving diagonally from SERVIZI toward the right-hand column can briefly cross SETTORI and switch panels.",
+    "MegaMenu.js: the mobile accordions don't close each other (several can be open at once). That is acceptable, but the list gets long."
+  ],
+  "updated_files": ["/app/frontend/src/components/header/MegaMenu.js"],
+  "success_rate": {"backend": "N/A", "frontend": "100% after fixes (3 small layout fixes applied)"},
+  "seed_data_creation": "none; no forms submitted",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use ?lang=xx to switch locale and wait_until='domcontentloaded'. The cookie button is named 'Accetta tutti' in Italian (the name changes with locale). Desktop menu breakpoint is xl (1280). Sub-service includes are at [data-testid=subservice-includes] li; the home spotlight specs are dt/dd inside [data-testid=real-estate-spotlight-section]. There are 8 sectors, not 9."
+}

@@ -123,3 +123,8 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Pulsanti btn-primary/secondary ora pill ovunque; card casi, quiz ISO, booking, mappa, selettore lingua e hamburger arrotondati; singolare '1 caso studio' sulla mappa
 - Email prioritaria separata al titolare per lead con interest real-estate-marketing (oggetto 'PRIORITÀ · Marketing immobiliare: ...', intestazione rossa, pulsante Rispondi subito) — verificata (202)
 - Tester iteration_17: 97%, fix applicati
+
+## 2026-12-30 — Venditori/agenti immobiliari + menu Starlink
+- Marketing immobiliare: aggiunti 'Campagne per venditori' e 'Ricerca agenti immobiliari' (sezione offer-extras pagina riservata, opzioni form, includes sotto-servizio, riga spec in Home)
+- Header: mega menu stile Starlink (components/header/MegaMenu.js) per Servizi (3 colonne + card Marketing immobiliare) e Settori; mobile con accordion; CTA header nascosta sotto 1280px
+- Tester iteration_18: 100% dopo fix (parole lunghe DE, altezza pannello, card); fix extra: un solo elemento attivo, ArrowDown nel pannello, chiusura menu mobile, bidi arabo

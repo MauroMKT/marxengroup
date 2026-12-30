@@ -31,7 +31,7 @@ export const useMenus = () => {
 };
 
 export const MegaPanel = ({ menu, onClose }) => (
-    <div className="absolute inset-x-0 top-full bg-navy-950/[0.97] backdrop-blur-2xl border-b border-white/10 mega-in" data-testid={`mega-panel-${menu.key}`}>
+    <div className="absolute inset-x-0 top-full bg-navy-950/[0.97] backdrop-blur-2xl border-b border-white/10 mega-in max-h-[calc(100dvh-5rem)] overflow-y-auto" data-testid={`mega-panel-${menu.key}`}>
       <div className="container-prose py-12 grid grid-cols-12 gap-10">
         <div className="col-span-3">
           <Link to={menu.to} onClick={onClose} className="group font-display text-3xl text-white leading-tight inline-flex items-center gap-3" data-testid={`mega-${menu.key}-all`}>
@@ -42,12 +42,12 @@ export const MegaPanel = ({ menu, onClose }) => (
         </div>
         <div className={`${menu.feature ? 'col-span-6 grid-cols-3' : 'col-span-9 grid-cols-1'} grid gap-8`}>
           {menu.groups.map((g) => (
-            <div key={g.to + g.title}>
+            <div key={g.to + g.title} className="min-w-0">
               <Link to={g.to} onClick={onClose} className="text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold hover:text-white transition-colors">{g.title}</Link>
               <ul className={`mt-4 ${g.wide ? 'grid grid-cols-3 gap-x-8' : ''}`}>
                 {g.links.map((l) => (
                   <li key={l.to}>
-                    <Link to={l.to} onClick={onClose} className="block py-1.5 text-[0.92rem] text-chrome-100 hover:text-white transition-colors" data-testid={`mega-link-${l.to.split('/').pop()}`}>{l.label}</Link>
+                    <Link to={l.to} onClick={onClose} className="block py-1.5 text-[0.92rem] text-chrome-100 hover:text-white transition-colors hyphens-auto break-words" data-testid={`mega-link-${l.to.split('/').pop()}`}>{l.label}</Link>
                   </li>
                 ))}
               </ul>
@@ -55,9 +55,9 @@ export const MegaPanel = ({ menu, onClose }) => (
           ))}
         </div>
         {menu.feature && (
-          <Link to={menu.feature.to} onClick={onClose} className="group col-span-3 rounded-2xl border border-white/10 bg-navy-900 p-7 flex flex-col transition-colors duration-300 hover:border-chrome-200/50" data-testid="mega-feature">
+          <Link to={menu.feature.to} onClick={onClose} className="group col-span-3 min-w-0 self-start rounded-2xl border border-white/10 bg-navy-900 p-7 flex flex-col transition-colors duration-300 hover:border-chrome-200/50" data-testid="mega-feature">
             <span className="text-[0.62rem] uppercase tracking-[0.2em] text-chrome-200">{menu.feature.eyebrow}</span>
-            <span className="font-display text-2xl text-white mt-4">{menu.feature.title}</span>
+            <span className="font-display text-2xl text-white mt-4 hyphens-auto break-words">{menu.feature.title}</span>
             <span className="mt-3 text-chrome-300 text-sm leading-relaxed line-clamp-4">{menu.feature.body}</span>
             <span className="mt-6 inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white font-semibold">{menu.feature.cta} <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" /></span>
           </Link>
@@ -66,12 +66,12 @@ export const MegaPanel = ({ menu, onClose }) => (
     </div>
 );
 
-export const MobileItem = ({ menu, i }) => {
+export const MobileItem = ({ menu, i, onNavigate }) => {
   const [open, setOpen] = React.useState(false);
   const cls = 'flex items-center justify-between w-full py-4 font-display text-3xl sm:text-4xl text-chrome-100 hover:text-white transition-colors';
   if (!menu.groups) {
     return (
-      <Link to={menu.to} className={`${cls} reveal-in border-b border-white/10`} style={{ animationDelay: `${i * 40}ms` }} data-testid={`mobile-nav-${menu.key}`}>
+      <Link to={menu.to} onClick={onNavigate} className={`${cls} reveal-in border-b border-white/10`} style={{ animationDelay: `${i * 40}ms` }} data-testid={`mobile-nav-${menu.key}`}>
         {menu.label}<ArrowRight className="w-5 h-5 text-chrome-300 rtl:rotate-180" />
       </Link>
     );
@@ -83,13 +83,13 @@ export const MobileItem = ({ menu, i }) => {
       </button>
       {open && (
         <div className="pb-6 space-y-6 mega-in" data-testid={`mobile-sub-${menu.key}`}>
-          <Link to={menu.to} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white font-semibold">{menu.label} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></Link>
+          <Link to={menu.to} onClick={onNavigate} data-testid={`mobile-sub-${menu.key}-all`} className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.2em] text-white font-semibold">{menu.label} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></Link>
           {menu.groups.map((g) => (
             <div key={g.to + g.title}>
-              <Link to={g.to} className="text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{g.title}</Link>
+              <Link to={g.to} onClick={onNavigate} className="text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{g.title}</Link>
               <ul className="mt-2">
                 {g.links.map((l) => (
-                  <li key={l.to}><Link to={l.to} className="block py-2 text-chrome-100 hover:text-white">{l.label}</Link></li>
+                  <li key={l.to}><Link to={l.to} onClick={onNavigate} data-testid={`mobile-link-${l.to.split('/').pop()}`} className="block py-2 text-chrome-100 hover:text-white">{l.label}</Link></li>
                 ))}
               </ul>
             </div>

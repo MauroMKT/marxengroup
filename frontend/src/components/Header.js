@@ -58,7 +58,8 @@ export default function Header() {
               onMouseEnter={() => setMega(m.groups ? m.key : null)}
               onFocus={() => setMega(m.groups ? m.key : null)}
               aria-expanded={m.groups ? mega === m.key : undefined}
-              className={({ isActive }) => `nav-link whitespace-nowrap inline-flex items-center gap-1 ${isActive || mega === m.key ? 'nav-link-active' : ''}`}
+              onKeyDown={(e) => { if (e.key === 'ArrowDown' && m.groups) { e.preventDefault(); setTimeout(() => document.querySelector('[data-testid^="mega-panel-"] a')?.focus(), 30); } }}
+              className={({ isActive }) => `nav-link whitespace-nowrap inline-flex items-center gap-1 ${(mega ? mega === m.key : isActive) ? 'nav-link-active' : ''}`}
             >
               {m.label}
               {m.groups && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${mega === m.key ? 'rotate-180' : ''}`} />}
@@ -93,7 +94,7 @@ export default function Header() {
       {open && (
         <div className="xl:hidden h-[calc(100dvh-4.5rem)] lg:h-[calc(100dvh-5rem)] overflow-y-auto bg-navy-950" data-testid="mobile-menu">
           <div className="container-prose py-8 flex flex-col">
-            {[...menus, { key: 'contact', to: '/contact', label: t.nav.contact }].map((m, i) => <MobileItem key={m.key} menu={m} i={i} />)}
+            {[...menus, { key: 'contact', to: '/contact', label: t.nav.contact }].map((m, i) => <MobileItem key={m.key} menu={m} i={i} onNavigate={() => setOpen(false)} />)}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-8">
               <LanguageSwitcher id="mobile" />
               <Link to="/contact" className="btn-primary text-xs" data-testid="mobile-contact-cta">
