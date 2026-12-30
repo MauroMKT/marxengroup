@@ -1,170 +1,207 @@
 {
-  "theme": "dark",
-  "archetype": "5 (Jewel & Luxury)",
-  "app_type": "marketing_site",
-  "multilingual": {
-    "supported_languages": ["it", "en", "es", "fr", "de", "ru", "zh", "ar", "pt"],
-    "rtl_languages": ["ar"],
-    "cjk_languages": ["zh"],
-    "typography_rules": {
-      "ar": "Font Tajawal/Cairo/Noto Naskh Arabic; letter-spacing must be 0 (no negative tracking which breaks Arabic ligature joining)",
-      "zh": "Font Noto Serif SC/Source Han Serif SC/PingFang SC; letter-spacing must be 0",
-      "ru": "Playfair Display with Cyrillic support, tracking -0.01em"
+  "system_identity": {
+    "name": "E1 Marxen Starlink Redesign & Real Estate Sales Directive",
+    "project": "Marxen Group International Web Experience",
+    "vibe": "Ultra-precise, industrial luxury, Starlink-inspired high-contrast minimalism adapted to Marxen's deep navy (#050D1F, #081630) and silver/chrome typography",
+    "anti_patterns_forbidden": [
+      "No 80s photo stack / multiple giant full-width photo carousels in the home",
+      "No giant decorative numbers (01, 02, 03, 04) overlapping paragraphs",
+      "No generic purple tech gradients (#7351B7 forbidden)",
+      "No transparent dropdown or navigation backgrounds without solid or glass backdrop blur",
+      "No cramped card grids without breathing room"
+    ]
+  },
+  "typography": {
+    "headings": {
+      "family": "'Playfair Display', Georgia, serif",
+      "weights": "font-bold (700) or font-semibold (600)",
+      "tracking": "tracking-tight or tracking-tighter",
+      "transform": "normal-case or selective uppercase for labels",
+      "hero_scale": "text-4xl sm:text-5xl lg:text-6xl max (clamp(2.4rem, 5vw, 4.5rem))",
+      "section_scale": "text-2xl sm:text-3xl lg:text-4xl",
+      "h3_scale": "text-xl sm:text-2xl"
+    },
+    "body": {
+      "family": "'Manrope', system-ui, sans-serif",
+      "sizes": "text-sm sm:text-base leading-relaxed text-chrome-100",
+      "contrast": "Minimum 4.5:1 against #050D1F / #081630"
+    },
+    "labels_and_eyebrows": {
+      "classes": "text-[0.7rem] uppercase tracking-[0.25em] text-chrome-300 font-semibold"
+    },
+    "locale_overrides": {
+      "ar": "font-family: 'Tajawal', 'Cairo', sans-serif !important; letter-spacing: 0 !important;",
+      "zh": "font-family: 'Noto Serif SC', serif !important; letter-spacing: 0 !important;"
     }
   },
   "colors": {
-    "background": {
-      "primary": "#050D1F",
-      "secondary": "#081630",
-      "navy_card": "#0A1F44",
-      "surface": "#122854",
-      "glass": "rgba(255, 255, 255, 0.04)"
+    "canvas_base": "#050D1F",
+    "surface_card": "#081630",
+    "surface_elevated": "#0A1F44",
+    "stroke_subtle": "rgba(255, 255, 255, 0.08)",
+    "stroke_active": "rgba(192, 192, 192, 0.45)",
+    "text_primary": "#FFFFFF",
+    "text_secondary": "#E2E4E9",
+    "text_muted": "#8A8D91",
+    "accent_chrome": "linear-gradient(135deg, #FFFFFF 0%, #C0C0C0 50%, #8A8D91 100%)",
+    "accent_silver_shimmer": "linear-gradient(100deg, #C0C0C0 0%, #FFFFFF 25%, #C0C0C0 50%, #8A8D91 75%, #C0C0C0 100%)"
+  },
+  "starlink_architectural_principles": {
+    "hero_discipline": "Single monolithic cinematic visual at most in the hero. Rest of the page is typography-led, spec-sheet data tables, crisp pill buttons, and razor-thin hairlines (1px rgba(255,255,255,0.08)).",
+    "spec_sheet_rows": "Data rows styled like aerospace spec tables: left parameter label in uppercase muted mono/sans, right metric/deliverable in crisp white with border-b border-white/10.",
+    "buttons_and_ctas": "Minimalist pill shape (rounded-full) or sharp architectural pill with 1px border. Primary: bg-white text-navy-950 font-semibold px-7 py-3.5 hover:bg-chrome-200. Secondary: border border-white/30 text-white hover:border-white hover:bg-white/5.",
+    "density_contrast": "High contrast between immense quiet negative space (py-24 or py-32) and high-density 2-column or 4-column telemetry/spec blocks."
+  },
+  "curated_images": [
+    {
+      "category": "Hero Architectural Monolith",
+      "url": "https://images.unsplash.com/photo-1486325212027-8081e485255e?auto=format&fit=crop&w=2400&q=85",
+      "description": "Clean modern architectural glass tower for hero background with navy overlay",
+      "placement": "HomePage hero backdrop (opacity-20 to opacity-35 max)"
     },
-    "text": {
-      "primary": "#FFFFFF",
-      "secondary": "#E2E4E9",
-      "muted": "#A0AABF",
-      "accent": "#C0C0C0"
+    {
+      "category": "Real Estate Luxury Penthouse",
+      "url": "https://images.unsplash.com/photo-1776362355123-ca966d36e29c?crop=entropy&cs=srgb&fm=jpg&w=1600&q=85",
+      "description": "High-end luxury real estate penthouse interior with high ceilings and glass terrace",
+      "placement": "Real Estate Marketing sales landing page hero & showcase"
     },
-    "border": {
-      "subtle": "rgba(255, 255, 255, 0.1)",
-      "medium": "rgba(255, 255, 255, 0.2)",
-      "strong": "rgba(192, 192, 192, 0.4)",
-      "chrome_accent": "rgba(192, 192, 192, 0.7)"
+    {
+      "category": "Real Estate Architectural Facade",
+      "url": "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1600&q=85",
+      "description": "Crisp geometric glass building facade representing development projects",
+      "placement": "Real Estate Marketing sub-service and sales page technical specs"
+    }
+  ],
+  "routing_and_navigation_updates": {
+    "public_subservice": {
+      "route": "/services/marketing-digital/real-estate-marketing",
+      "parent_macro": "marketing-digital",
+      "slug": "real-estate-marketing",
+      "title": {
+        "it": "Marketing Immobiliare & Real Estate Luxury",
+        "en": "Real Estate & Luxury Development Marketing"
+      },
+      "description": {
+        "it": "Strategie di lancio, acquisizione lead qualificati ad alto patrimonio (HNWI) e posizionamento per sviluppi residenziali e commerciali di pregio.",
+        "en": "Launch strategies, qualified high-net-worth (HNWI) buyer acquisition, and distinctive positioning for premier residential and commercial developments."
+      }
     },
-    "brand": {
-      "navy_dark": "#050D1F",
-      "navy_deep": "#081630",
-      "navy_primary": "#0A1F44",
-      "navy_accent": "#122854",
-      "silver": "#C0C0C0",
-      "chrome_gradient": "linear-gradient(135deg, #FFFFFF 0%, #C0C0C0 50%, #8A8D91 100%)"
+    "hidden_sales_landing_page": {
+      "route": "/secret/real-estate-private-offer",
+      "access_link": "Pass this direct link to user: /secret/real-estate-private-offer",
+      "seo_indexing": "noindex, nofollow (hidden confidential mandate page)",
+      "target_audience": "Property Developers, Luxury Brokers, Real Estate Funds, Family Offices launching prime assets"
     }
   },
-  "typography": {
-    "fonts": {
-      "heading": "Playfair Display, Georgia, serif",
-      "body": "Manrope, system-ui, sans-serif"
+  "homepage_starlink_redesign_blueprint": {
+    "section_1_hero": {
+      "name": "Single Monolith Hero",
+      "container": "relative min-h-[92svh] flex items-center bg-navy-950 overflow-hidden",
+      "bg_layer": "Single image with 40% opacity overlay (bg-navy-950/70) + fine noise grain. NO auto-sliding photo carousel.",
+      "content": "Eyebrow 'MARXEN GROUP // STRATEGY FROM YOUR SIDE' -> Confident serif H1 'Strategia ad alte prestazioni' -> Subtitle 'Un ecosistema operativo internazionale per marketing, business development e certificazioni integrate.' -> Two pill buttons: Primary 'Prenota una Call' (/contact) + Secondary 'Esplora le 3 Aree' (#areas) -> Spec Telemetry Bar (4 metrics in hairline borders: Paesi Attivi (7), Standard ISO (9), Lingue di Servizio (9), Tasso Chiusura (94%)).",
+      "testid": "hero-section"
     },
-    "scales": {
-      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight",
-      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-snug",
-      "h3": "text-xl sm:text-2xl tracking-tight",
-      "h4": "text-lg sm:text-xl",
-      "body_lg": "text-base sm:text-lg leading-relaxed",
-      "body": "text-sm sm:text-base leading-relaxed",
-      "eyebrow": "text-xs tracking-[0.2em] sm:tracking-[0.28em] uppercase font-semibold text-chrome-200"
+    "section_2_ticker": {
+      "name": "Operational Markets Tape",
+      "container": "border-y border-white/10 bg-navy-900 py-3 overflow-hidden",
+      "content": "Fast, subtle marquee with monospace tickers: ROME [HQ] · NEW YORK · MADRID · BUENOS AIRES · BATUMI · FRANKFURT · LIMA · BOSTON",
+      "testid": "markets-marquee"
     },
-    "mobile_readability_rules": [
-      "Avoid large tracking (tracking-[0.36em]) on mobile headers and badges; cap at tracking-[0.18em] on screens under 640px to prevent word-wrapping bugs.",
-      "Never use uppercase tracking on multi-line body text or long descriptions.",
-      "Headings on mobile must scale down gracefully: H1 clamp(2.2rem, 6vw, 4rem), H2 text-2xl sm:text-3xl lg:text-4xl."
+    "section_3_macro_areas": {
+      "name": "The 3 Horizons (Spec Sheet Grid)",
+      "container": "container-prose py-24 sm:py-32",
+      "heading": "Eyebrow 'ECOSISTEMA' -> H2 'Tre Aree Strategiche' with short manifesto",
+      "layout": "3-column uniform Starlink cards (border border-white/10 bg-navy-900 hover:border-chrome-200/50 p-8 rounded-2xl flex flex-col justify-between). Includes Marketing Digital (with spotlight tag 'New: Real Estate Vertical'), Business Development, and Sistemi Integrati di Gestione (ISO).",
+      "testid": "services-overview"
+    },
+    "section_4_vertical_highlight": {
+      "name": "Real Estate Vertical Spotlight",
+      "container": "bg-navy-900/60 border-y border-white/10 py-24",
+      "content": "Asymmetric 2-column layout: Left column bold display 'VERTICALE MARKETING IMMOBILIARE' + HNWI acquisition narrative + link to public subservice (/services/marketing-digital/real-estate-marketing). Right column: 4 spec metrics (CPL qualificato, Conversion rate a rogito, Canali Meta/Google HNWI, Portata internazionale in 9 lingue).",
+      "testid": "real-estate-spotlight-section"
+    },
+    "section_5_proof_and_cases": {
+      "name": "Selected Track Record (Cardless Spec Rows)",
+      "container": "container-prose py-24",
+      "layout": "Clean interactive rows instead of photo chaos: Project name | Sector | Market | Metric ROI | Action Arrow. Hovering illuminates a subtle chrome highlight.",
+      "testid": "featured-cases"
+    },
+    "section_6_global_map": {
+      "name": "Global Footprint Telemetry",
+      "container": "bg-navy-950 py-20 border-t border-white/10",
+      "content": "Interactive WorldMap telemetry showing active nodes & client corridors.",
+      "testid": "home-world-map-section"
+    },
+    "section_7_closing_cta": {
+      "name": "Direct Command CTA",
+      "container": "container-prose py-28 text-center border-t border-white/10",
+      "content": "Serif headline 'Iniziamo dal vostro obiettivo.' -> Single input or dual pill button 'Inizia il dialogo' -> direct to booking calendar.",
+      "testid": "home-cta-strip"
+    }
+  },
+  "hidden_sales_page_blueprint": {
+    "page_title": "Real Estate Acquisition Engine — Confidential Advisory",
+    "route": "/secret/real-estate-private-offer",
+    "architecture_sections": [
+      {
+        "step": 1,
+        "name": "Hero with Value Proposition",
+        "headline": "Campagne di Acquisizione Acquirenti HNWI & Vendite Immobiliari su Carta.",
+        "subline": "Un sistema proprietario di marketing per sviluppatori, fondi e broker di lusso che riduce i tempi di assorbimento dal 40% al 65%.",
+        "badge": "MANDATO RISERVATO // REAL ESTATE HIGH-TICKET",
+        "cta": "Richiedi Analisi di Fattibilità Gratuita (Pill Button)"
+      },
+      {
+        "step": 2,
+        "name": "The Problem / The Gap (Why standard agencies fail)",
+        "bullets": [
+          "I portali tradizionali (Immobiliare, Idealista) portano lead freddi e curiosi senza capacità d'acquisto verificata.",
+          "Nessuna profilazione internazionale: acquirenti da Svizzera, USA, Germania ed Emirati richiedono canali e fiducia dedicati.",
+          "Materiali di vendita datati che svalutano il valore al mq dell'immobile."
+        ]
+      },
+      {
+        "step": 3,
+        "name": "The 4-Pillar Marxen RE Engine",
+        "pillars": [
+          { "title": "Prequalifica Finanziaria & Profiling HNWI", "desc": "Algoritmi di targeting Meta & Google su patrimoni liquidi e investitori esteri." },
+          { "title": "Visual Storytelling & 3D Interactive Presentation", "desc": "Landing page cinematiche, brochure digitali e rendering che giustificano il premium price." },
+          { "title": "Multilingual Sales Concierge in 9 Lingue", "desc": "Nessun lead perso: primo contatto entro 15 minuti nel fuso e nella lingua dell'acquirente." },
+          { "title": "CRM & Pipeline di Rogito Tracciata", "desc": "Dashboard in tempo reale per sviluppatore e fondo con stato avanzamento per singola unità." }
+        ]
+      },
+      {
+        "step": 4,
+        "name": "Deliverables & SLA Spec Sheet",
+        "specs": [
+          { "label": "Setup Timeframe", "value": "14 giorni lavorativi fino al go-live" },
+          { "label": "Geografie Target", "value": "Italia, Germania, Regno Unito, Svizzera, USA, GCC" },
+          { "label": "Garanzia di Qualifica", "value": "100% lead profilati con budget e orizzonte temporale confermato" },
+          { "label": "Integrazione", "value": "Compatibile con qualsiasi CRM immobiliare (HubSpot, Salesforce, custom)" }
+        ]
+      },
+      {
+        "step": 5,
+        "name": "Packages & Mandates",
+        "tiers": [
+          { "name": "Single Development Launch", "target": "Sviluppi residenziali 5M€ - 20M€ GDV", "deliverable": "Funnel completo, campagne HNWI, concierge multilingue" },
+          { "name": "Portfolio & Fund Mandate", "target": "Fondi e multi-property > 20M€ GDV", "deliverable": "Team dedicato, roadshow internazionali, PR e posizionamento istituzionale" }
+        ]
+      },
+      {
+        "step": 6,
+        "name": "Interactive Intake & Booking Form",
+        "fields": ["Nome & Ruolo", "Azienda / Fondo", "Nome Sviluppo Immobiliare", "GDV / Valore Totale Stimato", "Target Acquirenti Preferito", "Data Desiderata di Inizio"],
+        "action": "Conferma Prenotazione Valutazione Riservata"
+      }
     ]
   },
-  "layout_solutions": {
-    "case_studies_page": {
-      "problem_resolved": "Eliminated messy alternating col-spans (7/5/4/4/4/12) that broke vertical alignment and looked distorted on mobile viewports.",
-      "grid_pattern": "Strict responsive uniform grid: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'.",
-      "featured_hero_pattern": "Optional first item hero: 'col-span-full' ONLY if deliberately highlighted, with clean 2-column layout (image 55%, content 45% on desktop; stacked on mobile). All subsequent items must be equal-height 3-column cards.",
-      "card_structure": "Uniform aspect ratio for imagery ('aspect-[16/10]' or 'h-56 w-full object-cover'), flex flex-col justify-between h-full bg-[#081630] border border-white/10 p-6 sm:p-8 hover:border-[#C0C0C0]/50 transition-all duration-300.",
-      "filter_bar": "Mobile-first horizontal scroll chip container: 'flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-1 -mx-2 sm:mx-0 sm:flex-wrap sm:justify-start'."
-    },
-    "blog_page": {
-      "problem_resolved": "Eliminated fragile 12-col row with date|text|image|arrow that collapsed into unreadable narrow columns on phones.",
-      "grid_pattern": "Uniform editorial cards grid: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'.",
-      "card_structure": "Each article is an equal-height card: top image with clean 'aspect-[16/10] overflow-hidden', meta row with category chip + date + readMinutes, H3 title line-clamp-2, excerpt line-clamp-3, bottom action link with arrow icon. Container uses 'flex flex-col justify-between h-full bg-[#081630] border border-white/10 p-6 sm:p-7 hover:border-chrome-200/50 transition-all'.",
-      "filter_bar": "Horizontal scrollable chips on mobile with active state 'bg-white text-[#0A1F44] font-semibold' vs inactive 'bg-white/5 text-white/80 border border-white/10 hover:bg-white/10'."
-    },
-    "service_detail_page": {
-      "new_sections_architecture": [
-        {
-          "section": "Target Audience ('A chi si rivolge' / 'For Whom')",
-          "layout": "High-contrast editorial callout with 1px chrome border, 'bg-[#081630]/80 border-l-4 border-l-[#C0C0C0] p-6 sm:p-10 my-10', split into audience badge, pain points, and strategic fit."
-        },
-        {
-          "section": "Sub-Services with 'What is Included' ('Cosa include')",
-          "layout": "2 or 3-column uniform grid ('grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'). Each card lists 3 concrete bullet points with custom silver check/diamond icons: 'space-y-3 mt-4 text-sm text-white/80'."
-        },
-        {
-          "section": "4-Step Implementation Process ('Metodo in 4 Fasi')",
-          "layout": "Linear progression timeline: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'. Each step has large numeral ('01', '02', '03', '04' in Playfair Display), bold phase title, timeframe, and deliverables."
-        },
-        {
-          "section": "FAQ Accordion",
-          "layout": "Shadcn accordion styled for Marxen dark chrome theme: 'border-b border-white/10 py-4 text-left font-medium text-white hover:text-[#C0C0C0]' with smooth collapse and accessible aria attributes."
-        }
-      ]
-    },
-    "legal_pages": {
-      "layout": "Desktop split layout: 'grid grid-cols-1 lg:grid-cols-12 gap-12'.",
-      "sticky_toc": "Sticky Table of Contents on 'lg:col-span-4 lg:sticky lg:top-28 h-fit bg-[#081630] border border-white/10 p-6', highlighting active section on scroll.",
-      "content_body": "Main document text on 'lg:col-span-8 space-y-10 prose prose-invert max-w-none text-white/80 text-base leading-relaxed', with anchor IDs matching TOC items."
-    }
-  },
-  "components": {
-    "header": {
-      "style": "fixed top-0 w-full z-50 bg-[#050D1F]/85 backdrop-blur-xl border-b border-white/10 h-20 transition-all",
-      "mobile_nav": "Full-screen or high-contrast drawer with 'bg-[#081630] text-white border-b border-white/15 p-6' ensuring readability across all 9 languages.",
-      "language_selector": "Glassmorphism popover/dropdown 'bg-[#081630] border border-white/20 shadow-2xl p-2 rounded-none z-50' with flags or 2-letter codes, fully supporting RTL alignment."
-    },
-    "buttons": {
-      "primary": "inline-flex items-center justify-center gap-2 bg-white text-[#0A1F44] rounded-none px-6 sm:px-8 py-3.5 sm:py-4 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#C0C0C0] transition-colors duration-200 border border-white shadow-lg",
-      "secondary": "inline-flex items-center justify-center gap-2 bg-transparent border border-white/30 text-white rounded-none px-6 sm:px-8 py-3.5 sm:py-4 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/10 hover:border-white/70 transition-all duration-200 backdrop-blur-md"
-    },
-    "filter_chip": {
-      "active": "px-4 py-2 bg-white text-[#0A1F44] text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all border border-white",
-      "inactive": "px-4 py-2 bg-white/5 text-white/80 text-xs font-semibold uppercase tracking-wider whitespace-nowrap hover:bg-white/10 hover:text-white transition-all border border-white/10"
-    },
-    "cards": {
-      "case_card": "group flex flex-col justify-between h-full bg-[#081630] border border-white/10 rounded-none overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#C0C0C0]/60 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]",
-      "blog_card": "group flex flex-col justify-between h-full bg-[#081630] border border-white/10 rounded-none overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#C0C0C0]/60 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]",
-      "service_detail_card": "bg-[#081630] border border-white/10 p-6 sm:p-8 hover:border-[#C0C0C0]/40 transition-colors duration-300"
-    },
-    "footer": {
-      "style": "bg-[#050D1F] border-t border-white/10 pt-16 pb-12 text-white/70 text-sm"
-    }
-  },
-  "media": {
-    "logos": {
-      "primary": "https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png"
-    },
-    "images": {
-      "hero": {
-        "abstract_growth": "https://static.prod-images.emergentagent.com/jobs/ad6efc3b-d3b6-480c-9493-bf203d365a7b/images/71b163d5a29f06e4d72e408a1ce8419104217b272580b879c3cfa8fafc2c4d87.png",
-        "global_network": "https://static.prod-images.emergentagent.com/jobs/ad6efc3b-d3b6-480c-9493-bf203d365a7b/images/d7a79957d6e9267b19631b9ceb995f77dd514cc04286cf69bbdeb6d3824f98a8.png"
-      },
-      "services": {
-        "marketing": "https://images.unsplash.com/photo-1763739530672-4aadafbd81ff?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHw0fHxjb3Jwb3JhdGUlMjBidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzc3OTEyMTc3fDA&ixlib=rb-4.1.0&q=85",
-        "business_dev": "https://images.unsplash.com/photo-1758518727343-e578b7795ad5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDQ2NDF8MHwxfHNlYXJjaHwzfHxjb3Jwb3JhdGUlMjBidXNpbmVzcyUyMG1lZXRpbmd8ZW58MHx8fHwxNzc3OTEyMTc3fDA&ixlib=rb-4.1.0&q=85",
-        "real_estate": "https://images.unsplash.com/photo-1761706885595-02fdd9fe91bb?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2OTV8MHwxfHNlYXJjaHwyfHxtb2Rlcm4lMjBnbGFzcyUyMGFyY2hpdGVjdHVyZSUyMHN1bnNldHxlbnwwfHx8fDE3Nzc5MTIxNzZ8MA&ixlib=rb-4.1.0&q=85"
-      },
-      "case_studies": {
-        "new_york": "https://images.pexels.com/photos/33619969/pexels-photo-33619969.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-        "tbilisi": "https://images.unsplash.com/photo-1673200123361-0b51f215410a?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwyfHx0YmlsaXNpJTIwZ2VvcmdpYSUyMHNreWxpbmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
-        "frankfurt": "https://images.unsplash.com/photo-1607879344639-d5f8dec22a60?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA2OTV8MHwxfHNlYXJjaHwxfHxmcmFua2Z1cnQlMjBza3lsaW5lfGVufDB8fHx8MTc3NzkxMjE3Nnww&ixlib=rb-4.1.0&q=85",
-        "rome": "https://images.unsplash.com/photo-1603475845559-7f45802958db?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NDh8MHwxfHNlYXJjaHw0fHxyb21lJTIwaXRhbHklMjBhcmNoaXRlY3R1cmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
-        "buenos_aires": "https://images.unsplash.com/photo-1611865422861-391cf5f3ba49?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1Nzh8MHwxfHNlYXJjaHwxfHxidWVub3MlMjBhaXJlcyUyMHNreWxpbmV8ZW58MHx8fHwxNzc3OTEyMTc2fDA&ixlib=rb-4.1.0&q=85",
-        "madrid": "https://images.unsplash.com/photo-1682282910440-0e054ff0dce5?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjA1NzB8MHwxfHNlYXJjaHwxfHxtYWRyaWQlMjBzcGFpbiUyMGFyY2hpdGVjdHVyZXxlbnwwfHx8fDE3Nzc5MTIxODh8MA&ixlib=rb-4.1.0&q=85",
-        "lima": "https://images.unsplash.com/photo-1730063527029-74df8363fd76?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NTYxODF8MHwNTYxODF8MHwxfHNlYXJjaHwyfHxsaW1hJTIwcGVydSUyMGNpdHl8ZW58MHx8fHwxNzc3OTEyMTg5fDA&ixlib=rb-4.1.0&q=85"
-      }
-    }
-  },
   "instructions_to_main_agent": [
-    "REVISE CASES PAGE: Replace the uneven bento grid (col-spans 7/5/4/4/4/12) with a uniform 3-column card grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) with identical card aspect ratios and heights so cards are no longer 'disordinate o di misure diverse'.",
-    "REVISE BLOG LIST PAGE: Discard the 12-col horizontal row layout. Implement a modern editorial 3-column card grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) with top image (aspect-[16/10]), category badge, reading time, date, clamp-2 title, clamp-3 excerpt, and view article arrow link.",
-    "FILTER INTERACTION ON MOBILE: Ensure both Case Studies and Blog pages use horizontal scrollable filter chips with 'flex gap-2 overflow-x-auto no-scrollbar' so filters never wrap awkwardly or push content down on small screens.",
-    "EXPAND ALL SERVICE DETAIL PAGES: Provide rich, clear sections: (1) 'For Whom / A chi si rivolge' target audience block; (2) Detailed sub-services grid with 'What is Included' 3 bullet checklist items; (3) 4-step execution methodology (01 Diagnosi, 02 Strategia, 03 Implementazione, 04 Ottimizzazione); (4) FAQ accordion using accessible disclosure states.",
-    "MOBILE READABILITY FIXES: Reduce excessive letter-spacing on small viewports (max tracking-[0.18em] on mobile), ensure H1 scales down via clamp or responsive steps (text-3xl sm:text-5xl lg:text-6xl), and prevent text overflow in all 9 supported languages.",
-    "LEGAL PAGES IMPLEMENTATION: Build Privacy, Terms, and Cookies pages with a sticky Table of Contents on desktop (lg:col-span-4 lg:sticky lg:top-28) and structured prose (lg:col-span-8) with direct jump anchors.",
-    "MAINTAIN RTL COMPLIANCE: Ensure text alignments, margins, and directional chevron arrows correctly adapt when lang='ar' or dir='rtl' is active.",
-    "MANDATORY TESTING ATTRIBUTE: Every button, link, filter chip, FAQ accordion trigger, and form input MUST carry a data-testid attribute (e.g. data-testid='case-filter-all', data-testid='blog-card-link-1')."
-  ],
-  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
-    "You tend to converge toward generic outputs; avoid AI slop by strictly using the Marxen high-contrast Navy (#050D1F, #081630, #0A1F44) and metallic Silver (#C0C0C0) luxury palette.",
-    "NEVER use full transparency on sticky headers, dropdown menus, or modals over page content. Always use high opacity glassmorphism (bg-[#050D1F]/85 backdrop-blur-xl).",
-    "Ensure all cards have internal padding (p-6 to p-8) and equal height (h-full flex flex-col justify-between).",
-    "Do NOT apply universal transitions like 'transition: all'. Apply targeted transitions for opacity, transform, background-color, and border-color.",
-    "Never use generic AI emojis for icons; use sharp Lucide icons or inline SVG metallic marks.",
-    "All .js files must use pure React and Tailwind CSS without TypeScript annotations."
+    "1. In /app/frontend/src/data/services.js, ensure MACRO_CATEGORIES['marketing-digital'].services contains the new slug 'real-estate-marketing' with multilingual support so it's first-class in the services catalog.",
+    "2. Add the hidden route '/secret/real-estate-private-offer' to /app/frontend/src/App.js and create /app/frontend/src/pages/RealEstateSalesPage.js.",
+    "3. Overhaul /app/frontend/src/pages/HomePage.js: Replace any old 80s photo stacks and giant overlapping 01-04 numbers with the clean Starlink-style blueprint (one hero visual, spec-sheet telemetry, high contrast pill buttons, Real Estate vertical spotlight, cardless track-record rows).",
+    "4. Ensure all interactive and informative buttons/links include testids matching the kebab-case format: data-testid='...'.",
+    "5. Ensure navigation background in Header has solid or crystal glass blur (never pure transparent under content).",
+    "6. At completion, output the exact hidden link '/secret/real-estate-private-offer' to the user in the finish summary."
   ]
 }

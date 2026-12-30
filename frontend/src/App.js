@@ -20,6 +20,7 @@ import LegalPage from './pages/LegalPage';
 import SectorsPage from './pages/SectorsPage';
 import SectorDetailPage from './pages/SectorDetailPage';
 import SubServicePage from './pages/SubServicePage';
+import RealEstateSalesPage from './pages/RealEstateSalesPage';
 import { CookieConsent } from './components/CookieConsent';
 import { SignIn, SignUp } from '@clerk/react';
 import ClerkAuthProvider from './components/auth/ClerkAuthProvider';
@@ -64,6 +65,7 @@ function AppShell() {
         <Route path="/sectors" element={<SectorsPage />} />
         <Route path="/sectors/:slug" element={<SectorDetailPage />} />
         <Route path="/services/:slug/:sub" element={<SubServicePage />} />
+        <Route path="/private/real-estate-marketing" element={<RealEstateSalesPage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/booking/manage/:token" element={<ManageBookingPage />} />
         <Route path="/sign-in/*" element={<AuthShell><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthShell>} />

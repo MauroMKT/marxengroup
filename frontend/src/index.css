@@ -735,3 +735,19 @@ h3.font-display {
 :lang(ar) .sl-h2 { font-family: 'Tajawal', sans-serif; }
 [data-testid='home-page'] .sl-hero { text-transform: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
 [data-testid='home-page'] .card-uniform { border-radius: 14px; }
+
+.pill, .pill-ghost {
+  display: inline-flex; align-items: center; gap: 0.6rem; border-radius: 9999px;
+  padding: 0.9rem 1.7rem; font-weight: 600; font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase;
+  border: 1px solid transparent; transition: background-color .3s ease, color .3s ease, border-color .3s ease;
+}
+.pill { background: #fff; color: #050d1f; }
+.pill:hover { background: #c0c0c0; }
+.pill-ghost { background: transparent; color: #fff; border-color: rgba(255,255,255,0.35); }
+.pill-ghost:hover { border-color: #fff; background: rgba(255,255,255,0.06); }
+:lang(ar) .pill, :lang(ar) .pill-ghost, :lang(zh) .pill, :lang(zh) .pill-ghost { letter-spacing: 0; }
+.row-hover { transition: background-color .3s ease, padding .3s ease; }
+.row-hover:hover { background: rgba(255,255,255,0.025); }
+@keyframes hero-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
+.hero-drift { animation: hero-drift 9s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }

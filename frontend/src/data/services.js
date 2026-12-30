@@ -25,6 +25,7 @@ import {
   Lock,
   BookOpenCheck,
   ClipboardCheck,
+  Building2,
 } from 'lucide-react';
 
 export const MACRO_CATEGORIES = [
@@ -118,6 +119,15 @@ export const MACRO_CATEGORIES = [
         body: {
           it: 'Apriamo nuovi mercati con localizzazione vera: SEO multilingua, partnership locali, GTM rigoroso.',
           en: 'We open new markets with real localization: multilingual SEO, local partnerships, rigorous GTM.',
+        },
+      },
+      {
+        slug: 'real-estate-marketing',
+        icon: Building2,
+        title: { it: 'Marketing Immobiliare', en: 'Real Estate Marketing' },
+        body: {
+          it: 'Verticale dedicata a sviluppatori, fondi e agenzie: posizionamento del progetto, materiali di vendita, campagne verso acquirenti qualificati in Italia e all\'estero e pipeline misurata unità per unità.',
+          en: 'A vertical for developers, funds and agencies: project positioning, sales materials, campaigns aimed at qualified buyers in Italy and abroad, and a pipeline measured unit by unit.',
         },
       },
       {

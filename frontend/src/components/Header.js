@@ -73,7 +73,7 @@ export default function Header() {
           <div className="hidden xl:block">
             <LanguageSwitcher id="desktop" />
           </div>
-          <Link to="/contact" className="hidden xl:inline-flex whitespace-nowrap btn-primary !py-3 !px-5 text-xs" data-testid="header-contact-cta">
+          <Link to="/contact" className="hidden xl:inline-flex whitespace-nowrap pill !py-2.5 !px-5 !text-[0.7rem]" data-testid="header-contact-cta">
             {t.cta.contact}
           </Link>
           <button

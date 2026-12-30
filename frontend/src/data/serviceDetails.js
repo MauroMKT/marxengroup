@@ -22,6 +22,12 @@ export const SERVICE_DETAILS = {
         { it: 'Roadmap digitale con priorità e costi', en: 'Digital roadmap with priorities and costs' },
         { it: 'Accompagnamento del cambiamento nei team', en: 'Change management support for teams' },
       ],
+      'real-estate-marketing': [
+        { it: 'Posizionamento, pubblico e prezzo del progetto', en: 'Project positioning, audience and pricing' },
+        { it: 'Sito del progetto, brochure, foto, video e tour virtuali', en: 'Project website, brochure, photos, video and virtual tours' },
+        { it: 'Campagne verso acquirenti qualificati in 9 lingue', en: 'Campaigns aimed at qualified buyers in 9 languages' },
+        { it: 'CRM e cruscotto con contatti, visite e proposte per unità', en: 'CRM and dashboard with leads, viewings and offers per unit' },
+      ],
       'performance-marketing': [
         { it: 'Campagne su Google, Meta, LinkedIn e programmatic', en: 'Campaigns on Google, Meta, LinkedIn and programmatic' },
         { it: 'Test continui su annunci e pagine di destinazione', en: 'Continuous testing of ads and landing pages' },

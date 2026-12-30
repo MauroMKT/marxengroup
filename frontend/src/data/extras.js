@@ -78,7 +78,7 @@ export const SECTORS = [
       { it: 'Requisiti ESG per accedere ai finanziamenti', en: 'ESG requirements to access financing' },
     ],
     services: [
-      ['marketing-digital', 'performance-marketing'],
+      ['marketing-digital', 'real-estate-marketing'],
       ['marketing-digital', 'web-ecommerce-app-development'],
       ['business-development', 'fundraising'],
       ['sistemi-integrati-gestione', 'sistema-integrato'],
