@@ -3,6 +3,8 @@ import { Link } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import { localized, MACRO_CATEGORIES } from '../data/services';
 import { Mail, MapPin } from 'lucide-react';
+import { InstallAppButton } from './InstallAppButton';
+import { QUIZ_TEXT } from '../data/isoQuiz';
 
 const LOGO_URL =
   'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png';
@@ -39,6 +41,7 @@ export default function Footer() {
             <Mail className="w-4 h-4 opacity-60" />
             hello@marxengroup.com
           </a>
+          <InstallAppButton />
         </div>
 
         <div>
@@ -63,6 +66,11 @@ export default function Footer() {
             </li>
             <li>
               <Link to="/contact" className="hover:text-white">{t.nav.contact}</Link>
+            </li>
+            <li>
+              <Link to="/iso-readiness" className="hover:text-white" data-testid="footer-iso-quiz">
+                {localized(QUIZ_TEXT.eyebrow, locale)}
+              </Link>
             </li>
           </ul>
         </div>

@@ -15,6 +15,7 @@ import BlogPage from './pages/BlogPage';
 import BlogDetailPage from './pages/BlogDetailPage';
 import AboutPage from './pages/AboutPage';
 import ContactPage from './pages/ContactPage';
+import IsoQuizPage from './pages/IsoQuizPage';
 
 function NotFound() {
   const { t } = useI18n();
@@ -45,6 +46,7 @@ function AppShell() {
         <Route path="/blog/:slug" element={<BlogDetailPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/contact" element={<ContactPage />} />
+        <Route path="/iso-readiness" element={<IsoQuizPage />} />
         <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />

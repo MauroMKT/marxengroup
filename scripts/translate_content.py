@@ -31,8 +31,8 @@ load_dotenv("/app/backend/.env")
 from emergentintegrations.llm.chat import LlmChat, UserMessage  # noqa: E402
 
 EMERGENT_KEY = os.environ["EMERGENT_LLM_KEY"]
-MODEL_PROVIDER = "openai"
-MODEL_NAME = "gpt-5"
+MODEL_PROVIDER = "anthropic"
+MODEL_NAME = "claude-sonnet-5-5"
 
 TARGET_LOCALES = ["es", "fr", "de", "pt", "ru", "zh", "ar"]
 LOCALE_NAMES = {
@@ -205,7 +205,7 @@ async def translate_body(it_body, locale, max_retries=2):
 # ---------------------- Orchestration ----------------------
 
 async def run():
-    files = ["services.js", "cases.js", "blog.js"]
+    files = ["services.js", "cases.js", "blog.js", "isoQuiz.js"]
     all_short_it = set()
     for f in files:
         text = (DATA_DIR / f).read_text(encoding="utf-8")

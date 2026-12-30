@@ -3,6 +3,7 @@ import { Link, useParams, Navigate } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
+import { QUIZ_TEXT } from '../data/isoQuiz';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import { serviceSchema, breadcrumbSchema } from '../lib/jsonld';
@@ -235,6 +236,27 @@ export default function ServiceDetailPage() {
               </Reveal>
             </div>
           </div>
+        </section>
+      )}
+
+      {macro.slug === 'sistemi-integrati-gestione' && (
+        <section className="container-prose mt-28 lg:mt-36" data-testid="iso-quiz-cta">
+          <Reveal>
+            <div className="border border-white/15 bg-navy-900 p-10 md:p-14 grid md:grid-cols-12 gap-8 items-end">
+              <div className="md:col-span-8">
+                <span className="eyebrow">{localized(QUIZ_TEXT.eyebrow, locale)}</span>
+                <h2 className="font-display text-3xl md:text-5xl text-white mt-6 leading-tight">
+                  {localized(QUIZ_TEXT.cta_title, locale)}
+                </h2>
+                <p className="mt-5 text-chrome-100 text-lg max-w-xl">{localized(QUIZ_TEXT.cta_body, locale)}</p>
+              </div>
+              <div className="md:col-span-4 md:text-right">
+                <Link to="/iso-readiness" className="btn-primary" data-testid="iso-quiz-cta-btn">
+                  {localized(QUIZ_TEXT.cta_button, locale)} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                </Link>
+              </div>
+            </div>
+          </Reveal>
         </section>
       )}
 

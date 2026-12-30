@@ -1,8 +1,8 @@
-from fastapi import FastAPI, APIRouter, HTTPException, Request, status
+from fastapi import FastAPI, APIRouter, HTTPException, Request, status, BackgroundTasks
 from fastapi.middleware.cors import CORSMiddleware
 from motor.motor_asyncio import AsyncIOMotorClient
 from pydantic import BaseModel, Field, EmailStr
-from typing import Optional, List
+from typing import Optional, List, Literal
 from collections import deque
 from datetime import datetime, timezone
 from dotenv import load_dotenv
@@ -11,6 +11,8 @@ import os
 import time
 import uuid
 import logging
+
+from emailer import send_email, lead_notification_html
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -59,6 +61,12 @@ def _rate_check(ip: str) -> bool:
 
 # ---------- Models ----------
 
+class QuizResult(BaseModel):
+    standard: Literal["ISO 9001", "ISO 14001", "ISO 45001"]
+    score: int = Field(ge=0, le=100)
+    level: str = Field(max_length=60)
+
+
 class LeadCreate(BaseModel):
     name: str = Field(min_length=2, max_length=120)
     email: EmailStr
@@ -67,6 +75,7 @@ class LeadCreate(BaseModel):
     interest: Optional[str] = Field(default=None, max_length=80)  # macro category slug
     message: str = Field(min_length=5, max_length=4000)
     locale: Optional[str] = Field(default="it", max_length=8)
+    quiz: Optional[QuizResult] = None
     # ----- anti-spam fields (silently consumed, never persisted) -----
     # Honeypot: hidden input legitimate users never see. Bots fill every field.
     website: Optional[str] = Field(default=None, max_length=500)
@@ -83,6 +92,7 @@ class Lead(BaseModel):
     interest: Optional[str] = None
     message: str
     locale: str
+    quiz: Optional[QuizResult] = None
     created_at: str
 
 
@@ -113,7 +123,7 @@ async def health():
 
 
 @api_router.post("/leads", response_model=Lead, status_code=status.HTTP_201_CREATED)
-async def create_lead(payload: LeadCreate, request: Request):
+async def create_lead(payload: LeadCreate, request: Request, background: BackgroundTasks):
     ip = _client_ip(request)
 
     # Honeypot — if filled, the request is from a bot. Pretend success so the
@@ -155,13 +165,33 @@ async def create_lead(payload: LeadCreate, request: Request):
         "interest": payload.interest,
         "message": payload.message.strip(),
         "locale": (payload.locale or "it").lower(),
+        "quiz": payload.quiz.model_dump() if payload.quiz else None,
         "ip": ip,
         "created_at": datetime.now(timezone.utc).isoformat(),
     }
     await db.leads.insert_one(doc.copy())  # copy to avoid Mongo mutating with _id
     logger.info("New lead captured: %s (%s)", doc["email"], doc["interest"])
+    background.add_task(_notify_owner, {k: v for k, v in doc.items() if k != "ip"})
     # Response model drops the IP (not in Lead schema).
     return Lead(**{k: v for k, v in doc.items() if k != "ip"})
+
+
+async def _notify_owner(lead: dict):
+    owner = os.environ.get("OWNER_NOTIFY_EMAIL")
+    if not owner:
+        logger.warning("OWNER_NOTIFY_EMAIL not set, skipping lead notification")
+        return
+    prefix = "Questionario ISO" if lead.get("quiz") else "Nuovo contatto"
+    try:
+        await send_email(
+            to=[owner],
+            subject=f"{prefix}: {lead['name']} — Marxen Group",
+            html=lead_notification_html(lead),
+            idempotency_key=f"lead-{lead['id']}",
+        )
+        logger.info("Lead notification sent for %s", lead["id"])
+    except Exception as e:
+        logger.error("Lead notification failed for %s: %s", lead["id"], e)
 
 
 @api_router.get("/leads", response_model=List[Lead])
