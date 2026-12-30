@@ -151,7 +151,7 @@ export default function ServiceDetailPage() {
               </span>
             </Reveal>
             <Reveal delay={120}>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-6 mb-3 max-w-3xl tracking-tight">
+              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight mt-6 mb-6 max-w-3xl tracking-tight">
                 {localized(
                   {
                     it: 'Lavoriamo con CMS o codice proprietario.',

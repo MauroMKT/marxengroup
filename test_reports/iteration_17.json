@@ -1,0 +1,44 @@
+{
+  "summary": "Frontend-only test (Playwright) of the restyled About, Services, the 3 area pages and Contact, plus global pill buttons, with regression checks on other pages. The priority-email code path was checked by code review only; no lead or booking was submitted. About: text-only opening (about-title), 1 rounded 21:9 image, story, 4 home-number-* items, pillars as rows, world map and final CTA (home-strip-cta-primary). The story and pillars are translated in all 9 locales, ar is dir=rtl, and there is no horizontal overflow at 1920/1280/768/390. Services: services-book-call-cta scrolls to #book-call. It has 3 service-row-* rows and 3 service-row-cta-* CTAs that go to the area pages. There are 26 service-bullet links; all of them reach working sub-pages, real-estate-marketing is included, and the booking section is at the bottom. Area pages: no side image in the opening; service cards, tech chips and the ISO quiz box are rounded. All 41 internal links on the 3 area pages work, and iso-quiz-cta-btn goes to /iso-readiness. Contact: contact-title opening and a rounded form card. An empty submit flags name/email/message as invalid and sends no POST. Booking widget: day buttons are 12px rounded and slot buttons are pills. A day can be selected (it shows 4 slots) and so can a slot (booking-form appears); nothing was confirmed. A translation diff (it/en vs es/fr/de/pt/ru/zh/ar) on About, Services, the 3 area pages and Contact found no Italian or English leftovers. The only shared strings are proper names or city names ('Sales Enablement & Revenue Operations', 'Lima, Peru'). /case-studies, /blog, /sectors, /iso-readiness, /private/real-estate-marketing and the RE sub-service page all render, with no page errors. 1 small design bug was fixed.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/leads (_notify_owner)", "issue": "The priority email is sent whenever interest=='real-estate-marketing', but the email's kicker always says '(pagina riservata)'. /contact?interest=real-estate-marketing is accepted from the URL param even though the select has no such option, so a public-form or crafted lead is mislabelled as coming from the private page. Consider also checking a source flag."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ServicesPage AreaRow sub-service grid", "issue": "With an odd number of items (marketing has 9, ISO has 9), the last grid cell was an empty grey block (the gap-px bg-white/10 showed through). FIXED: the last odd item now spans 2 columns (sm:col-span-2).", "selector": "[data-testid^='service-bullet-']", "priority": "LOW (fixed)"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Consistency with rounded/pill style", "issues": [
+        "CaseCard (on /case-studies and the area pages' related cases) still has square corners, and so do its square arrow buttons, next to the rounded service cards",
+        "/iso-readiness standard-picker cards are square",
+        "About WorldMap panel (about-map) is square while the About image above it is rounded-2xl",
+        "Header language switcher and mobile hamburger are square boxes next to the pill 'Inizia il dialogo' CTA"
+      ]},
+      {"screen": "About map", "issues": ["'VEDI I CASI STUDIO' link under the map is offset to the right of the map's left edge", "Pluralisation: 'Argentina 1 CASI STUDIO' should be singular (1 caso studio)"]},
+      {"screen": "Services", "issues": ["The border-t of the rows section (container-prose border-t) is wider than the row borders inside it (it includes the container padding), so the top line is visibly longer than the separators"]},
+      {"screen": "Contact", "issues": ["The empty-submit message is the browser's native 'Please fill out this field' (English, from the browser) even on the Italian/Arabic UI; consider custom localized messages"]},
+      {"screen": "Area page tech stack", "issues": ["Tight spacing between the H2 and the paragraph (mb-3) compared with other sections"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Round CaseCard, its arrow button, the ISO picker cards and the WorldMap panel (rounded-2xl) to match the new style; consider rounding the header language switcher and hamburger",
+    "Fix '1 CASI STUDIO' pluralisation in the WorldMap market list and align the 'Vedi i casi studio' link",
+    "Optional: make the priority-email kicker depend on the source (private page vs public form), or check the source as well as the interest"
+  ],
+  "critical_code_review_comments": [
+    "backend _notify_owner + emailer.lead_notification_html(priority=True): the subject 'PRIORITÀ · Marketing immobiliare: {name} — Marxen Group', the red #9a1b1b header, 'MARXEN GROUP · PRIORITÀ' and the 'Rispondi subito' mailto button are all implemented correctly; values are escaped and the idempotency key is per lead",
+    "ContactPage accepts any ?interest= value from the URL and posts it, even when it is not in the select options",
+    "ServiceDetailPage line ~299: the all-cases-cta ArrowRight is missing rtl:rotate-180 (it is present elsewhere)"
+  ],
+  "updated_files": ["/app/frontend/src/pages/ServicesPage.js"],
+  "success_rate": {"backend": "not tested (code review only)", "frontend": "97%"},
+  "seed_data_creation": "none; no leads or bookings submitted",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use wait_until='domcontentloaded' (networkidle never settles because of analytics). Accept cookies via the button named 'Accetta tutti'. Booking days on /services: booking-day-YYYY-MM-DD, booking-slot-<iso>; after a slot is picked, booking-form/booking-submit appear (do not confirm). The contact submit testid is contact-submit."
+}

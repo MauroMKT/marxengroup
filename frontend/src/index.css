@@ -754,3 +754,5 @@ h3.font-display {
 .btn-primary, .btn-secondary { border-radius: 9999px; font-size: 0.78rem; letter-spacing: 0.14em; }
 .input-marxen { border-radius: 12px; }
 :lang(ar) .btn-primary, :lang(ar) .btn-secondary, :lang(zh) .btn-primary, :lang(zh) .btn-secondary { letter-spacing: 0; }
+.card-uniform { border-radius: 16px; overflow: hidden; }
+.card-arrow { border-radius: 9999px; }

@@ -15,7 +15,7 @@ export const StandardPicker = ({ onPick }) => {
             key={s.id}
             type="button"
             onClick={() => onPick(s.id)}
-            className="group text-start border border-white/15 bg-navy-900 p-8 hover:border-white/60 hover:-translate-y-1 transition-[transform,border-color] duration-300"
+            className="group text-start rounded-2xl border border-white/15 bg-navy-900 p-8 hover:border-white/60 hover:-translate-y-1 transition-[transform,border-color] duration-300"
             data-testid={`iso-standard-${s.key}`}
           >
             <span className="text-chrome-300 text-xs tracking-[0.3em]">0{i + 1}</span>

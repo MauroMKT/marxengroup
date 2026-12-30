@@ -79,7 +79,7 @@ export default function Header() {
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="xl:hidden w-11 h-11 flex items-center justify-center text-white border border-white/20 hover:bg-white/10 transition-colors"
+            className="xl:hidden w-11 h-11 rounded-full flex items-center justify-center text-white border border-white/20 hover:bg-white/10 transition-colors"
             data-testid="mobile-menu-toggle"
             aria-label="Menu"
             aria-expanded={open}

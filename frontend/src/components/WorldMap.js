@@ -42,6 +42,11 @@ const CASES_LABEL = {
   it: 'casi studio', en: 'case studies', es: 'casos', fr: 'études', de: 'Fallstudien',
   pt: 'casos', ru: 'кейсов', zh: '个案例', ar: 'دراسات حالة',
 };
+const CASE_ONE = {
+  it: 'caso studio', en: 'case study', es: 'caso', fr: 'étude', de: 'Fallstudie',
+  pt: 'caso', ru: 'кейс', zh: '个案例', ar: 'دراسة حالة',
+};
+const caseLabel = (n, locale) => (n === 1 ? CASE_ONE[locale] || CASE_ONE.en : CASES_LABEL[locale] || CASES_LABEL.en);
 const HEADLINE = {
   it: ['Sette mercati,', 'una squadra'],
   en: ['Seven markets,', 'one team'],
@@ -145,7 +150,7 @@ export default function WorldMap() {
                     <span className="font-medium">{localized(COUNTRY_LABELS[iso], locale)}</span>
                   </span>
                   <span className="text-xs tracking-[0.2em] uppercase text-chrome-200">
-                    {cases.length} {CASES_LABEL[locale] || CASES_LABEL.en}
+                    {cases.length} {caseLabel(cases.length, locale)}
                   </span>
                 </button>
               );
@@ -154,7 +159,7 @@ export default function WorldMap() {
         </div>
 
         <div className="lg:col-span-8 relative">
-          <div className="aspect-[16/10] bg-navy-800/40 border border-white/5 overflow-hidden">
+          <div className="aspect-[16/10] bg-navy-800/40 border border-white/10 rounded-2xl overflow-hidden">
             <ComposableMap
               projection="geoEqualEarth"
               projectionConfig={{ scale: 165, center: [10, 25] }}
@@ -262,7 +267,7 @@ export default function WorldMap() {
             {/* Floating tooltip card */}
             {activeIso && (
               <div
-                className="absolute top-6 right-6 max-w-xs bg-navy-900/95 border border-white/15 px-5 py-4 backdrop-blur-md pointer-events-none"
+                className="absolute top-6 right-6 max-w-xs rounded-xl bg-navy-900/95 border border-white/15 px-5 py-4 backdrop-blur-md pointer-events-none"
                 data-testid="world-map-tooltip"
               >
                 <p className="text-chrome-200 text-[0.65rem] uppercase tracking-[0.32em] font-semibold mb-1">
@@ -272,7 +277,7 @@ export default function WorldMap() {
                   {localized(COUNTRY_LABELS[activeIso], locale)}
                 </p>
                 <p className="text-xs text-chrome-100 mt-2">
-                  {casesByCountry(activeIso).length} {CASES_LABEL[locale] || CASES_LABEL.en}
+                  {casesByCountry(activeIso).length} {caseLabel(casesByCountry(activeIso).length, locale)}
                 </p>
               </div>
             )}

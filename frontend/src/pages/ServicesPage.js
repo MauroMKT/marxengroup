@@ -22,8 +22,8 @@ const AreaRow = ({ m, i }) => {
         </Link>
       </Reveal>
       <ul className="lg:col-span-7 grid sm:grid-cols-2 gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden self-start">
-        {m.services.map((s) => (
-          <li key={s.slug} className="bg-navy-950">
+        {m.services.map((s, idx) => (
+          <li key={s.slug} className={`bg-navy-950 ${m.services.length % 2 === 1 && idx === m.services.length - 1 ? 'sm:col-span-2' : ''}`}>
             <Link to={`/services/${m.slug}/${s.slug}`} className="group flex items-center justify-between gap-4 p-5 h-full transition-colors duration-300 hover:bg-navy-900" data-testid={`service-bullet-${m.slug}-${s.slug}`}>
               <span className="text-white text-[0.98rem] leading-snug">{L(s.title)}</span>
               <ArrowUpRight className="w-4 h-4 flex-shrink-0 text-chrome-400 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-white rtl:-scale-x-100" />
@@ -50,8 +50,10 @@ export default function ServicesPage() {
           <a href="#book-call" className="pill mt-9" data-testid="services-book-call-cta">{localized(BOOKING_TEXT.cta, locale)}</a>
         </Reveal>
       </section>
-      <section className="container-prose border-t border-white/10">
-        {MACRO_CATEGORIES.map((m, i) => <AreaRow key={m.slug} m={m} i={i} />)}
+      <section className="container-prose">
+        <div className="border-t border-white/10">
+          {MACRO_CATEGORIES.map((m, i) => <AreaRow key={m.slug} m={m} i={i} />)}
+        </div>
       </section>
       <BookingSection />
     </main>

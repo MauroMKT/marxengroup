@@ -35,7 +35,7 @@ export const QuizLeadForm = ({ quiz, mountedAt }) => {
 
   if (status === 'success') {
     return (
-      <div className="border border-white/15 bg-navy-900 p-10" data-testid="iso-lead-success">
+      <div className="rounded-2xl border border-white/15 bg-navy-900 p-10" data-testid="iso-lead-success">
         <CheckCircle2 className="w-10 h-10 text-chrome-200" strokeWidth={1.4} />
         <h3 className="font-display text-3xl text-white mt-6">{localized(QUIZ_TEXT.sent_title, locale)}</h3>
         <p className="mt-4 text-chrome-100 leading-relaxed">{localized(QUIZ_TEXT.sent_body, locale)}</p>
@@ -45,7 +45,7 @@ export const QuizLeadForm = ({ quiz, mountedAt }) => {
 
   const label = 'block text-chrome-200 text-xs uppercase tracking-[0.28em] mb-2';
   return (
-    <form onSubmit={onSubmit} className="border border-white/10 bg-navy-900 p-8 md:p-10 space-y-5" data-testid="iso-lead-form">
+    <form onSubmit={onSubmit} className="rounded-2xl border border-white/10 bg-navy-900 p-6 sm:p-8 md:p-10 space-y-5" data-testid="iso-lead-form">
       <h3 className="font-display text-3xl text-white">{localized(QUIZ_TEXT.form_title, locale)}</h3>
       <p className="text-chrome-100 leading-relaxed">{localized(QUIZ_TEXT.form_body, locale)}</p>
       <div aria-hidden="true" style={{ position: 'absolute', left: '-10000px', width: 1, height: 1, overflow: 'hidden' }}>

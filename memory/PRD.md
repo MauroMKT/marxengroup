@@ -117,3 +117,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Pagina di vendita nascosta /private/real-estate-marketing (noindex, non in sitemap/menu): problemi, metodo, scheda, processo, formule, casi, form brief (lead interest real-estate-marketing), booking, FAQ
 - Testi in data/realEstate.js tradotti in 9 lingue; sitemap 85 route
 - Tester iteration_16: 97%, fix applicati (sub-service in nuovo stile, allineamento numeri, didascalia mappa, spazio booking)
+
+## 2026-12-30 — Pagine interne nello stile della Home + avviso prioritario immobiliare
+- About e Services riscritti (apertura solo testo, righe, pill, 1 immagine arrotondata in About); ServiceDetail senza immagine laterale, card arrotondate; Contact apertura pulita e form arrotondato
+- Pulsanti btn-primary/secondary ora pill ovunque; card casi, quiz ISO, booking, mappa, selettore lingua e hamburger arrotondati; singolare '1 caso studio' sulla mappa
+- Email prioritaria separata al titolare per lead con interest real-estate-marketing (oggetto 'PRIORITÀ · Marketing immobiliare: ...', intestazione rossa, pulsante Rispondi subito) — verificata (202)
+- Tester iteration_17: 97%, fix applicati

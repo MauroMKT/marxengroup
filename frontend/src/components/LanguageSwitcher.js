@@ -22,7 +22,7 @@ export default function LanguageSwitcher({ id = 'lang' }) {
       <button
         type="button"
         onClick={() => setOpen((v) => !v)}
-        className="inline-flex items-center gap-2 px-4 py-2 border border-white/15 hover:border-white/40 transition-colors text-chrome-100 text-sm tracking-wider uppercase"
+        className="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-white/15 hover:border-white/40 transition-colors text-chrome-100 text-sm tracking-wider uppercase"
         data-testid={`language-switcher-button-${id}`}
         aria-haspopup="listbox"
         aria-expanded={open}
