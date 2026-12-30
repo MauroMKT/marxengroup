@@ -59,6 +59,7 @@ export const SECTORS_TEXT = {
   challenges: { it: 'Le sfide tipiche', en: 'Typical challenges' },
   how: { it: 'Come vi aiutiamo', en: 'How we help' },
   cases: { it: 'Casi studio del settore', en: 'Sector case studies' },
+  articles: { it: 'Articoli per questo settore', en: 'Articles for this sector' },
   jump: { it: 'Vai al settore', en: 'Go to sector' },
 };
 
@@ -82,6 +83,7 @@ export const SECTORS = [
       ['business-development', 'fundraising'],
       ['sistemi-integrati-gestione', 'sistema-integrato'],
     ],
+    posts: ['mercato-immobiliare-batumi-2026', 'btr-germania-2026', 'documenti-rogito-italia-2026'],
     cases: ['residenze-batumi-georgia', 'fondo-residenziale-madrid', 'sviluppatore-iso-milano'],
   },
   {
@@ -103,6 +105,7 @@ export const SECTORS = [
       ['business-development', 'partnerships-channel'],
       ['sistemi-integrati-gestione', 'iso-14001-ambiente'],
     ],
+    posts: ['ecommerce-moda-vendita-diretta-2026', 'brand-moda-italiano-stati-uniti', 'sostenibilita-filiera-moda-iso-14001'],
     cases: ['brand-moda-milano-germania', 'moda-italiana-usa-retail', 'tessile-alpaca-iso-peru'],
   },
   {
@@ -123,6 +126,7 @@ export const SECTORS = [
       ['marketing-digital', 'web-ecommerce-app-development'],
       ['marketing-digital', 'brand-strategy'],
     ],
+    posts: ['headless-commerce-vs-shopify', 'seo-multilingua-core-web-vitals-2026', 'marketing-automation-crm-2026'],
     cases: ['helios-retail-usa', 'andes-ecom-peru'],
   },
   {
@@ -143,6 +147,7 @@ export const SECTORS = [
       ['marketing-digital', 'digital-transformation'],
       ['business-development', 'crm-erp-development'],
     ],
+    posts: ['crm-ad-hoc-vs-salesforce', 'ai-generativa-marketing-b2b-2026', 'm-and-a-cross-border-2026'],
     cases: ['lattanzio-italy', 'meccanica-iso9001-italia'],
   },
   {
@@ -163,6 +168,7 @@ export const SECTORS = [
       ['sistemi-integrati-gestione', 'iso-14001-ambiente'],
       ['marketing-digital', 'global-expansion-mkt'],
     ],
+    posts: ['espansione-ue-startup-latam', 'cross-border-deals-usa-italia', 'seo-multilingua-core-web-vitals-2026'],
     cases: ['pampa-foods-argentina', 'agroalimentare-iso14001-spagna', 'mercado-iberia-spain'],
   },
   {
@@ -183,6 +189,7 @@ export const SECTORS = [
       ['business-development', 'fundraising'],
       ['sistemi-integrati-gestione', 'iso-27001-sicurezza-informazioni'],
     ],
+    posts: ['cybersecurity-imprese-2026', 'gdpr-dati-sensibili-2026', 'pitch-deck-series-a-2026'],
     cases: ['caucasus-tech-georgia', 'meridian-health-usa', 'rheinwerk-germany'],
   },
   {
@@ -203,6 +210,7 @@ export const SECTORS = [
       ['sistemi-integrati-gestione', 'sistema-integrato'],
       ['business-development', 'partnerships-channel'],
     ],
+    posts: ['btr-germania-2026', 'm-and-a-cross-border-2026', 'cross-border-deals-usa-italia'],
     cases: ['costruzioni-iso45001-peru', 'altavela-spain'],
   },
   {
@@ -223,6 +231,7 @@ export const SECTORS = [
       ['business-development', 'partnerships-channel'],
       ['business-development', 'internationalization'],
     ],
+    posts: ['hospitality-luxury-costa-smeralda', 'seo-multilingua-core-web-vitals-2026', 'marketing-automation-crm-2026'],
     cases: ['borgo-italy-bd'],
   },
 ];

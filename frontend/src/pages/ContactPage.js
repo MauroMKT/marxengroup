@@ -4,6 +4,7 @@ import { useSearchParams } from 'react-router-dom';
 import { MACRO_CATEGORIES, localized } from '../data/services';
 import { createLead } from '../lib/api';
 import Reveal from '../components/Reveal';
+import { PageHero } from '../components/PageHero';
 import SEOHead from '../components/SEOHead';
 import { contactPageSchema } from '../lib/jsonld';
 import { Send, CheckCircle2, AlertTriangle, Mail, MapPin, Phone } from 'lucide-react';
@@ -62,7 +63,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="pt-32 pb-24" data-testid="contact-page">
+    <main className="pb-24" data-testid="contact-page">
       <SEOHead
         title={`${t.contact.title_a} ${t.contact.title_b}${t.meta.suffix}`}
         description={t.contact.subtitle}
@@ -72,25 +73,18 @@ export default function ContactPage() {
           description: t.contact.subtitle,
         })}
       />
-      <section className="container-prose">
-        <Reveal>
-          <span className="eyebrow">{t.contact.eyebrow}</span>
-        </Reveal>
-        <Reveal delay={100}>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-white mt-8 leading-[1.02] max-w-4xl">
-            {t.contact.title_a}
-            <br />
-            <span className="text-chrome italic">{t.contact.title_b}</span>
-          </h1>
-        </Reveal>
-        <Reveal delay={200}>
-          <p className="mt-8 max-w-2xl text-chrome-100 text-lg md:text-xl leading-relaxed">
-            {t.contact.subtitle}
-          </p>
-        </Reveal>
-      </section>
+      <PageHero
+        image="https://images.unsplash.com/photo-1797087068433-3f701a70f9c9?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920"
+        eyebrow={t.contact.eyebrow}
+        title={t.contact.title_a}
+        accent={t.contact.title_b}
+        subtitle={t.contact.subtitle}
+        actions={[{ href: '#contact-form', label: t.contact.submit || t.cta.contact }, { to: '/services#book-call', label: t.nav.services }]}
+        tall={false}
+        testid="contact-hero"
+      />
 
-      <section className="container-prose mt-20 grid lg:grid-cols-12 gap-12 lg:gap-20">
+      <section id="contact-form" className="container-prose mt-20 grid lg:grid-cols-12 gap-12 lg:gap-20 scroll-mt-28">
         <Reveal className="lg:col-span-7">
           {status === 'success' ? (
             <div

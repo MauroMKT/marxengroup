@@ -9,6 +9,8 @@ import { PAGE_TEXT } from '../data/home';
 import SEOHead from '../components/SEOHead';
 import ScrollReveal from '../components/ScrollReveal';
 import { CaseCard } from '../components/CaseCard';
+import { BlogCard } from '../components/BlogCard';
+import { getPostBySlug } from '../data/blog';
 import { BookingSection } from '../components/service/ServiceExtras';
 import { breadcrumbSchema } from '../lib/jsonld';
 
@@ -20,6 +22,7 @@ export default function SectorDetailPage() {
   if (!s) return <Navigate to="/sectors" replace />;
   const cases = s.cases.map(getCaseBySlug).filter(Boolean);
   const image = cases[0]?.image;
+  const posts = (s.posts || []).map(getPostBySlug).filter(Boolean);
   const name = L(s.name);
 
   return (
@@ -76,6 +79,15 @@ export default function SectorDetailPage() {
           <ScrollReveal><span className="eyebrow">{L(SECTORS_TEXT.cases)}</span></ScrollReveal>
           <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
             {cases.map((c, i) => <ScrollReveal key={c.slug} delay={i * 90} className="h-full"><CaseCard c={c} testid={`sector-page-case-${c.slug}`} /></ScrollReveal>)}
+          </div>
+        </section>
+      )}
+
+      {posts.length > 0 && (
+        <section className="container-prose mt-20 lg:mt-28" data-testid="sector-articles">
+          <ScrollReveal><span className="eyebrow">{L(SECTORS_TEXT.articles)}</span></ScrollReveal>
+          <div className="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
+            {posts.map((p, i) => <ScrollReveal key={p.slug} delay={i * 90} className="h-full"><BlogCard p={p} /></ScrollReveal>)}
           </div>
         </section>
       )}

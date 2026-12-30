@@ -5,6 +5,7 @@ import { getCaseBySlug, CASE_STUDIES } from '../data/cases';
 import { getMacroBySlug, localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
+import { PageHero } from '../components/PageHero';
 import { caseStudyArticleSchema, breadcrumbSchema } from '../lib/jsonld';
 import { ArrowLeft, ArrowRight, MapPin, Calendar, Briefcase } from 'lucide-react';
 
@@ -19,7 +20,7 @@ export default function CaseDetailPage() {
   const related = CASE_STUDIES.filter((x) => x.macro === c.macro && x.slug !== c.slug).slice(0, 3);
 
   return (
-    <main className="pt-32 pb-24" data-testid={`case-detail-${slug}`}>
+    <main className="pb-24" data-testid={`case-detail-${slug}`}>
       <SEOHead
         title={`${localized(c.title, locale)}${t.meta.suffix}`}
         description={localized(c.summary, locale)}
@@ -42,67 +43,24 @@ export default function CaseDetailPage() {
           }),
         ]}
       />
-      <section className="container-prose">
-        <Link
-          to="/case-studies"
-          className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.28em] hover:text-white"
-          data-testid="case-detail-back"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          {t.cases.eyebrow}
-        </Link>
-
-        <Reveal>
-          <p className="eyebrow mt-10">{macro && localized(macro.name, locale)}</p>
-        </Reveal>
-        <Reveal delay={100}>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-7xl text-white mt-6 leading-[1.02] max-w-5xl">
-            {localized(c.title, locale)}
-          </h1>
-        </Reveal>
-
-        <Reveal delay={200}>
-          <div className="mt-10 flex flex-wrap gap-x-10 gap-y-4 text-chrome-100 text-sm">
-            <div className="flex items-center gap-2.5">
-              <MapPin className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.country}
-                </span>
-                {c.city}, {localized(c.countryLabel, locale)}
-              </span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Calendar className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.year}
-                </span>
-                {c.year}
-              </span>
-            </div>
-            <div className="flex items-center gap-2.5">
-              <Briefcase className="w-4 h-4 text-chrome-200" />
-              <span>
-                <span className="text-chrome-200 text-xs uppercase tracking-[0.28em] mr-2">
-                  {t.cases.sector}
-                </span>
-                {localized(c.sector, locale)}
-              </span>
-            </div>
+      <PageHero
+        image={c.image}
+        eyebrow={macro && localized(macro.name, locale)}
+        title={localized(c.title, locale)}
+        testid="case-hero"
+        back={
+          <Link to="/case-studies" className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.2em] hover:text-white mb-8" data-testid="case-detail-back">
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t.cases.eyebrow}
+          </Link>
+        }
+        meta={
+          <div className="mt-8 flex flex-wrap gap-x-8 gap-y-3 text-chrome-100 text-sm">
+            <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-chrome-200" />{c.city}, {localized(c.countryLabel, locale)}</span>
+            <span className="flex items-center gap-2"><Calendar className="w-4 h-4 text-chrome-200" />{c.year}</span>
+            <span className="flex items-center gap-2"><Briefcase className="w-4 h-4 text-chrome-200" />{localized(c.sector, locale)}</span>
           </div>
-        </Reveal>
-      </section>
-
-      {/* Hero image */}
-      <section className="container-prose mt-14">
-        <Reveal>
-          <div className="relative aspect-[16/9] overflow-hidden border border-white/10">
-            <img src={c.image} alt="" className="w-full h-full object-cover" />
-            <div className="absolute inset-0 bg-gradient-to-t from-navy-900/40 to-transparent" />
-          </div>
-        </Reveal>
-      </section>
+        }
+      />
 
       {/* Body */}
       <section className="container-prose mt-20 grid lg:grid-cols-12 gap-12">

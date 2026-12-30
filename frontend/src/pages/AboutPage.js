@@ -5,17 +5,19 @@ import { localized } from '../data/services';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import WorldMap from '../components/WorldMap';
+import { PageHero } from '../components/PageHero';
 import { aboutPageSchema } from '../lib/jsonld';
 import { ArrowRight, Compass, Heart, Globe2 } from 'lucide-react';
 
 const MANIFESTO_IMG =
   'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1600&q=85';
+const ABOUT_HERO = 'https://images.pexels.com/photos/16585160/pexels-photo-16585160.jpeg?auto=compress&cs=tinysrgb&w=1920';
 
 export default function AboutPage() {
   const { t, locale } = useI18n();
 
   return (
-    <main className="pt-32 pb-24" data-testid="about-page">
+    <main className="pb-24" data-testid="about-page">
       <SEOHead
         title={`${t.manifesto.title_a} ${t.manifesto.title_b}${t.meta.suffix}`}
         description={t.manifesto.body}
@@ -26,17 +28,14 @@ export default function AboutPage() {
           description: t.manifesto.body,
         })}
       />
-      <section className="container-prose">
-        <Reveal>
-          <span className="eyebrow">{t.manifesto.eyebrow}</span>
-        </Reveal>
-        <Reveal delay={100}>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-8xl text-white mt-8 leading-[0.98] max-w-5xl">
-            {t.manifesto.title_a}{' '}
-            <span className="text-chrome-shimmer italic">{t.manifesto.title_b}</span>
-          </h1>
-        </Reveal>
-      </section>
+      <PageHero
+        image={ABOUT_HERO}
+        eyebrow={t.manifesto.eyebrow}
+        title={t.manifesto.title_a}
+        accent={t.manifesto.title_b}
+        actions={[{ to: '/services#book-call', label: t.cta.contact }, { to: '/case-studies', label: t.nav.cases }]}
+        testid="about-hero"
+      />
 
       <section className="container-prose mt-20 grid lg:grid-cols-12 gap-12 items-start">
         <Reveal className="lg:col-span-6">
