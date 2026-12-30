@@ -40,8 +40,30 @@ class Booking(BaseModel):
     created_at: str
 
 
+def _easter(year: int) -> date_cls:
+    a, b, c = year % 19, year // 100, year % 100
+    d, e = b // 4, b % 4
+    f = (b + 8) // 25
+    g = (b - f + 1) // 3
+    h = (19 * a + b - d - g + 15) % 30
+    i, k = c // 4, c % 4
+    l = (32 + 2 * e + 2 * i - h - k) % 7
+    m = (a + 11 * h + 22 * l) // 451
+    month = (h + l - 7 * m + 114) // 31
+    return date_cls(year, month, ((h + l - 7 * m + 114) % 31) + 1)
+
+
+_FIXED_HOLIDAYS = {(1, 1), (1, 6), (4, 25), (5, 1), (6, 2), (8, 15), (11, 1), (12, 8), (12, 24), (12, 25), (12, 26), (12, 31)}
+
+
+def _is_open_day(day: date_cls) -> bool:
+    if day.weekday() >= 5 or (day.month, day.day) in _FIXED_HOLIDAYS:
+        return False
+    return day != _easter(day.year) + timedelta(days=1)
+
+
 def _day_slots(day: date_cls) -> list[datetime]:
-    if day.weekday() >= 5:
+    if not _is_open_day(day):
         return []
     first = datetime(day.year, day.month, day.day, OPEN_HOUR, tzinfo=TZ)
     count = (CLOSE_HOUR - OPEN_HOUR) * 60 // SLOT_MIN
@@ -77,8 +99,40 @@ def _email_html(title: str, rows: list[tuple[str, str]], footer: str) -> str:
     )
 
 
+CLIENT_TEMPLATES = {
+    "it": dict(subject="La tua call con Marxen Group è confermata", title="Call confermata", when="Quando", duration="Durata", name="Nome",
+               footer="Riceverai il link della videochiamata prima dell'incontro. Per spostare la call scrivi a hello@marxengroup.com."),
+    "en": dict(subject="Your call with Marxen Group is confirmed", title="Call confirmed", when="When", duration="Duration", name="Name",
+               footer="You will receive the video call link before the meeting. To reschedule write to hello@marxengroup.com."),
+    "es": dict(subject="Tu llamada con Marxen Group está confirmada", title="Llamada confirmada", when="Cuándo", duration="Duración", name="Nombre",
+               footer="Recibirás el enlace de la videollamada antes de la reunión. Para cambiarla escribe a hello@marxengroup.com."),
+    "fr": dict(subject="Votre appel avec Marxen Group est confirmé", title="Appel confirmé", when="Quand", duration="Durée", name="Nom",
+               footer="Vous recevrez le lien de la visioconférence avant le rendez-vous. Pour le déplacer, écrivez à hello@marxengroup.com."),
+    "de": dict(subject="Ihr Gespräch mit Marxen Group ist bestätigt", title="Gespräch bestätigt", when="Wann", duration="Dauer", name="Name",
+               footer="Den Link zum Videocall erhalten Sie vor dem Termin. Zum Verschieben schreiben Sie an hello@marxengroup.com."),
+    "pt": dict(subject="A sua chamada com a Marxen Group está confirmada", title="Chamada confirmada", when="Quando", duration="Duração", name="Nome",
+               footer="Receberá o link da videochamada antes da reunião. Para reagendar escreva para hello@marxengroup.com."),
+    "ru": dict(subject="Ваш звонок с Marxen Group подтверждён", title="Звонок подтверждён", when="Когда", duration="Длительность", name="Имя",
+               footer="Ссылку на видеозвонок вы получите до встречи. Чтобы перенести звонок, напишите на hello@marxengroup.com."),
+    "zh": dict(subject="您与 Marxen Group 的通话已确认", title="通话已确认", when="时间", duration="时长", name="姓名",
+               footer="会议开始前您将收到视频通话链接。如需改期，请发送邮件至 hello@marxengroup.com。"),
+    "ar": dict(subject="تم تأكيد مكالمتك مع Marxen Group", title="تم تأكيد المكالمة", when="الموعد", duration="المدة", name="الاسم",
+               footer="ستتلقى رابط مكالمة الفيديو قبل الاجتماع. لتغيير الموعد راسلنا على hello@marxengroup.com."),
+}
+
+
 def build_router(db, rate_check, client_ip, owner_email_getter) -> APIRouter:
     router = APIRouter(prefix="/api/booking")
+
+    @router.get("/days")
+    async def days(count: int = 15):
+        count = max(1, min(count, 30))
+        out, day = [], datetime.now(TZ).date()
+        while len(out) < count and day <= datetime.now(TZ).date() + timedelta(days=MAX_DAYS_AHEAD):
+            if any(_is_valid_slot(s) for s in _day_slots(day)):
+                out.append(day.isoformat())
+            day += timedelta(days=1)
+        return {"timezone": "Europe/Rome", "days": out}
 
     @router.get("/slots")
     async def slots(date: date_cls):
@@ -100,10 +154,9 @@ def build_router(db, rate_check, client_ip, owner_email_getter) -> APIRouter:
     async def notify(doc: dict):
         rome = datetime.fromisoformat(doc["start"].replace("Z", "+00:00")).astimezone(TZ)
         when = rome.strftime("%d/%m/%Y %H:%M") + " (Europe/Rome)"
-        it = (doc.get("locale") or "it") == "it"
         owner = owner_email_getter()
-        try:
-            if owner:
+        if owner:
+            try:
                 await send_email(
                     to=[owner],
                     subject=f"Nuova call prenotata: {doc['name']} — {rome.strftime('%d/%m %H:%M')}",
@@ -114,20 +167,18 @@ def build_router(db, rate_check, client_ip, owner_email_getter) -> APIRouter:
                     ], "Notifica automatica di Marxen Group per ogni call prenotata dal sito."),
                     idempotency_key=f"booking-owner-{doc['id']}",
                 )
+            except Exception as e:
+                logger.error("Booking owner email failed for %s: %s", doc["id"], e)
+        tpl = CLIENT_TEMPLATES.get(doc.get("locale") or "en", CLIENT_TEMPLATES["en"])
+        try:
             await send_email(
                 to=[doc["email"]],
-                subject=("La tua call con Marxen Group è confermata" if it else "Your call with Marxen Group is confirmed"),
-                html=_email_html(
-                    "Call confermata" if it else "Call confirmed",
-                    [("Quando" if it else "When", when), ("Durata" if it else "Duration", "30 min"),
-                     ("Nome" if it else "Name", doc["name"])],
-                    ("Riceverai il link della videochiamata prima dell'incontro. Per spostare la call rispondi a hello@marxengroup.com."
-                     if it else "You will receive the video call link before the meeting. To reschedule write to hello@marxengroup.com."),
-                ),
+                subject=tpl["subject"],
+                html=_email_html(tpl["title"], [(tpl["when"], when), (tpl["duration"], "30 min"), (tpl["name"], doc["name"])], tpl["footer"]),
                 idempotency_key=f"booking-client-{doc['id']}",
             )
         except Exception as e:
-            logger.error("Booking emails failed for %s: %s", doc["id"], e)
+            logger.error("Booking client email failed for %s: %s", doc["id"], e)
 
     @router.post("", response_model=Booking, status_code=status.HTTP_201_CREATED)
     async def create(payload: BookingCreate, request: Request, background: BackgroundTasks):

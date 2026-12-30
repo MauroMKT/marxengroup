@@ -40,15 +40,17 @@ export const BookingWidget = ({ interest }) => {
     }
   }
 
-  const whenLabel = (iso) =>
-    new Date(iso).toLocaleString(BCP47[locale] || 'en-US', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+  const whenLabel = (iso) => {
+    const txt = new Date(iso).toLocaleString(BCP47[locale] || 'en-US', { weekday: 'long', day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' });
+    return txt.charAt(0).toUpperCase() + txt.slice(1);
+  };
 
   if (status === 'success') {
     return (
       <div className="border border-white/15 bg-navy-900 p-8 sm:p-12" data-testid="booking-success">
         <CheckCircle2 className="w-10 h-10 text-chrome-200" strokeWidth={1.4} />
         <h3 className="font-display text-3xl text-white mt-6">{L(BOOKING_TEXT.done_title)}</h3>
-        <p className="mt-3 text-white text-lg capitalize" data-testid="booking-success-when">{whenLabel(booked.start)}</p>
+        <p className="mt-3 text-white text-lg" data-testid="booking-success-when">{whenLabel(booked.start)}</p>
         <p className="mt-4 text-chrome-100 leading-relaxed max-w-lg">{L(BOOKING_TEXT.done_body)}</p>
       </div>
     );
@@ -66,7 +68,7 @@ export const BookingWidget = ({ interest }) => {
       ) : (
         <form onSubmit={onSubmit} className="space-y-5" data-testid="booking-form">
           <div className="flex flex-wrap items-center justify-between gap-3 border border-white/15 bg-white/[0.04] p-4">
-            <span className="flex items-center gap-3 text-white capitalize" data-testid="booking-selected">
+            <span className="flex items-center gap-3 text-white" data-testid="booking-selected">
               <CalendarCheck className="w-5 h-5 text-chrome-200" /> {whenLabel(slot)}
             </span>
             <button type="button" onClick={() => setSlot(null)} className="flex items-center gap-2 text-xs text-chrome-200 hover:text-white uppercase tracking-[0.2em]" data-testid="booking-change">

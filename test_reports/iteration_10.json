@@ -1,0 +1,56 @@
+{
+  "summary": "Iteration 10: tested booking API (slots + create), the booking UI on /services and /services/business-development, the cookie consent banner on desktop and mobile, the /sectors page, header responsiveness in 8 languages, and translations of the new UI in en/de/ar/zh. Backend: 16 of 16 pytest tests pass. Frontend: booking, cookie banner, sectors page, translations and RTL all work. One HIGH bug: at desktop widths 1280-1920 the header logo text overlaps the first nav item in en, de, fr and es, and in fr the CTA also runs past the container and the viewport at 1280.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/booking (notify)", "issue": "The client confirmation email is NOT redirected to the sink. someone@example.com was rejected by the provider with 422 'Undeliverable recipient' (owner email got 202). This is expected behaviour for a reserved domain, but the brief's note about redirection is wrong. With delivered@resend.dev, both emails returned 202."},
+      {"endpoint": "POST /api/booking (notify)", "issue": "The owner and client sends share one try block, so if the owner email fails (429/503) the client confirmation is skipped silently. Use separate try blocks."},
+      {"endpoint": "POST /api/booking (notify)", "issue": "The confirmation email is only in Italian or English. de/fr/es/ru/zh/ar users get English."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Header (desktop xl+)", "issue": "The logo link (header-logo-link) is flex-shrunk. Its scrollWidth (184) is larger than its clientWidth (e.g. 164 in es, ~95-150 in en/de/fr), so the 'MARXEN GROUP' wordmark spills over the first nav item (HOME/ACCUEIL/STARTSEITE). Seen at 1280, 1440 and 1920 because container-prose has a fixed max width. In fr the header-contact-cta right edge is at 1281px at 1280 (past the viewport) and at 1629 vs a container edge of 1572 at 1920. it, ru, zh and ar fit. Fix: add shrink-0 to the logo link and the right-hand group, reduce nav gap at xl (gap-5 xl / gap-7 2xl) or shrink tracking, shorten the fr/de CTA labels, or switch to the hamburger below ~1440 for long languages.", "selector": "[data-testid='header-logo-link'], [data-testid='primary-nav'], [data-testid='header-contact-cta']", "priority": "HIGH"},
+      {"component": "BookingWidget date labels", "issue": "The CSS 'capitalize' on booking-selected and booking-success-when uppercases every word, giving 'Tuesday, January 12 At 08:00 AM' and 'Mittwoch, 6. Januar Um 08:00'. Capitalize only the first letter in JS instead.", "selector": "[data-testid='booking-selected'], [data-testid='booking-success-when']", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Booking DayPicker", "issues": ["Public holidays such as Jan 1 and Dec 31 are offered as bookable days (backend allows them too). Consider an Italian holiday blacklist."]}
+    ]
+  },
+  "passed_tests": [
+    "GET /api/booking/slots returns 18 UTC slots (09:00-17:30 Rome) for a weekday; [] for weekends, past dates and dates over 45 days ahead; today respects the 2h lead time; a bad date returns 422",
+    "POST /api/booking returns 201 with no email in the response; the slot then disappears from GET slots; a duplicate returns 409 slot_taken",
+    "POST /api/booking returns 422 invalid_slot for weekend, 18:00, 08:30, 10:15, past, too far and naive datetimes; 400 for honeypot and elapsed_ms<3000; 422 for a bad email",
+    "Extra to/subject/html fields in the body are ignored (Pydantic drops them)",
+    "Backend log shows two email/send 202 responses (owner + client) for the UI booking with delivered@resend.dev",
+    "/services CTA services-book-call-cta scrolls to #book-call; the service detail page has service-booking and service-book-call-cta",
+    "UI flow day -> slots (18, local UTC 08:00-16:30) -> form -> booking-change goes back -> submit -> booking-success with the time shown",
+    "Taken slot (injected in the slots response) returns a real 409 and the UI shows booking-taken",
+    "Cookie banner shows on first visit at bottom-right on desktop (x=1480 at 1920) and full-width at the bottom on mobile (12px inset, no horizontal overflow)",
+    "Customize/necessary (disabled, on)/analytics/marketing/save, accept and reject each store the correct localStorage marxen_consent v1; the banner does not reappear after reload; footer-cookie-prefs reopens it with current prefs and the cookie-close X works; cookie-policy-link goes to /cookies",
+    "In RTL ar the banner sits bottom-left (logical end)",
+    "/sectors: 6 sector blocks, each with service links to /services/<macro> and 1-3 case links to /case-studies/<slug> (navigation verified); jump chips scroll (block top 112px); nav-sectors and footer-sectors work",
+    "Below 1280 (1200) the hamburger shows and mobile-menu lists all 7 items including Sectors",
+    "Translations of the banner, booking and sectors UI in en/de/ar/zh have no Italian leftovers; ar is dir=rtl and the booking layout is mirrored correctly"
+  ],
+  "test_report_links": ["/app/backend/tests/test_iteration10_booking.py", "/app/test_reports/pytest/pytest_iter10.xml"],
+  "action_items": [
+    "HIGH: Fix the header overflow at xl widths. The logo wordmark overlaps the first nav item in en/de/fr/es, and the fr CTA overflows the container/viewport at 1280. Add shrink-0 to the logo and right controls and reduce nav gaps/labels, or raise the hamburger breakpoint.",
+    "LOW: Send the owner and client booking emails in separate try blocks so a failure on one does not drop the other.",
+    "LOW: Replace the CSS capitalize on the booking date labels with first-letter-only capitalization.",
+    "OPTIONAL: Localize the client confirmation email beyond it/en; exclude public holidays."
+  ],
+  "critical_code_review_comments": [
+    "booking.py notify(): a single try covers both sends, so an owner-email failure skips the client confirmation.",
+    "booking.py: the rate limit is checked after validation, so a 409 duplicate still uses up a rate-limit slot. Acceptable.",
+    "Header.js: the logo Link and the right-hand div lack shrink-0, and the nav uses gap-7 plus wide letter-spacing inside a fixed-width container-prose, so long locales overflow."
+  ],
+  "updated_files": ["/app/backend/tests/test_iteration10_booking.py"],
+  "success_rate": {"backend": "100%", "frontend": "90% (header overlap bug in 4 of 9 locales)"},
+  "test_credentials": "No auth in the app (see /app/memory/test_credentials.md)",
+  "seed_data_creation": "Created 2 bookings (2027-01-11T16:30Z TEST_Booker, 2027-01-12T08:00Z TEST_UI Booker) and deleted both by id afterwards. The bookings collection is empty again. 4 rate-limit hits and 4 email sends were used.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Booking tests live in tests/test_iteration10_booking.py; each run creates 1 booking (on a weekday 10+ days ahead, last slot) and uses 2 rate-limit hits and 2 emails. Use delivered@resend.dev for the client email; example.com is rejected by the provider. Use the header measurement script (logo scrollWidth vs clientWidth, cta right vs viewport) to retest the header fix at 1280/1440/1920 in en/de/fr/es."
+}

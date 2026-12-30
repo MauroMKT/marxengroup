@@ -48,13 +48,13 @@ export default function Header() {
       }`}
     >
       <div className="container-prose flex items-center justify-between h-20 lg:h-24">
-        <Link to="/" data-testid="header-logo-link" className="flex items-center gap-3 group">
+        <Link to="/" data-testid="header-logo-link" className="flex items-center gap-3 group shrink-0">
           <img
             src={LOGO_URL}
             alt="Marxen Group"
             className="h-10 lg:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]"
           />
-          <div className="hidden sm:flex flex-col leading-none">
+          <div className="hidden sm:flex xl:hidden 2xl:flex flex-col leading-none">
             <span className="text-white text-sm font-semibold tracking-[0.32em] uppercase">
               Marxen
             </span>
@@ -64,15 +64,15 @@ export default function Header() {
           </div>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-7 2xl:gap-9 whitespace-nowrap" data-testid="primary-nav">
-          {navItems.map((item) => (
+        <nav className="hidden xl:flex items-center gap-6 2xl:gap-8 whitespace-nowrap min-w-0" data-testid="primary-nav">
+          {navItems.filter((item) => item.to !== '/contact').map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               data-testid={item.testid}
               className={({ isActive }) =>
-                `relative text-sm tracking-[0.18em] uppercase transition-colors ${
+                `relative text-[0.8rem] 2xl:text-sm tracking-[0.12em] 2xl:tracking-[0.16em] uppercase transition-colors ${
                   isActive ? 'text-white' : 'text-chrome-100 hover:text-white'
                 }`
               }
@@ -91,7 +91,7 @@ export default function Header() {
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-3 shrink-0">
           <div className="hidden xl:block">
             <LanguageSwitcher id="desktop" />
           </div>

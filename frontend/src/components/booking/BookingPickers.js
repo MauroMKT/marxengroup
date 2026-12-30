@@ -7,29 +7,20 @@ import { api } from '../../lib/api';
 
 export const BCP47 = { it: 'it-IT', en: 'en-US', es: 'es-ES', fr: 'fr-FR', de: 'de-DE', pt: 'pt-PT', ru: 'ru-RU', zh: 'zh-CN', ar: 'ar-SA' };
 
-const isoDay = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-
-function nextBusinessDays(n) {
-  const out = [];
-  const d = new Date();
-  while (out.length < n) {
-    if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d));
-    d.setDate(d.getDate() + 1);
-  }
-  return out;
-}
 
 export const DayPicker = ({ value, onChange }) => {
   const { locale } = useI18n();
-  const days = React.useMemo(() => nextBusinessDays(15), []);
-  const fmt = (d, o) => d.toLocaleDateString(BCP47[locale] || 'en-US', o);
+  const [days, setDays] = React.useState([]);
+  React.useEffect(() => {
+    api.get('/booking/days').then((r) => setDays(r.data.days)).catch(() => setDays([]));
+  }, []);
+  const fmt = (id, o) => new Date(`${id}T12:00:00Z`).toLocaleDateString(BCP47[locale] || 'en-US', { timeZone: 'UTC', ...o });
   return (
     <div>
       <p className="card-kicker">{localized(BOOKING_TEXT.pick_day, locale)}</p>
       <div className="mt-4 -mx-6 px-6 sm:mx-0 sm:px-0 overflow-x-auto no-scrollbar">
         <div className="flex gap-2 w-max">
-          {days.map((d) => {
-            const id = isoDay(d);
+          {days.map((id) => {
             const on = value === id;
             return (
               <button
@@ -39,9 +30,9 @@ export const DayPicker = ({ value, onChange }) => {
                 data-testid={`booking-day-${id}`}
                 className={`w-[4.6rem] py-3 flex flex-col items-center border transition-colors duration-200 ${on ? 'bg-white text-navy-800 border-white' : 'bg-white/[0.04] text-white border-white/15 hover:border-white/40'}`}
               >
-                <span className="text-[0.68rem] uppercase opacity-70">{fmt(d, { weekday: 'short' })}</span>
-                <span className="font-display text-2xl leading-tight">{d.getDate()}</span>
-                <span className="text-[0.68rem] uppercase opacity-70">{fmt(d, { month: 'short' })}</span>
+                <span className="text-[0.68rem] uppercase opacity-70">{fmt(id, { weekday: 'short' })}</span>
+                <span className="font-display text-2xl leading-tight">{Number(id.slice(8))}</span>
+                <span className="text-[0.68rem] uppercase opacity-70">{fmt(id, { month: 'short' })}</span>
               </button>
             );
           })}
