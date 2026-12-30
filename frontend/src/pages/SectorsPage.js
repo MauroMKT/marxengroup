@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, ArrowRight, Check } from 'lucide-react';
+import { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, Shirt, ArrowRight, Check } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { localized, getMacroBySlug } from '../data/services';
 import { getCaseBySlug } from '../data/cases';
@@ -10,7 +10,7 @@ import SEOHead from '../components/SEOHead';
 import { PageIntro } from '../components/PageIntro';
 import { CaseCard } from '../components/CaseCard';
 
-const ICONS = { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2 };
+const ICONS = { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, Shirt };
 
 const SectorBlock = ({ s, index }) => {
   const { locale } = useI18n();

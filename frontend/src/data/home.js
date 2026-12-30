@@ -42,8 +42,8 @@ export const HOME_TEXT = {
   book: { it: 'Prenota una call', en: 'Book a call' },
   quiz_cta: { it: 'Fai il test ISO', en: 'Take the ISO test' },
   sectors_body: {
-    it: 'Real estate, industria, agroalimentare, tecnologia, costruzioni e turismo: strategie costruite sulle regole di ogni mercato.',
-    en: 'Real estate, industry, agri-food, technology, construction and tourism: strategies built on the rules of each market.',
+    it: 'Real estate, moda, industria, agroalimentare, tecnologia, costruzioni e turismo: strategie costruite sulle regole di ogni mercato.',
+    en: 'Real estate, fashion, industry, agri-food, technology, construction and tourism: strategies built on the rules of each market.',
   },
   cases_body: {
     it: 'Numeri veri, progetti concreti in sette paesi: guardate cosa abbiamo costruito con i nostri clienti.',

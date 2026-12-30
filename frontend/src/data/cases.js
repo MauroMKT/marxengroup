@@ -601,6 +601,117 @@ export const CASE_STUDIES = [
       { value: '-40%', label: { it: 'infortuni in cantiere', en: 'site injuries' } },
     ],
   }),
+  cs({
+    slug: 'brand-moda-milano-germania',
+    macro: 'marketing-digital',
+    country: 'DEU',
+    countryLabel: { it: 'Germania', en: 'Germany' },
+    city: 'München',
+    year: 2025,
+    sector: { it: 'Moda e Lusso', en: 'Fashion and Luxury' },
+    client: 'Atelier Brera',
+    image:
+      'https://images.unsplash.com/photo-1769107805412-90d9191d53e9?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Un brand di moda milanese conquista i clienti tedeschi online',
+      en: 'A Milanese fashion brand wins German customers online',
+    },
+    summary: {
+      it: 'Riposizionamento, e-commerce in tedesco e campagne con creator locali per far crescere le vendite dirette in Germania e Austria.',
+      en: 'Repositioning, German-language e-commerce and campaigns with local creators to grow direct sales in Germany and Austria.',
+    },
+    challenge: {
+      it: 'Il brand vendeva in Germania solo tramite grandi marketplace, con margini bassi, resi elevati e nessun rapporto diretto con le clienti.',
+      en: 'The brand sold in Germany only through large marketplaces, with low margins, high returns and no direct relationship with customers.',
+    },
+    approach: {
+      it: 'Nuovo racconto di marca sul made in Italy, negozio online in tedesco con guida alle taglie e resi semplici, campagne Meta e Google, collaborazioni con 25 creator e programma fedeltà via email.',
+      en: 'New brand story around Made in Italy, German online store with size guide and easy returns, Meta and Google campaigns, partnerships with 25 creators and an email loyalty programme.',
+    },
+    outcome: {
+      it: 'In un anno le vendite dirette hanno superato quelle sui marketplace, con resi in forte calo e clienti che tornano ad acquistare.',
+      en: 'Within a year direct sales overtook marketplace sales, with returns sharply down and customers coming back to buy.',
+    },
+    kpis: [
+      { value: '+210%', label: { it: 'vendite dirette', en: 'direct sales' } },
+      { value: '-35%', label: { it: 'tasso di reso', en: 'return rate' } },
+      { value: '41%', label: { it: 'clienti che riacquistano', en: 'repeat customers' } },
+    ],
+  }),
+  cs({
+    slug: 'moda-italiana-usa-retail',
+    macro: 'business-development',
+    country: 'USA',
+    countryLabel: { it: 'Stati Uniti', en: 'United States' },
+    city: 'New York',
+    year: 2024,
+    sector: { it: 'Moda e Accessori', en: 'Fashion and Accessories' },
+    client: 'Maison Lario',
+    image:
+      'https://images.unsplash.com/photo-1577640613079-a6052668884f?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Dalla Lombardia ai grandi magazzini americani',
+      en: 'From Lombardy to American department stores',
+    },
+    summary: {
+      it: 'Showroom a New York, agenti commerciali e accordi con boutique e grandi magazzini per una maison di accessori in seta.',
+      en: 'New York showroom, sales agents and agreements with boutiques and department stores for a silk accessories house.',
+    },
+    challenge: {
+      it: 'Una maison familiare con prodotti di altissima qualità non aveva contatti negli Stati Uniti né una struttura di prezzi adatta a distributori e negozi.',
+      en: 'A family-run house with top-quality products had no contacts in the United States and no pricing structure suited to distributors and stores.',
+    },
+    approach: {
+      it: 'Studio del mercato e dei prezzi, showroom condiviso a Manhattan, selezione di agenti su 4 aree, partecipazione alle settimane della moda e trattative con buyer di boutique e grandi magazzini.',
+      en: 'Market and pricing study, shared showroom in Manhattan, selection of agents across 4 regions, presence at fashion weeks and negotiations with boutique and department store buyers.',
+    },
+    outcome: {
+      it: 'In 14 mesi il marchio è entrato in 62 punti vendita e il mercato americano è diventato il secondo per fatturato.',
+      en: 'Within 14 months the brand entered 62 points of sale and the US became its second-largest market by revenue.',
+    },
+    kpis: [
+      { value: '62', label: { it: 'punti vendita negli USA', en: 'US points of sale' } },
+      { value: '3', label: { it: 'grandi magazzini', en: 'department stores' } },
+      { value: '+28%', label: { it: 'fatturato totale', en: 'total revenue' } },
+    ],
+  }),
+  cs({
+    slug: 'tessile-alpaca-iso-peru',
+    macro: 'sistemi-integrati-gestione',
+    country: 'PER',
+    countryLabel: { it: 'Perù', en: 'Peru' },
+    city: 'Arequipa',
+    year: 2025,
+    sector: { it: 'Tessile e Filati', en: 'Textiles and Yarns' },
+    client: 'Andes Alpaca Textiles',
+    image:
+      'https://images.pexels.com/photos/32655889/pexels-photo-32655889.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    title: {
+      it: 'Filati di alpaca certificati per i grandi marchi della moda',
+      en: 'Certified alpaca yarns for major fashion brands',
+    },
+    summary: {
+      it: 'Certificazioni ISO 9001 e 14001 e tracciabilità della filiera per diventare fornitore qualificato di marchi europei del lusso.',
+      en: 'ISO 9001 and 14001 certifications and supply chain traceability to become a qualified supplier to European luxury brands.',
+    },
+    challenge: {
+      it: 'I marchi europei chiedevano qualità costante, prove sull\'uso di acqua e coloranti e tracciabilità dalla fibra al filato, ma l\'azienda non aveva un sistema documentato.',
+      en: 'European brands required consistent quality, proof on water and dye use and traceability from fibre to yarn, but the company had no documented system.',
+    },
+    approach: {
+      it: 'Sistema integrato qualità e ambiente, controlli di laboratorio su ogni lotto, gestione di acque e coloranti, tracciabilità con codice per lotto, formazione di 180 addetti e preparazione agli audit dei clienti.',
+      en: 'Integrated quality and environmental system, lab checks on every batch, water and dye management, batch-code traceability, training for 180 staff and preparation for customer audits.',
+    },
+    outcome: {
+      it: 'Doppia certificazione al primo audit e qualifica come fornitore di tre marchi europei del lusso.',
+      en: 'Dual certification at the first audit and qualification as a supplier to three European luxury brands.',
+    },
+    kpis: [
+      { value: '2', label: { it: 'certificazioni ISO', en: 'ISO certifications' } },
+      { value: '-31%', label: { it: 'consumo di acqua', en: 'water use' } },
+      { value: '3', label: { it: 'marchi del lusso clienti', en: 'luxury brand clients' } },
+    ],
+  }),
 ];
 
 export function getCasesByMacro(slug) {

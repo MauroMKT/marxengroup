@@ -85,6 +85,27 @@ export const SECTORS = [
     cases: ['residenze-batumi-georgia', 'fondo-residenziale-madrid', 'sviluppatore-iso-milano'],
   },
   {
+    slug: 'moda',
+    icon: 'Shirt',
+    name: { it: 'Moda e Lusso', en: 'Fashion and Luxury' },
+    intro: {
+      it: 'Brand di moda, accessori, maison del lusso e produttori tessili che vogliono vendere direttamente ai clienti, entrare nei negozi giusti all\'estero e dimostrare una filiera sostenibile.',
+      en: 'Fashion and accessories brands, luxury houses and textile producers who want to sell directly to customers, get into the right stores abroad and prove a sustainable supply chain.',
+    },
+    challenges: [
+      { it: 'Dipendenza da marketplace e distributori', en: 'Dependence on marketplaces and distributors' },
+      { it: 'Accesso a boutique e grandi magazzini esteri', en: 'Access to boutiques and department stores abroad' },
+      { it: 'Prove di sostenibilità richieste dai marchi', en: 'Sustainability proof required by brands' },
+    ],
+    services: [
+      ['marketing-digital', 'brand-strategy'],
+      ['marketing-digital', 'web-ecommerce-app-development'],
+      ['business-development', 'partnerships-channel'],
+      ['sistemi-integrati-gestione', 'iso-14001-ambiente'],
+    ],
+    cases: ['brand-moda-milano-germania', 'moda-italiana-usa-retail', 'tessile-alpaca-iso-peru'],
+  },
+  {
     slug: 'retail-ecommerce',
     icon: 'ShoppingBag',
     name: { it: 'Retail ed E-commerce', en: 'Retail and E-commerce' },

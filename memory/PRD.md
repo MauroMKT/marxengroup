@@ -88,3 +88,6 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - ScrollToTop gestisce i link #ancora (es. /services#book-call)
 ## Backlog
 - Prerender/SSR per indicizzazione più rapida; dati societari reali nelle pagine legali; codice GA4; email reale per gli avvisi
+
+## 2026-12 — Settore Moda
+- Settore 'Moda e Lusso' (slug moda, 2° in elenco) + 3 casi: brand-moda-milano-germania (marketing), moda-italiana-usa-retail (BD), tessile-alpaca-iso-peru (QHSE); 19 casi totali; foto Monaco hero sostituita (tramonto aereo); sitemap 81 route x 9 lingue
