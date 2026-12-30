@@ -108,7 +108,7 @@ export const HomeAreas = () => {
 
 export const HomeRealEstate = () => {
   const L = useL();
-  const specs = [1, 2, 3, 4].map((n) => [RE_TEXT[`spec_${n}_l`], RE_TEXT[`spec_${n}_v`]]);
+  const specs = [1, 2, 3, 5, 4].map((n) => [RE_TEXT[`spec_${n}_l`], RE_TEXT[`spec_${n}_v`]]);
   return (
     <section className="bg-navy-900 border-y border-white/10 py-24 sm:py-32" data-testid="real-estate-spotlight-section">
       <div className="container-prose grid lg:grid-cols-12 gap-12 lg:gap-16">

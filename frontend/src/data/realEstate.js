@@ -9,8 +9,8 @@ export const RE_TEXT = {
   spot_eyebrow: { it: 'Nuova verticale', en: 'New vertical' },
   spot_title: { it: 'Marketing immobiliare', en: 'Real estate marketing' },
   spot_body: {
-    it: 'Una divisione dedicata a sviluppatori, fondi e agenzie: posizionamento del progetto, campagne verso acquirenti qualificati in Italia e all\'estero e una pipeline di vendita misurata unità per unità.',
-    en: 'A division dedicated to developers, funds and agencies: project positioning, campaigns aimed at qualified buyers in Italy and abroad, and a sales pipeline measured unit by unit.',
+    it: 'Una divisione dedicata a sviluppatori, fondi e agenzie: posizionamento del progetto, campagne verso acquirenti qualificati in Italia e all\'estero, campagne per trovare venditori, ricerca di agenti immobiliari e una pipeline di vendita misurata unità per unità.',
+    en: 'A division dedicated to developers, funds and agencies: project positioning, campaigns aimed at qualified buyers in Italy and abroad, seller campaigns, real estate agent recruitment and a sales pipeline measured unit by unit.',
   },
   spot_cta: { it: 'Scopri la verticale', en: 'Explore the vertical' },
   spec_1_l: { it: 'Per chi', en: 'For whom' },
@@ -19,6 +19,8 @@ export const RE_TEXT = {
   spec_2_v: { it: 'Locali e internazionali, in 9 lingue', en: 'Local and international, in 9 languages' },
   spec_3_l: { it: 'Canali', en: 'Channels' },
   spec_3_v: { it: 'Google, Meta, LinkedIn, portali e rete diretta', en: 'Google, Meta, LinkedIn, portals and direct network' },
+  spec_5_l: { it: 'Servizi dedicati', en: 'Dedicated services' },
+  spec_5_v: { it: 'Campagne per venditori e ricerca agenti immobiliari', en: 'Seller campaigns and real estate agent recruitment' },
   spec_4_l: { it: 'Controllo', en: 'Control' },
   spec_4_v: { it: 'Cruscotto con contatti, visite e proposte per unità', en: 'Dashboard with leads, viewings and offers per unit' },
   new_badge: { it: 'Nuovo · Marketing immobiliare', en: 'New · Real estate marketing' },
@@ -61,6 +63,37 @@ export const RE_TEXT = {
     {
       t: { it: 'Gestione contatti e vendite', en: 'Lead and sales handling' },
       b: { it: 'Risposta rapida in 9 lingue, agenda visite, CRM e un cruscotto con lo stato di ogni unità.', en: 'Fast replies in 9 languages, viewing schedule, CRM and a dashboard with the status of every unit.' },
+    },
+  ],
+
+  extras_eyebrow: { it: 'Servizi dedicati', en: 'Dedicated services' },
+  extras_title: { it: 'Più immobili da vendere, più agenti per venderli', en: 'More properties to sell, more agents to sell them' },
+  extras: [
+    {
+      t: { it: 'Campagne per venditori', en: 'Seller campaigns' },
+      b: {
+        it: 'Campagne dedicate ai proprietari che vogliono vendere: portiamo all\'agenzia o al costruttore nuovi incarichi in esclusiva nelle zone scelte, con contatti già verificati.',
+        en: 'Campaigns aimed at owners who want to sell: we bring the agency or developer new exclusive mandates in the chosen areas, with leads already checked.',
+      },
+      items: [
+        { it: 'Valutazione online gratuita come richiamo', en: 'Free online valuation as the hook' },
+        { it: 'Annunci mirati per zona, tipologia e fascia di prezzo', en: 'Ads targeted by area, property type and price range' },
+        { it: 'Verifica di proprietà, tempi e motivazione a vendere', en: 'Check of ownership, timing and motivation to sell' },
+        { it: 'Appuntamenti fissati direttamente nell\'agenda dell\'agente', en: 'Appointments booked straight into the agent\'s calendar' },
+      ],
+    },
+    {
+      t: { it: 'Ricerca agenti immobiliari', en: 'Real estate agent recruitment' },
+      b: {
+        it: 'Troviamo e selezioniamo agenti immobiliari per la vostra rete o agenzia, in Italia e all\'estero, con campagne di reclutamento e colloqui di preselezione.',
+        en: 'We find and screen real estate agents for your network or agency, in Italy and abroad, with recruitment campaigns and pre-screening interviews.',
+      },
+      items: [
+        { it: 'Profilo del candidato ideale e offerta per l\'agente', en: 'Ideal candidate profile and agent offer' },
+        { it: 'Campagne di reclutamento su LinkedIn, Meta e portali di lavoro', en: 'Recruitment campaigns on LinkedIn, Meta and job boards' },
+        { it: 'Preselezione con colloquio e verifica dell\'esperienza', en: 'Pre-screening interview and experience check' },
+        { it: 'Rosa di candidati pronti per il colloquio finale', en: 'Shortlist of candidates ready for the final interview' },
+      ],
     },
   ],
 
@@ -144,6 +177,8 @@ export const RE_TEXT = {
     { it: 'Immobile commerciale', en: 'Commercial property' },
     { it: 'Portafoglio o fondo', en: 'Portfolio or fund' },
     { it: 'Agenzia immobiliare', en: 'Real estate agency' },
+    { it: 'Campagna per trovare venditori', en: 'Campaign to find sellers' },
+    { it: 'Ricerca agenti immobiliari', en: 'Real estate agent recruitment' },
   ],
   f_message: { it: 'Progetto, città, numero di unità e prezzi indicativi', en: 'Project, city, number of units and indicative prices' },
   f_send: { it: 'Invia la richiesta', en: 'Send the request' },

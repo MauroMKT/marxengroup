@@ -27,6 +27,8 @@ export const SERVICE_DETAILS = {
         { it: 'Sito del progetto, brochure, foto, video e tour virtuali', en: 'Project website, brochure, photos, video and virtual tours' },
         { it: 'Campagne verso acquirenti qualificati in 9 lingue', en: 'Campaigns aimed at qualified buyers in 9 languages' },
         { it: 'CRM e cruscotto con contatti, visite e proposte per unità', en: 'CRM and dashboard with leads, viewings and offers per unit' },
+        { it: 'Campagne per venditori: nuovi incarichi da proprietari verificati', en: 'Seller campaigns: new mandates from verified owners' },
+        { it: 'Ricerca e preselezione di agenti immobiliari', en: 'Real estate agent search and pre-screening' },
       ],
       'performance-marketing': [
         { it: 'Campagne su Google, Meta, LinkedIn e programmatic', en: 'Campaigns on Google, Meta, LinkedIn and programmatic' },

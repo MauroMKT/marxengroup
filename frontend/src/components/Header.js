@@ -2,15 +2,15 @@ import React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import LanguageSwitcher from './LanguageSwitcher';
-import { Menu, X, ArrowRight } from 'lucide-react';
-import { localized } from '../data/services';
-import { SECTORS_TEXT } from '../data/extras';
+import { Menu, X, ChevronDown } from 'lucide-react';
+import { useMenus, MegaPanel, MobileItem } from './header/MegaMenu';
 
 const LOGO_URL =
   'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png';
 
 export default function Header() {
-  const { t, locale } = useI18n();
+  const { t } = useI18n();
+  const [mega, setMega] = React.useState(null);
   const [scrolled, setScrolled] = React.useState(false);
   const [open, setOpen] = React.useState(false);
   const location = useLocation();
@@ -22,26 +22,21 @@ export default function Header() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  React.useEffect(() => setOpen(false), [location.pathname]);
+  React.useEffect(() => { setOpen(false); setMega(null); }, [location.pathname]);
   React.useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
   }, [open]);
 
-  const navItems = [
-    { to: '/', label: t.nav.home, end: true, testid: 'nav-home' },
-    { to: '/services', label: t.nav.services, testid: 'nav-services' },
-    { to: '/sectors', label: localized(SECTORS_TEXT.nav, locale), testid: 'nav-sectors' },
-    { to: '/case-studies', label: t.nav.cases, testid: 'nav-cases' },
-    { to: '/blog', label: t.nav.blog, testid: 'nav-blog' },
-    { to: '/about', label: t.nav.about, testid: 'nav-about' },
-    { to: '/contact', label: t.nav.contact, testid: 'nav-contact' },
-  ];
+  const menus = useMenus();
+  const activeMenu = menus.find((m) => m.key === mega && m.groups);
 
   return (
     <header
       data-testid="site-header"
+      onMouseLeave={() => setMega(null)}
+      onKeyDown={(e) => e.key === 'Escape' && setMega(null)}
       className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 border-b ${
-        scrolled || open ? 'bg-navy-950/95 backdrop-blur-2xl border-white/10' : 'bg-gradient-to-b from-navy-950/80 to-transparent border-transparent'
+        scrolled || open || mega ? 'bg-navy-950/95 backdrop-blur-2xl border-white/10' : 'bg-gradient-to-b from-navy-950/80 to-transparent border-transparent'
       }`}
     >
       <div className="container-prose flex items-center h-[4.5rem] lg:h-20">
@@ -54,28 +49,32 @@ export default function Header() {
         </Link>
 
         <nav className="hidden xl:flex items-center gap-1 me-auto" data-testid="primary-nav">
-          {navItems.filter((i) => i.to !== '/contact').map((item) => (
+          {menus.map((m) => (
             <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              data-testid={item.testid}
-              className={({ isActive }) =>
-                `nav-link whitespace-nowrap ${isActive ? 'nav-link-active' : ''}`
-              }
+              key={m.key}
+              to={m.to}
+              end={m.end}
+              data-testid={`nav-${m.key}`}
+              onMouseEnter={() => setMega(m.groups ? m.key : null)}
+              onFocus={() => setMega(m.groups ? m.key : null)}
+              aria-expanded={m.groups ? mega === m.key : undefined}
+              className={({ isActive }) => `nav-link whitespace-nowrap inline-flex items-center gap-1 ${isActive || mega === m.key ? 'nav-link-active' : ''}`}
             >
-              {item.label}
+              {m.label}
+              {m.groups && <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-300 ${mega === m.key ? 'rotate-180' : ''}`} />}
             </NavLink>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3 shrink-0">
+        <div className="flex items-center gap-3 shrink-0" onMouseEnter={() => setMega(null)}>
           <div className="hidden xl:block">
             <LanguageSwitcher id="desktop" />
           </div>
-          <Link to="/contact" className="hidden xl:inline-flex whitespace-nowrap pill !py-2.5 !px-5 !text-[0.7rem]" data-testid="header-contact-cta">
-            {t.cta.contact}
-          </Link>
+          <div className="hidden xl:block">
+            <Link to="/contact" className="whitespace-nowrap pill !py-2.5 !px-5 !text-[0.7rem]" data-testid="header-contact-cta">
+              {t.cta.contact}
+            </Link>
+          </div>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
@@ -89,24 +88,12 @@ export default function Header() {
         </div>
       </div>
 
+      {activeMenu && <div className="hidden xl:block"><MegaPanel menu={activeMenu} onClose={() => setMega(null)} /></div>}
+
       {open && (
         <div className="xl:hidden h-[calc(100dvh-4.5rem)] lg:h-[calc(100dvh-5rem)] overflow-y-auto bg-navy-950" data-testid="mobile-menu">
           <div className="container-prose py-8 flex flex-col">
-            {navItems.map((item, i) => (
-              <NavLink
-                key={item.to}
-                to={item.to}
-                end={item.end}
-                data-testid={`mobile-${item.testid}`}
-                style={{ animationDelay: `${i * 40}ms` }}
-                className={({ isActive }) =>
-                  `reveal-in flex items-center justify-between py-4 border-b border-white/10 font-display text-3xl sm:text-4xl ${isActive ? 'text-white' : 'text-chrome-100'}`
-                }
-              >
-                {item.label}
-                <ArrowRight className="w-5 h-5 text-chrome-300 rtl:rotate-180" />
-              </NavLink>
-            ))}
+            {[...menus, { key: 'contact', to: '/contact', label: t.nav.contact }].map((m, i) => <MobileItem key={m.key} menu={m} i={i} />)}
             <div className="flex flex-wrap items-center justify-between gap-4 pt-8">
               <LanguageSwitcher id="mobile" />
               <Link to="/contact" className="btn-primary text-xs" data-testid="mobile-contact-cta">

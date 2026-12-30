@@ -57,6 +57,31 @@ export const Pillars = () => {
   );
 };
 
+export const Extras = () => {
+  const L = useL();
+  return (
+    <section className="container-prose py-24 sm:py-32" data-testid="offer-extras">
+      <Head eyebrow={L(T.extras_eyebrow)} title={L(T.extras_title)} />
+      <div className="grid lg:grid-cols-2 gap-5">
+        {T.extras.map((x, i) => (
+          <Reveal key={i} delay={i * 100} className="h-full">
+            <div className="h-full rounded-2xl border border-white/10 bg-navy-900 p-8 sm:p-10 flex flex-col" data-testid={`offer-extra-${i}`}>
+              <h3 className="font-display text-2xl sm:text-3xl text-white leading-tight">{L(x.t)}</h3>
+              <p className="mt-4 text-chrome-100 leading-relaxed">{L(x.b)}</p>
+              <ul className="mt-7 space-y-3 flex-1">
+                {x.items.map((it, j) => (
+                  <li key={j} className="flex gap-3 text-white text-[0.95rem]"><Check className="w-4 h-4 mt-1 text-chrome-200 flex-shrink-0" />{L(it)}</li>
+                ))}
+              </ul>
+              <a href="#re-brief" className="pill-ghost mt-8 self-start" data-testid={`offer-extra-cta-${i}`}>{L(T.offer_cta)}</a>
+            </div>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+};
+
 export const Specs = () => {
   const L = useL();
   return (

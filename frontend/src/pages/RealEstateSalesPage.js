@@ -7,7 +7,7 @@ import { BookingSection } from '../components/service/ServiceExtras';
 import { CASE_STUDIES } from '../data/cases';
 import { SECTORS } from '../data/extras';
 import { RE_TEXT as T, RE_IMG } from '../data/realEstate';
-import { useL, Head, Problems, Pillars, Specs, Process, Packages, Faq, BriefForm } from '../components/realEstate/OfferSections';
+import { useL, Head, Problems, Pillars, Specs, Process, Packages, Faq, BriefForm, Extras } from '../components/realEstate/OfferSections';
 
 const OfferHero = () => {
   const L = useL();
@@ -63,6 +63,7 @@ export default function RealEstateSalesPage() {
       <OfferHero />
       <Problems />
       <Pillars />
+      <Extras />
       <Specs />
       <Process />
       <Packages />

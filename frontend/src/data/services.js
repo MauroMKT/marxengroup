@@ -126,8 +126,8 @@ export const MACRO_CATEGORIES = [
         icon: Building2,
         title: { it: 'Marketing Immobiliare', en: 'Real Estate Marketing' },
         body: {
-          it: 'Verticale dedicata a sviluppatori, fondi e agenzie: posizionamento del progetto, materiali di vendita, campagne verso acquirenti qualificati in Italia e all\'estero e pipeline misurata unità per unità.',
-          en: 'A vertical for developers, funds and agencies: project positioning, sales materials, campaigns aimed at qualified buyers in Italy and abroad, and a pipeline measured unit by unit.',
+          it: 'Verticale dedicata a sviluppatori, fondi e agenzie: posizionamento del progetto, materiali di vendita, campagne verso acquirenti qualificati in Italia e all\'estero, campagne per trovare venditori, ricerca di agenti immobiliari e pipeline misurata unità per unità.',
+          en: 'A vertical for developers, funds and agencies: project positioning, sales materials, campaigns aimed at qualified buyers in Italy and abroad, seller campaigns, real estate agent recruitment and a pipeline measured unit by unit.',
         },
       },
       {
