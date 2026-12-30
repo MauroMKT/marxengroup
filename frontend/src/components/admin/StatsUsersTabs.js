@@ -73,7 +73,7 @@ export const UsersTab = () => {
   const [msg, setMsg] = React.useState(null);
   const change = async (uid, role) => {
     setMsg(null);
-    try { await patch(`/users/${uid}/role`, { role }); reload(); } catch (e) { setMsg(e?.response?.data?.detail || 'Errore'); }
+    try { await patch(`/users/${uid}/role`, { role }); reload(); } catch (e) { setMsg(e?.response?.status === 409 ? 'Deve restare almeno un amministratore' : 'Operazione non consentita'); }
   };
   return (
     <div data-testid="admin-tab-users">

@@ -1,0 +1,44 @@
+{
+  "summary": "Iteration 12: tested Clerk auth + admin area, consent-gated analytics, booking manage (reschedule/cancel), header redesign and regression. Backend: 23/23 pytest pass (auth 401/403/200, ip and manage_token kept out of responses, 409 when demoting the only admin, unknown role shown as member, an admin with env 'other' is hidden/404 and does not count, a user demoted in the DB is denied on the next call, stats ranges, public config ga null, pageview filtering, full manage API flow). Frontend: signed-out /admin redirects to /sign-in; the Clerk dark card is readable; the admin UI works as admin (filters, count, CSV export with 34 lines, stats tabs and ranges, promoting a member via the role select and reverting); a member sees admin-forbidden; the user menu is readable and sign-out works. Consent: no pageview is sent before consent or after reject; after accept, 1 pageview per route change; no googletagmanager script. Manage UI in fr: reschedule frees the old slot and takes the new one, manage-moved is shown; cancel in de gives line-through, frees the slot, and a reschedule afterwards returns 409; ar is RTL and translated. Header: logo-to-nav gap 56px at 1280/1440 and 80px at 1920 in it/en/fr/de, no wrapping, CTA inside the viewport; below 1280 the hamburger opens a full-screen menu with Settori and Contatti, body overflow is hidden and resets on navigation. Regression: home, sectors, services booking slots, cookie banner and sign-up page all OK. No blocking bugs found.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "booking.py CLIENT_TEMPLATES", "issue": "The en/es/fr/de/pt/ru/zh/ar email footers still say 'To reschedule write to hello@marxengroup.com', which contradicts the new manage button. Only 'it' was updated."},
+      {"endpoint": "/api/analytics/pageview", "issue": "No rate limiting or auth, so anyone can inflate the built-in stats. Consider a per-IP or per-sid limit."},
+      {"endpoint": "admin.py current_member", "issue": "The sync requests call to the Clerk API (_clerk_user) runs inside an async dependency on a user's first call and blocks the event loop. Use run_in_threadpool or httpx. A Clerk API failure here also gives a raw 500."},
+      {"endpoint": "/api/booking/manage/{token}/cancel|reschedule", "issue": "A past booking can still be cancelled or rescheduled. There is no check that start > now."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [
+      {"flow": "Analytics consent revocation", "issue": "In lib/analytics.js, once enabled=true nothing sets it back to false. If the user opens cookie preferences and turns analytics off, pageviews keep being sent until a full reload. Listen for the consent event and disable tracking (and GA) when analytics=false.", "affected_selectors": ["cookie-preferences"]},
+      {"flow": "Analytics excluded paths", "issue": "The frontend still POSTs pageviews for /admin, /sign-in and /booking/manage/*. The backend drops them, so nothing is recorded, but they would reach GA once GA_MEASUREMENT_ID is set: track() calls gtag for every path. Skip these paths client-side as well.", "affected_selectors": []}
+    ],
+    "design_issues": [
+      {"screen": "Admin leads/bookings filters", "issues": ["Dal/Al use the native browser date input (mm/dd/yyyy) instead of a shadcn calendar or Italian format."]},
+      {"screen": "Admin users tab", "issues": ["The self-demote 409 error shows the English backend detail 'Keep at least one admin' in an otherwise Italian UI."]},
+      {"screen": "Manage booking page", "issues": ["The time is shown in the browser's timezone with no label, while the email shows Europe/Rome time. Add a timezone label.", "After cancelling there is no link or CTA to book a new call."]},
+      {"screen": "/sign-in", "issues": ["The Clerk card shows no 'Sign up' footer link (only the dev-mode badge), so new admins must know the /sign-up URL. This is acceptable because the admin users tab explains it."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iteration12_admin_manage.py", "/app/backend/tests/clerk_helpers.py", "/app/test_reports/pytest/iteration12.xml"],
+  "action_items": [
+    "Disable analytics tracking and GA when consent is revoked (lib/analytics.js)",
+    "Skip /admin, /sign-*, /booking/manage paths client-side before calling gtag",
+    "Update non-Italian client email footers, which still say to write by email to reschedule",
+    "Optional: rate-limit /api/analytics/pageview; make _clerk_user non-blocking; block manage actions on past bookings; Italian 409 message; shadcn date pickers in admin filters; timezone label on the manage page"
+  ],
+  "critical_code_review_comments": [
+    "analytics.js has no consent-revocation path (GDPR concern)",
+    "admin.py makes a blocking HTTP call inside an async route dependency",
+    "Reschedule idempotency key booking-client-{id}-{start}: moving back to a slot used before reuses the key, so the confirmation email may be deduplicated and never sent"
+  ],
+  "updated_files": ["/app/backend/tests/test_iteration12_admin_manage.py", "/app/backend/tests/clerk_helpers.py"],
+  "success_rate": {"backend": "100% (23/23)", "frontend": "100% of tested flows; minor issues only"},
+  "test_credentials": "admin+clerk_test@example.com (role admin, env preview, session 'admin') and member+clerk_test@example.com (role member, session 'member'), password Test-pass-12345!, Clerk code 424242. Already recorded in /app/memory/test_credentials.md.",
+  "seed_data_creation": "2 bookings (delivered@resend.dev, TEST_ names), both deleted by id; bookings count is 0. Test pageviews deleted by sid; pageviews count is 0. Temporary user docs with env 'other' and an unknown role were deleted. The test users' roles are restored (admin=admin, member=member). About 8 emails were sent.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Run with: cd /app/backend && REACT_APP_BACKEND_URL=... python -m pytest tests/test_iteration12_admin_manage.py -p no:xdist -o addopts=''. It creates 1 booking (3 emails) and deletes it. clerk_helpers.test_user is imported under an alias to avoid pytest collection. Note that test_demote_only_admin_409 expects exactly 1 preview admin, so it fails once mauro@ signs up as admin. UI sign-in: write a ticket to /tmp/clerk_ticket_<name> via clerk_helpers.bapi('/sign_in_tokens'). networkidle never fires because of Clerk, so use domcontentloaded plus waits. Python urllib to the public URL gets 403 (Cloudflare UA), so use curl or page fetch."
+}

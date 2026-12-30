@@ -13,8 +13,10 @@ const sid = () => {
   return v;
 };
 
+const SKIP = ['/admin', '/sign-', '/booking/manage'];
+
 function track(path) {
-  if (!enabled) return;
+  if (!enabled || SKIP.some((p) => path.startsWith(p))) return;
   const ref = document.referrer && !document.referrer.startsWith(window.location.origin) ? new URL(document.referrer).hostname : null;
   api.post('/analytics/pageview', { path, ref, locale: document.documentElement.lang, sid: sid(), w: window.innerWidth }).catch(() => {});
   if (window.gtag) window.gtag('event', 'page_view', { page_path: path });
@@ -36,6 +38,11 @@ export function AnalyticsTracker() {
   const [ready, setReady] = React.useState(false);
 
   React.useEffect(() => {
+    const onChange = (e) => {
+      enabled = !!e.detail?.analytics;
+      if (window.gtag) window.gtag('consent', 'update', { analytics_storage: enabled ? 'granted' : 'denied' });
+    };
+    window.addEventListener('marxen:consent', onChange);
     onConsent('analytics', async () => {
       enabled = true;
       try {
@@ -44,6 +51,7 @@ export function AnalyticsTracker() {
       } catch {}
       setReady(true);
     });
+    return () => window.removeEventListener('marxen:consent', onChange);
   }, []);
 
   React.useEffect(() => {

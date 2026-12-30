@@ -109,21 +109,21 @@ CLIENT_TEMPLATES = {
     "it": dict(manage="Sposta o annulla la call", subject_moved="La tua call con Marxen Group è stata spostata", subject="La tua call con Marxen Group è confermata", title="Call confermata", when="Quando", duration="Durata", name="Nome",
                footer="Riceverai il link della videochiamata prima dell'incontro."),
     "en": dict(manage="Reschedule or cancel", subject_moved="Your call with Marxen Group has been moved", subject="Your call with Marxen Group is confirmed", title="Call confirmed", when="When", duration="Duration", name="Name",
-               footer="You will receive the video call link before the meeting. To reschedule write to hello@marxengroup.com."),
+               footer="You will receive the video call link before the meeting."),
     "es": dict(manage="Cambiar o cancelar la llamada", subject_moved="Tu llamada con Marxen Group ha sido cambiada", subject="Tu llamada con Marxen Group está confirmada", title="Llamada confirmada", when="Cuándo", duration="Duración", name="Nombre",
-               footer="Recibirás el enlace de la videollamada antes de la reunión. Para cambiarla escribe a hello@marxengroup.com."),
+               footer="Recibirás el enlace de la videollamada antes de la reunión."),
     "fr": dict(manage="Déplacer ou annuler l'appel", subject_moved="Votre appel avec Marxen Group a été déplacé", subject="Votre appel avec Marxen Group est confirmé", title="Appel confirmé", when="Quand", duration="Durée", name="Nom",
-               footer="Vous recevrez le lien de la visioconférence avant le rendez-vous. Pour le déplacer, écrivez à hello@marxengroup.com."),
+               footer="Vous recevrez le lien de la visioconférence avant le rendez-vous."),
     "de": dict(manage="Gespräch verschieben oder absagen", subject_moved="Ihr Gespräch mit Marxen Group wurde verschoben", subject="Ihr Gespräch mit Marxen Group ist bestätigt", title="Gespräch bestätigt", when="Wann", duration="Dauer", name="Name",
-               footer="Den Link zum Videocall erhalten Sie vor dem Termin. Zum Verschieben schreiben Sie an hello@marxengroup.com."),
+               footer="Den Link zum Videocall erhalten Sie vor dem Termin."),
     "pt": dict(manage="Reagendar ou cancelar", subject_moved="A sua chamada com a Marxen Group foi reagendada", subject="A sua chamada com a Marxen Group está confirmada", title="Chamada confirmada", when="Quando", duration="Duração", name="Nome",
-               footer="Receberá o link da videochamada antes da reunião. Para reagendar escreva para hello@marxengroup.com."),
+               footer="Receberá o link da videochamada antes da reunião."),
     "ru": dict(manage="Перенести или отменить звонок", subject_moved="Ваш звонок с Marxen Group перенесён", subject="Ваш звонок с Marxen Group подтверждён", title="Звонок подтверждён", when="Когда", duration="Длительность", name="Имя",
-               footer="Ссылку на видеозвонок вы получите до встречи. Чтобы перенести звонок, напишите на hello@marxengroup.com."),
+               footer="Ссылку на видеозвонок вы получите до встречи."),
     "zh": dict(manage="改期或取消通话", subject_moved="您与 Marxen Group 的通话已改期", subject="您与 Marxen Group 的通话已确认", title="通话已确认", when="时间", duration="时长", name="姓名",
-               footer="会议开始前您将收到视频通话链接。如需改期，请发送邮件至 hello@marxengroup.com。"),
+               footer="会议开始前您将收到视频通话链接。"),
     "ar": dict(manage="تغيير الموعد أو الإلغاء", subject_moved="تم تغيير موعد مكالمتك مع Marxen Group", subject="تم تأكيد مكالمتك مع Marxen Group", title="تم تأكيد المكالمة", when="الموعد", duration="المدة", name="الاسم",
-               footer="ستتلقى رابط مكالمة الفيديو قبل الاجتماع. لتغيير الموعد راسلنا على hello@marxengroup.com."),
+               footer="ستتلقى رابط مكالمة الفيديو قبل الاجتماع."),
 }
 
 
@@ -236,6 +236,8 @@ def build_router(db, rate_check, client_ip, owner_email_getter) -> APIRouter:
     @router.post("/manage/{token}/cancel")
     async def manage_cancel(token: str):
         d = await _by_token(token)
+        if d["status"] == "active" and d["start"] <= _iso(datetime.now(timezone.utc)):
+            raise HTTPException(409, "already_past")
         if d["status"] == "active":
             await db.bookings.update_one({"manage_token": token}, {"$set": {"status": "cancelled",
                                          "cancelled_at": datetime.now(timezone.utc).isoformat()}})
@@ -254,7 +256,7 @@ def build_router(db, rate_check, client_ip, owner_email_getter) -> APIRouter:
     @router.post("/manage/{token}/reschedule")
     async def manage_reschedule(token: str, body: RescheduleIn, background: BackgroundTasks):
         d = await _by_token(token)
-        if d["status"] != "active":
+        if d["status"] != "active" or d["start"] <= _iso(datetime.now(timezone.utc)):
             raise HTTPException(409, "not_active")
         if body.start.tzinfo is None or not _is_valid_slot(body.start):
             raise HTTPException(422, "invalid_slot")

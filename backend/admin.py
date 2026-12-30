@@ -7,6 +7,9 @@ from fastapi import APIRouter, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
 from pymongo import ReturnDocument
 from pymongo.errors import DuplicateKeyError
+from starlette.concurrency import run_in_threadpool
+import time
+from collections import deque
 
 from clerk_auth import require_user
 
@@ -45,7 +48,10 @@ def build_admin_router(db) -> APIRouter:
         uid = user["user_id"]
         member = await db.users.find_one({"user_id": uid}, {"_id": 0})
         if member is None or not member.get("role"):
-            cu = _clerk_user(uid)
+            try:
+                cu = await run_in_threadpool(_clerk_user, uid)
+            except requests.RequestException:
+                raise HTTPException(status_code=503, detail="Auth service unavailable, retry")
             admins = {e.strip().lower() for e in os.environ.get("ADMIN_EMAIL", "").split(",") if e.strip()}
             is_admin = any(e["email_address"].lower() in admins and (e.get("verification") or {}).get("status") == "verified"
                            for e in cu.get("email_addresses", []))
@@ -137,8 +143,17 @@ def build_admin_router(db) -> APIRouter:
         sid: str = Field(min_length=8, max_length=64)
         w: Optional[int] = Field(default=None, ge=0, le=10000)
 
+    buckets: dict = {}
+
     @router.post("/analytics/pageview", status_code=204)
     async def pageview(pv: PageView, request: Request):
+        now = time.monotonic()
+        b = buckets.setdefault(pv.sid, deque())
+        while b and b[0] < now - 3600:
+            b.popleft()
+        if len(b) >= 200 or len(buckets) > 50000:
+            return
+        b.append(now)
         if pv.path.startswith(("/admin", "/sign-", "/booking/manage")):
             return
         device = "mobile" if (pv.w or 0) < 768 else "tablet" if (pv.w or 0) < 1200 else "desktop"

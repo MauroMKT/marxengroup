@@ -641,7 +641,8 @@
     "Prenotazione non trovata": "Reserva no encontrada",
     "Sposta la call": "Reprogramar la llamada",
     "Sì, annulla": "Sí, cancelar",
-    "Volete davvero annullare questa call?": "¿Queréis realmente cancelar esta llamada?"
+    "Volete davvero annullare questa call?": "¿Queréis realmente cancelar esta llamada?",
+    "Prenota una nuova call": "Reserva una nueva llamada"
   },
   "fr": {
     "ADR": "ADR",
@@ -1285,7 +1286,8 @@
     "Prenotazione non trovata": "Réservation introuvable",
     "Sposta la call": "Reporter l'appel",
     "Sì, annulla": "Oui, annuler",
-    "Volete davvero annullare questa call?": "Souhaitez-vous vraiment annuler cet appel ?"
+    "Volete davvero annullare questa call?": "Souhaitez-vous vraiment annuler cet appel ?",
+    "Prenota una nuova call": "Réservez un nouvel appel"
   },
   "de": {
     "ADR": "ADR",
@@ -1929,7 +1931,8 @@
     "Prenotazione non trovata": "Buchung nicht gefunden",
     "Sposta la call": "Call verschieben",
     "Sì, annulla": "Ja, absagen",
-    "Volete davvero annullare questa call?": "Möchten Sie diese Call wirklich absagen?"
+    "Volete davvero annullare questa call?": "Möchten Sie diese Call wirklich absagen?",
+    "Prenota una nuova call": "Neuen Call buchen"
   },
   "pt": {
     "ADR": "ADR",
@@ -2573,7 +2576,8 @@
     "Prenotazione non trovata": "Reserva não encontrada",
     "Sposta la call": "Reagendar a call",
     "Sì, annulla": "Sim, cancelar",
-    "Volete davvero annullare questa call?": "Pretendem mesmo cancelar esta call?"
+    "Volete davvero annullare questa call?": "Pretendem mesmo cancelar esta call?",
+    "Prenota una nuova call": "Agende uma nova call"
   },
   "ru": {
     "ADR": "ADR",
@@ -3217,7 +3221,8 @@
     "Prenotazione non trovata": "Бронирование не найдено",
     "Sposta la call": "Перенести звонок",
     "Sì, annulla": "Да, отменить",
-    "Volete davvero annullare questa call?": "Вы действительно хотите отменить этот звонок?"
+    "Volete davvero annullare questa call?": "Вы действительно хотите отменить этот звонок?",
+    "Prenota una nuova call": "Запишитесь на новый звонок"
   },
   "zh": {
     "ADR": "ADR",
@@ -3861,7 +3866,8 @@
     "Prenotazione non trovata": "未找到预约",
     "Sposta la call": "改期通话",
     "Sì, annulla": "是，取消",
-    "Volete davvero annullare questa call?": "您确定要取消此次通话吗？"
+    "Volete davvero annullare questa call?": "您确定要取消此次通话吗？",
+    "Prenota una nuova call": "预约新的通话"
   },
   "ar": {
     "ADR": "متوسط السعر اليومي ADR",
@@ -4505,6 +4511,7 @@
     "Prenotazione non trovata": "لم يتم العثور على الحجز",
     "Sposta la call": "تغيير موعد المكالمة",
     "Sì, annulla": "نعم، إلغاء",
-    "Volete davvero annullare questa call?": "هل ترغبون فعلًا في إلغاء هذه المكالمة؟"
+    "Volete davvero annullare questa call?": "هل ترغبون فعلًا في إلغاء هذه المكالمة؟",
+    "Prenota una nuova call": "احجز مكالمة جديدة"
   }
 }

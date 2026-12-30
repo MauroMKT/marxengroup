@@ -74,3 +74,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Header: menu completo da 1280px, hamburger sotto
 ## Backlog
 - Area admin protetta per vedere lead e prenotazioni; link videochiamata automatico; annulla/sposta prenotazione dal link email; dati societari reali nelle pagine legali
+
+## 2026-12 — Area riservata, sposta/annulla, statistiche, nuovo header
+- Login Clerk (email+password, Google) /sign-in /sign-up; ruoli admin/member in users (ADMIN_EMAIL=mauro@mauroferrante.com); /admin con tab Contatti, Prenotazioni (filtri + CSV), Statistiche, Amministratori (promuovi utenti)
+- Prenotazioni: status active/cancelled, manage_token, link nell'email -> /booking/manage/:token per spostare o annullare (email al titolare)
+- Statistiche integrate (pageviews solo con consenso analytics, rate-limit per sessione) + Google Analytics pronto (env GA_MEASUREMENT_ID vuoto, serve ID G-...)
+- Header riprogettato: più spazio logo-menu, testi leggibili, menu mobile a tutto schermo

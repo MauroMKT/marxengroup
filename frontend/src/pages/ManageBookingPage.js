@@ -1,5 +1,5 @@
 import React from 'react';
-import { useParams } from 'react-router-dom';
+import { useParams, Link } from 'react-router-dom';
 import { CalendarX2, CalendarCheck } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { localized } from '../data/services';
@@ -50,6 +50,10 @@ export default function ManageBookingPage() {
           <div className="mt-10 border border-white/15 bg-navy-900 p-6 sm:p-8">
             <p className="card-kicker">{b.status === 'cancelled' ? L(MANAGE_TEXT.cancelled) : L(MANAGE_TEXT.current)}</p>
             <p className={`mt-3 text-xl sm:text-2xl ${b.status === 'cancelled' ? 'text-chrome-300 line-through' : 'text-white'}`} data-testid="manage-when">{when(b.start)}</p>
+            <p className="mt-2 text-xs text-chrome-300">{Intl.DateTimeFormat().resolvedOptions().timeZone}</p>
+            {b.status === 'cancelled' && (
+              <Link to="/services#book-call" className="mt-6 btn-secondary" data-testid="manage-rebook">{L(MANAGE_TEXT.rebook)}</Link>
+            )}
             {mode === 'moved' && <p className="mt-4 text-chrome-100" data-testid="manage-moved">{L(MANAGE_TEXT.moved)}</p>}
             {b.status === 'active' && mode !== 'pick' && (
               <div className="mt-8 flex flex-col sm:flex-row gap-3">

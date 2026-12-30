@@ -198,4 +198,5 @@ export const MANAGE_TEXT = {
   taken: { it: 'Questo orario è appena stato prenotato, sceglietene un altro', en: 'This time was just booked, please choose another' },
   error: { it: 'Operazione non riuscita, riprovate tra qualche minuto', en: 'Something went wrong, please try again in a few minutes' },
   not_found: { it: 'Prenotazione non trovata', en: 'Booking not found' },
+  rebook: { it: 'Prenota una nuova call', en: 'Book a new call' },
 };
