@@ -139,7 +139,7 @@ export default function CaseDetailPage() {
             <div className="mt-6 space-y-6">
               {c.kpis.map((k, i) => (
                 <div key={i} className="border-t border-white/10 pt-5 first:border-t-0 first:pt-0">
-                  <div className="font-display text-4xl md:text-5xl text-chrome">{k.value}</div>
+                  <div dir="ltr" className="font-display text-4xl md:text-5xl text-chrome">{k.value}</div>
                   <div className="mt-2 text-chrome-100 text-sm uppercase tracking-[0.18em]">
                     {localized(k.label, locale)}
                   </div>

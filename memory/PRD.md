@@ -59,3 +59,10 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Pipeline traduzioni ora su anthropic claude-sonnet-5-5 (gpt-5 dismesso)
 ## Backlog
 - Indirizzo email reale del titolare; area admin protetta per consultare i lead; pagine privacy/termini/cookie reali
+
+## 2026-12 — Pagine legali, servizi ampliati, restyling
+- /privacy /terms /cookies (data/legal.js, LegalPage con indice sticky) in 9 lingue; segnaposto [Ragione sociale] [Partita IVA] [Indirizzo sede legale] [Email privacy] [Città del foro] DA COMPLETARE
+- Servizi: per ogni area blocco 'A chi si rivolge' + 3 situazioni, 'Cosa include' (3 punti per ogni sotto-servizio), metodo in 4 fasi, FAQ, CTA (data/serviceDetails.js, components/service/ServiceExtras.js)
+- Casi e Blog: griglia uniforme 3/2/1 colonne, schede ad altezza uguale (CaseCard, BlogCard), articolo in evidenza nel blog, filtri a scorrimento con conteggi (FilterChips)
+- Mobile: spaziatura lettere ridotta, pulsanti più compatti; fix CTA header che copriva il logo (btn in @layer components); KPI dir=ltr in arabo
+- Sitemap 369 URL

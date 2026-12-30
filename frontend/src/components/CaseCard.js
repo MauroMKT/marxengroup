@@ -15,7 +15,7 @@ export const CaseCard = ({ c, testid }) => {
         <div className="absolute inset-0 bg-gradient-to-t from-navy-900 via-navy-900/10 to-transparent" />
         {kpi && (
           <div className="absolute bottom-4 start-5 end-5 flex items-end justify-between gap-3">
-            <span className="font-display text-4xl text-white leading-none">{kpi.value}</span>
+            <span dir="ltr" className="font-display text-4xl text-white leading-none">{kpi.value}</span>
             <span className="text-chrome-100 text-xs text-end max-w-[60%]">{localized(kpi.label, locale)}</span>
           </div>
         )}

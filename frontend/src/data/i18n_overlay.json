@@ -551,7 +551,17 @@
     "Valutazione e due diligence commerciale": "Valoración y due diligence comercial",
     "Vendite che dipendono da poche persone": "Ventas que dependen de pocas personas",
     "Vi riconoscete in queste situazioni": "¿Se reconoce en alguna de estas situaciones?",
-    "continuo": "continuo"
+    "continuo": "continuo",
+    "Come viene calcolato il compenso?": "¿Cómo se calculan los honorarios?",
+    "Il sito resta di nostra proprietà?": "¿El sitio web sigue siendo de nuestra propiedad?",
+    "In quali paesi potete aiutarci?": "¿En qué países pueden ayudarnos?",
+    "In quanto tempo si vedono i primi risultati?": "¿En cuánto tiempo se ven los primeros resultados?",
+    "Lavorate anche con il nostro team interno?": "¿Trabajan también con nuestro equipo interno?",
+    "Possiamo certificare più norme insieme?": "¿Podemos certificar varias normas a la vez?",
+    "Quanto tempo serve per certificarsi?": "¿Cuánto tiempo se necesita para certificarse?",
+    "Seguite anche aziende piccole?": "¿Atienden también a empresas pequeñas?",
+    "Siete voi a rilasciare il certificato?": "¿Son ustedes quienes emiten el certificado?",
+    "Vi riconoscete in queste situazioni?": "¿Se reconoce en estas situaciones?"
   },
   "fr": {
     "ADR": "ADR",
@@ -1105,7 +1115,17 @@
     "Valutazione e due diligence commerciale": "Évaluation et due diligence commerciale",
     "Vendite che dipendono da poche persone": "Des ventes qui reposent sur un petit nombre de personnes",
     "Vi riconoscete in queste situazioni": "Vous vous reconnaissez dans ces situations ?",
-    "continuo": "continu"
+    "continuo": "continu",
+    "Come viene calcolato il compenso?": "Comment la rémunération est-elle calculée ?",
+    "Il sito resta di nostra proprietà?": "Le site reste-t-il notre propriété ?",
+    "In quali paesi potete aiutarci?": "Dans quels pays pouvez-vous nous accompagner ?",
+    "In quanto tempo si vedono i primi risultati?": "En combien de temps les premiers résultats sont-ils visibles ?",
+    "Lavorate anche con il nostro team interno?": "Travaillez-vous également avec notre équipe interne ?",
+    "Possiamo certificare più norme insieme?": "Pouvons-nous certifier plusieurs normes simultanément ?",
+    "Quanto tempo serve per certificarsi?": "Combien de temps faut-il pour obtenir une certification ?",
+    "Seguite anche aziende piccole?": "Accompagnez-vous aussi les petites entreprises ?",
+    "Siete voi a rilasciare il certificato?": "Est-ce vous qui délivrez le certificat ?",
+    "Vi riconoscete in queste situazioni?": "Vous reconnaissez-vous dans ces situations ?"
   },
   "de": {
     "ADR": "ADR",
@@ -1659,7 +1679,17 @@
     "Valutazione e due diligence commerciale": "Bewertung und Commercial Due Diligence",
     "Vendite che dipendono da poche persone": "Vertrieb, der von wenigen Personen abhängt",
     "Vi riconoscete in queste situazioni": "Erkennen Sie sich in diesen Situationen wieder?",
-    "continuo": "kontinuierlich"
+    "continuo": "kontinuierlich",
+    "Come viene calcolato il compenso?": "Wie wird das Honorar berechnet?",
+    "Il sito resta di nostra proprietà?": "Bleibt die Website in unserem Eigentum?",
+    "In quali paesi potete aiutarci?": "In welchen Ländern können Sie uns unterstützen?",
+    "In quanto tempo si vedono i primi risultati?": "Wann zeigen sich die ersten Ergebnisse?",
+    "Lavorate anche con il nostro team interno?": "Arbeiten Sie auch mit unserem internen Team zusammen?",
+    "Possiamo certificare più norme insieme?": "Können wir mehrere Normen gemeinsam zertifizieren lassen?",
+    "Quanto tempo serve per certificarsi?": "Wie lange dauert eine Zertifizierung?",
+    "Seguite anche aziende piccole?": "Betreuen Sie auch kleine Unternehmen?",
+    "Siete voi a rilasciare il certificato?": "Stellen Sie das Zertifikat selbst aus?",
+    "Vi riconoscete in queste situazioni?": "Erkennen Sie sich in diesen Situationen wieder?"
   },
   "pt": {
     "ADR": "ADR",
@@ -2213,7 +2243,17 @@
     "Valutazione e due diligence commerciale": "Avaliação e due diligence comercial",
     "Vendite che dipendono da poche persone": "Vendas que dependem de poucas pessoas",
     "Vi riconoscete in queste situazioni": "Reconhece-se nestas situações?",
-    "continuo": "contínuo"
+    "continuo": "contínuo",
+    "Come viene calcolato il compenso?": "Como é calculada a remuneração?",
+    "Il sito resta di nostra proprietà?": "O site continua a ser propriedade nossa?",
+    "In quali paesi potete aiutarci?": "Em que países nos podem ajudar?",
+    "In quanto tempo si vedono i primi risultati?": "Em quanto tempo se veem os primeiros resultados?",
+    "Lavorate anche con il nostro team interno?": "Trabalham também com a nossa equipa interna?",
+    "Possiamo certificare più norme insieme?": "Podemos certificar várias normas em simultâneo?",
+    "Quanto tempo serve per certificarsi?": "Quanto tempo é necessário para obter a certificação?",
+    "Seguite anche aziende piccole?": "Acompanham também pequenas empresas?",
+    "Siete voi a rilasciare il certificato?": "São vocês que emitem o certificado?",
+    "Vi riconoscete in queste situazioni?": "Reconhecem-se nestas situações?"
   },
   "ru": {
     "ADR": "ADR",
@@ -2767,7 +2807,17 @@
     "Valutazione e due diligence commerciale": "Коммерческая оценка и due diligence",
     "Vendite che dipendono da poche persone": "Продажи, зависящие от нескольких человек",
     "Vi riconoscete in queste situazioni": "Узнаёте себя в этих ситуациях?",
-    "continuo": "непрерывно"
+    "continuo": "непрерывно",
+    "Come viene calcolato il compenso?": "Как рассчитывается вознаграждение?",
+    "Il sito resta di nostra proprietà?": "Останется ли сайт нашей собственностью?",
+    "In quali paesi potete aiutarci?": "В каких странах вы можете нам помочь?",
+    "In quanto tempo si vedono i primi risultati?": "Через какое время становятся заметны первые результаты?",
+    "Lavorate anche con il nostro team interno?": "Работаете ли вы также с нашей внутренней командой?",
+    "Possiamo certificare più norme insieme?": "Можем ли мы сертифицироваться сразу по нескольким стандартам?",
+    "Quanto tempo serve per certificarsi?": "Сколько времени требуется для сертификации?",
+    "Seguite anche aziende piccole?": "Работаете ли вы также с небольшими компаниями?",
+    "Siete voi a rilasciare il certificato?": "Сертификат выдаёте вы?",
+    "Vi riconoscete in queste situazioni?": "Узнаёте ли вы себя в этих ситуациях?"
   },
   "zh": {
     "ADR": "ADR",
@@ -3321,7 +3371,17 @@
     "Valutazione e due diligence commerciale": "商业评估与尽职调查",
     "Vendite che dipendono da poche persone": "销售过度依赖少数人员",
     "Vi riconoscete in queste situazioni": "您是否也面临这些情况？",
-    "continuo": "持续"
+    "continuo": "持续",
+    "Come viene calcolato il compenso?": "酬金是如何计算的?",
+    "Il sito resta di nostra proprietà?": "网站的所有权仍归我们所有吗?",
+    "In quali paesi potete aiutarci?": "你们可以在哪些国家为我们提供支持?",
+    "In quanto tempo si vedono i primi risultati?": "多长时间可以看到初步成果?",
+    "Lavorate anche con il nostro team interno?": "你们也会与我们的内部团队协作吗?",
+    "Possiamo certificare più norme insieme?": "我们可以同时认证多项标准吗?",
+    "Quanto tempo serve per certificarsi?": "完成认证需要多长时间?",
+    "Seguite anche aziende piccole?": "你们也服务小型企业吗?",
+    "Siete voi a rilasciare il certificato?": "证书是由你们颁发的吗?",
+    "Vi riconoscete in queste situazioni?": "这些情形,您是否似曾相识?"
   },
   "ar": {
     "ADR": "متوسط السعر اليومي ADR",
@@ -3875,6 +3935,16 @@
     "Valutazione e due diligence commerciale": "التقييم والعناية الواجبة التجارية",
     "Vendite che dipendono da poche persone": "مبيعات تعتمد على عدد قليل من الأشخاص",
     "Vi riconoscete in queste situazioni": "هل تجدون أنفسكم في هذه الحالات؟",
-    "continuo": "مستمر"
+    "continuo": "مستمر",
+    "Come viene calcolato il compenso?": "كيف يتم احتساب الأتعاب؟",
+    "Il sito resta di nostra proprietà?": "هل يبقى الموقع الإلكتروني ملكًا لنا؟",
+    "In quali paesi potete aiutarci?": "في أي الدول يمكنكم مساعدتنا؟",
+    "In quanto tempo si vedono i primi risultati?": "كم من الوقت يلزم لظهور النتائج الأولى؟",
+    "Lavorate anche con il nostro team interno?": "هل تعملون أيضًا مع فريقنا الداخلي؟",
+    "Possiamo certificare più norme insieme?": "هل يمكننا الحصول على شهادات مطابقة لعدة معايير في آنٍ واحد؟",
+    "Quanto tempo serve per certificarsi?": "كم يستغرق الحصول على الشهادة؟",
+    "Seguite anche aziende piccole?": "هل تدعمون الشركات الصغيرة أيضًا؟",
+    "Siete voi a rilasciare il certificato?": "هل أنتم الجهة التي تُصدر الشهادة؟",
+    "Vi riconoscete in queste situazioni?": "هل تجدون أنفسكم في هذه الحالات؟"
   }
 }

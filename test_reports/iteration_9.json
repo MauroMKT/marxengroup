@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only test of the new legal pages, the longer service sections, the redesigned Cases/Blog grids and responsive behaviour, run with Playwright at 1920/768/390 in en/fr/de/zh/ar, plus a static check that the overlay covers every Italian string. Everything requested passed: Cases 13 cards, 3/2/1 columns, every row has equal heights and the same image ratio, chip counts 13/5/5/3 filter correctly. Blog has a full-width featured card, the 14-card grid is 3/2/1 with equal heights, filters show 15/5/10, and clicking a card opens the detail page with content. All 3 service pages have audience + 3 pains, 'Cosa include' with 3 items per sub-service (8/8/9), method steps 01-04, an FAQ that opens and closes, the CTA goes to /contact?interest=<slug>, related cases use card-uniform, and QHSE has iso-quiz-cta. On the legal pages the footer links, TOC anchors, sticky TOC on desktop / stacked on mobile, the updated date and legal-other-* links all work. Translations: no Italian prose in en/fr/de/zh/ar, and ar is dir=rtl. No horizontal page overflow on any page tested at 390/768, and the mobile menu works. One real bug found: the header 'Start the conversation' CTA shows on mobile and tablet and covers the logo.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "Header (all pages, <1024px)", "issue": "The header contact CTA has className 'hidden lg:inline-flex btn-primary', but the .btn-primary rule in index.css (line ~212) is not inside an @layer, so its 'display:inline-flex' overrides Tailwind's 'hidden'. On 390 and 768 a big white 'START THE CONVERSATION' button shows next to the hamburger, covers/crops the MARXEN logo and repeats the CTA already in the mobile menu. This has been there for several commits, but it hurts the mobile/tablet UX the user asked for.", "selector": "[data-testid=header-contact-cta]", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "CaseCard KPI in ar (RTL)", "issues": ["KPI values like '+118%' and '+3.4x' show as '118%+' and '3.4x+' because of bidi reordering. Add dir='ltr' or unicode-bidi:isolate to the KPI value span."]},
+      {"screen": "Legal pages fr/de/es/pt/ru/zh/ar", "issues": ["The bracketed placeholders show in Italian ([Ragione sociale], [Partita IVA], [Email privacy]) while en shows English ones. This is allowed per the brief; it just needs replacing once the company data arrives."]},
+      {"screen": "Service audience block (en)", "issues": ["The pains kicker reads 'Do these situations sound familiar' with no question mark (ar has one)."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/check_overlay.js"],
+  "action_items": [
+    "HIGH: Fix the header CTA showing below lg: wrap the Link in <div className='hidden lg:block'> or move .btn-primary/.btn-secondary into @layer components so the Tailwind display utilities win.",
+    "Minor: isolate the LTR direction of KPI numbers in CaseCard (and the case detail KPIs) for RTL.",
+    "Minor: add '?' to the en pains_title."
+  ],
+  "critical_code_review_comments": [
+    "index.css: the component classes (.btn-primary, .btn-secondary, .chip, .card-uniform…) are defined outside @layer components, so they beat Tailwind utilities with the same property (display, padding). That is the root cause of the header bug and can cause more surprises later.",
+    "legal.js and serviceDetails.js keep only it/en inline and rely on i18n_overlay.json keyed by the Italian source string. 178/178 strings are covered now, but any small change to an Italian string silently falls back to English. A build-time check like /app/tests/check_overlay.js would catch this."
+  ],
+  "updated_files": ["/app/tests/check_overlay.js (new; static translation-coverage check, run with: node /app/tests/check_overlay.js)"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "97% (all requested features pass; 1 header bug, which was already there before this work)"},
+  "seed_data_creation": "None. No forms submitted.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Iteration 9 verified the Cases/Blog uniform grids, the extra service sections, the legal pages and their i18n, plus responsiveness. The contact page honeypot input sits at left:-9999px on purpose, so ignore it in overflow checks. Re-check that header-contact-cta is hidden at 390/768 once it is fixed."
+}

@@ -205,21 +205,21 @@ export const METHOD = [
 export const FAQ = {
   'marketing-digital': [
     {
-      q: { it: 'In quanto tempo si vedono i primi risultati', en: 'How soon will we see the first results' },
+      q: { it: 'In quanto tempo si vedono i primi risultati?', en: 'How soon will we see the first results?' },
       a: {
         it: 'Le campagne a pagamento danno segnali già dalle prime settimane; marca, SEO e contenuti costruiscono valore in 3-6 mesi.',
         en: 'Paid campaigns show signals within the first weeks; brand, SEO and content build value over 3-6 months.',
       },
     },
     {
-      q: { it: 'Lavorate anche con il nostro team interno', en: 'Do you work with our in-house team' },
+      q: { it: 'Lavorate anche con il nostro team interno?', en: 'Do you work with our in-house team?' },
       a: {
         it: 'Sì. Possiamo guidare l\'intero marketing oppure affiancare il vostro team su strategia, strumenti e produzione.',
         en: 'Yes. We can run your entire marketing or support your team on strategy, tools and production.',
       },
     },
     {
-      q: { it: 'Il sito resta di nostra proprietà', en: 'Do we own the website' },
+      q: { it: 'Il sito resta di nostra proprietà?', en: 'Do we own the website?' },
       a: {
         it: 'Sempre. Codice, contenuti, account pubblicitari e dati restano dell\'azienda cliente.',
         en: 'Always. Code, content, ad accounts and data remain the property of the client company.',
@@ -228,21 +228,21 @@ export const FAQ = {
   ],
   'business-development': [
     {
-      q: { it: 'Seguite anche aziende piccole', en: 'Do you also work with small companies' },
+      q: { it: 'Seguite anche aziende piccole?', en: 'Do you also work with small companies?' },
       a: {
         it: 'Sì. Adattiamo il progetto alla dimensione: dalle PMI che fanno il primo passo all\'estero ai gruppi strutturati.',
         en: 'Yes. We scale the project to your size: from SMEs taking their first step abroad to established groups.',
       },
     },
     {
-      q: { it: 'In quali paesi potete aiutarci', en: 'In which countries can you help us' },
+      q: { it: 'In quali paesi potete aiutarci?', en: 'In which countries can you help us?' },
       a: {
         it: 'Operiamo direttamente in Italia, Spagna, Germania, Stati Uniti, Argentina, Perù e Georgia, con partner in altri mercati.',
         en: 'We operate directly in Italy, Spain, Germany, the United States, Argentina, Peru and Georgia, with partners in other markets.',
       },
     },
     {
-      q: { it: 'Come viene calcolato il compenso', en: 'How are your fees structured' },
+      q: { it: 'Come viene calcolato il compenso?', en: 'How are your fees structured?' },
       a: {
         it: 'Con un compenso fisso per fasi, a cui si può aggiungere una parte legata ai risultati raggiunti.',
         en: 'With a fixed fee per phase, optionally combined with a success-based component.',
@@ -251,21 +251,21 @@ export const FAQ = {
   ],
   'sistemi-integrati-gestione': [
     {
-      q: { it: 'Quanto tempo serve per certificarsi', en: 'How long does certification take' },
+      q: { it: 'Quanto tempo serve per certificarsi?', en: 'How long does certification take?' },
       a: {
         it: 'In media 6-10 mesi, in base alla dimensione dell\'azienda e a quanto è già strutturata.',
         en: 'On average 6-10 months, depending on company size and how structured it already is.',
       },
     },
     {
-      q: { it: 'Siete voi a rilasciare il certificato', en: 'Do you issue the certificate' },
+      q: { it: 'Siete voi a rilasciare il certificato?', en: 'Do you issue the certificate?' },
       a: {
         it: 'No. Il certificato è rilasciato da un ente accreditato indipendente; noi vi prepariamo e vi accompagniamo fino all\'esito positivo.',
         en: 'No. The certificate is issued by an independent accredited body; we prepare you and support you through to a successful outcome.',
       },
     },
     {
-      q: { it: 'Possiamo certificare più norme insieme', en: 'Can we certify several standards together' },
+      q: { it: 'Possiamo certificare più norme insieme?', en: 'Can we certify several standards together?' },
       a: {
         it: 'Sì, con un sistema integrato: un\'unica documentazione e audit combinati che riducono tempi e costi.',
         en: 'Yes, with an integrated system: a single set of documents and combined audits that reduce time and cost.',
@@ -276,7 +276,7 @@ export const FAQ = {
 
 export const SERVICE_TEXT = {
   audience_title: { it: 'A chi si rivolge', en: 'Who it is for' },
-  pains_title: { it: 'Vi riconoscete in queste situazioni', en: 'Do these situations sound familiar' },
+  pains_title: { it: 'Vi riconoscete in queste situazioni?', en: 'Do these situations sound familiar?' },
   includes: { it: 'Cosa include', en: 'What is included' },
   method_eyebrow: { it: 'Il nostro metodo', en: 'Our method' },
   method_title: { it: 'Quattro fasi, un solo interlocutore', en: 'Four phases, one single partner' },
