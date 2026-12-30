@@ -47,7 +47,7 @@ export const BookingWidget = ({ interest }) => {
 
   if (status === 'success') {
     return (
-      <div className="border border-white/15 bg-navy-900 p-8 sm:p-12" data-testid="booking-success">
+      <div className="rounded-2xl border border-white/15 bg-navy-900 p-8 sm:p-12" data-testid="booking-success">
         <CheckCircle2 className="w-10 h-10 text-chrome-200" strokeWidth={1.4} />
         <h3 className="font-display text-3xl text-white mt-6">{L(BOOKING_TEXT.done_title)}</h3>
         <p className="mt-3 text-white text-lg" data-testid="booking-success-when">{whenLabel(booked.start)}</p>
@@ -58,7 +58,7 @@ export const BookingWidget = ({ interest }) => {
 
   const label = 'block text-chrome-200 text-xs uppercase tracking-[0.2em] mb-2';
   return (
-    <div className="border border-white/15 bg-navy-900 p-6 sm:p-10" data-testid="booking-widget">
+    <div className="rounded-2xl border border-white/15 bg-navy-900 p-6 sm:p-10" data-testid="booking-widget">
       {!slot ? (
         <>
           <DayPicker value={day} onChange={(d) => { setDay(d); setStatus('idle'); }} />
@@ -67,7 +67,7 @@ export const BookingWidget = ({ interest }) => {
         </>
       ) : (
         <form onSubmit={onSubmit} className="space-y-5" data-testid="booking-form">
-          <div className="flex flex-wrap items-center justify-between gap-3 border border-white/15 bg-white/[0.04] p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/15 bg-white/[0.04] p-4">
             <span className="flex items-center gap-3 text-white" data-testid="booking-selected">
               <CalendarCheck className="w-5 h-5 text-chrome-200" /> {whenLabel(slot)}
             </span>

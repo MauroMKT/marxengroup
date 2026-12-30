@@ -751,3 +751,6 @@ h3.font-display {
 @keyframes hero-drift { from { transform: scale(1.06); } to { transform: scale(1); } }
 .hero-drift { animation: hero-drift 9s ease-out both; }
 @media (prefers-reduced-motion: reduce) { .hero-drift { animation: none; } }
+.btn-primary, .btn-secondary { border-radius: 9999px; font-size: 0.78rem; letter-spacing: 0.14em; }
+.input-marxen { border-radius: 12px; }
+:lang(ar) .btn-primary, :lang(ar) .btn-secondary, :lang(zh) .btn-primary, :lang(zh) .btn-secondary { letter-spacing: 0; }

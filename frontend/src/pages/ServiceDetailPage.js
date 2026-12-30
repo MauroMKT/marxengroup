@@ -23,7 +23,7 @@ export default function ServiceDetailPage() {
   const cases = getCasesByMacro(slug).slice(0, 3);
 
   return (
-    <main className="pt-32 pb-24" data-testid={`service-detail-${slug}`}>
+    <main className="bg-navy-950 pt-40 pb-24 overflow-x-hidden" data-testid={`service-detail-${slug}`}>
       <SEOHead
         title={`${localized(macro.name, locale)}${t.meta.suffix}`}
         description={localized(macro.short, locale)}
@@ -53,20 +53,20 @@ export default function ServiceDetailPage() {
             className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.28em] hover:text-white"
             data-testid="service-detail-back"
           >
-            <ArrowLeft className="w-4 h-4" />
+            <ArrowLeft className="w-4 h-4 rtl:rotate-180" />
             {t.cta.back}
           </Link>
 
-          <div className="grid lg:grid-cols-12 gap-12 mt-12 items-end">
-            <div className="lg:col-span-7">
+          <div className="mt-12">
+            <div className="max-w-4xl">
               <Reveal>
                 <div className="flex items-center gap-4 mb-6">
-                  <Icon className="w-8 h-8 text-chrome-200" strokeWidth={1.4} />
+                  <span className="w-11 h-11 rounded-full border border-white/25 flex items-center justify-center"><Icon className="w-5 h-5 text-chrome-100" strokeWidth={1.4} /></span>
                   <span className="eyebrow">{t.nav.services}</span>
                 </div>
               </Reveal>
               <Reveal delay={120}>
-                <h1 className="font-display text-4xl md:text-5xl lg:text-7xl text-white leading-[1.02]">
+                <h1 className="font-display text-4xl sm:text-5xl lg:text-6xl text-white leading-[1.05] tracking-tight break-words">
                   {localized(macro.name, locale)}
                 </h1>
               </Reveal>
@@ -77,12 +77,6 @@ export default function ServiceDetailPage() {
               </Reveal>
             </div>
 
-            <Reveal delay={200} className="lg:col-span-5">
-              <div className="relative aspect-[5/4] overflow-hidden border border-white/10">
-                <img src={macro.image} alt="" className="w-full h-full object-cover" />
-                <div className="absolute inset-0 bg-gradient-to-t from-navy-900/60 to-transparent" />
-              </div>
-            </Reveal>
           </div>
         </div>
       </section>
@@ -116,14 +110,14 @@ export default function ServiceDetailPage() {
                 <Reveal key={s.slug} delay={i * 80}>
                   <Link
                     to={`/services/${macro.slug}/${s.slug}`}
-                    className="group corner-chrome card-lift h-full flex flex-col bg-navy-800 border border-white/10 p-6 sm:p-8 lg:p-10 relative"
+                    className="group h-full flex flex-col rounded-2xl bg-navy-950 border border-white/10 p-6 sm:p-8 lg:p-10 relative transition-colors duration-300 hover:border-chrome-200/50 hover:bg-navy-900"
                     data-testid={`service-item-${s.slug}`}
                   >
                     <div className="flex items-start justify-between mb-7">
-                      <div className="w-14 h-14 border border-chrome-200/40 flex items-center justify-center">
-                        <SvcIcon className="w-7 h-7 text-chrome-100" strokeWidth={1.4} />
+                      <div className="w-12 h-12 rounded-full border border-chrome-200/40 flex items-center justify-center">
+                        <SvcIcon className="w-5 h-5 text-chrome-100" strokeWidth={1.4} />
                       </div>
-                      <span className="font-display italic text-3xl text-chrome-200/60">
+                      <span className="text-chrome-400 text-sm font-semibold tracking-[0.2em]" dir="ltr">
                         {String(i + 1).padStart(2, '0')}
                       </span>
                     </div>
@@ -181,7 +175,7 @@ export default function ServiceDetailPage() {
 
             <div className="grid md:grid-cols-2 gap-6">
               <Reveal>
-                <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
+                <div className="rounded-2xl bg-navy-900 border border-white/10 p-8 lg:p-10 h-full">
                   <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
                     {localized({ it: 'Piattaforme CMS', en: 'CMS Platforms' }, locale)}
                   </span>
@@ -199,7 +193,7 @@ export default function ServiceDetailPage() {
                       (tech) => (
                         <span
                           key={tech}
-                          className="text-[0.72rem] tracking-[0.18em] uppercase text-chrome-100 border border-chrome-200/30 px-3 py-1.5 font-semibold"
+                          className="text-[0.72rem] tracking-[0.14em] uppercase text-chrome-100 border border-chrome-200/30 rounded-full px-3 py-1.5 font-semibold"
                         >
                           {tech}
                         </span>
@@ -210,7 +204,7 @@ export default function ServiceDetailPage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
+                <div className="rounded-2xl bg-navy-900 border border-white/10 p-8 lg:p-10 h-full">
                   <span className="text-chrome-200 text-[0.7rem] uppercase tracking-[0.32em] font-semibold">
                     {localized({ it: 'Codice proprietario', en: 'Proprietary code' }, locale)}
                   </span>
@@ -238,7 +232,7 @@ export default function ServiceDetailPage() {
                     ].map((tech) => (
                       <span
                         key={tech}
-                        className="text-[0.72rem] tracking-[0.18em] uppercase text-chrome-100 border border-chrome-200/30 px-3 py-1.5 font-semibold"
+                        className="text-[0.72rem] tracking-[0.14em] uppercase text-chrome-100 border border-chrome-200/30 rounded-full px-3 py-1.5 font-semibold"
                       >
                         {tech}
                       </span>
@@ -254,7 +248,7 @@ export default function ServiceDetailPage() {
       {macro.slug === 'sistemi-integrati-gestione' && (
         <section className="container-prose mt-28 lg:mt-36" data-testid="iso-quiz-cta">
           <Reveal>
-            <div className="border border-white/15 bg-navy-900 p-10 md:p-14 grid md:grid-cols-12 gap-8 items-end">
+            <div className="rounded-2xl border border-white/15 bg-navy-900 p-8 sm:p-10 md:p-14 grid md:grid-cols-12 gap-8 items-end">
               <div className="md:col-span-8">
                 <span className="eyebrow">{localized(QUIZ_TEXT.eyebrow, locale)}</span>
                 <h2 className="font-display text-3xl md:text-5xl text-white mt-6 leading-tight">
@@ -301,7 +295,7 @@ export default function ServiceDetailPage() {
 
             <Reveal>
               <div className="mt-12 text-center">
-                <Link to="/case-studies" className="btn-secondary inline-flex" data-testid="all-cases-cta">
+                <Link to="/case-studies" className="pill-ghost" data-testid="all-cases-cta">
                   {t.cta.cases} <ArrowRight className="w-4 h-4" />
                 </Link>
               </div>

@@ -34,7 +34,7 @@ export const AudienceBlock = ({ macroSlug }) => {
   if (!d) return null;
   return (
     <section className="container-prose mt-20 lg:mt-28" data-testid="service-audience">
-      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 bg-navy-900 border border-white/10 border-s-2 border-s-chrome-200 p-6 sm:p-10 lg:p-14">
+      <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 rounded-2xl bg-navy-900 border border-white/10 p-6 sm:p-10 lg:p-14">
         <Reveal className="lg:col-span-7">
           <span className="eyebrow">{L(SERVICE_TEXT.audience_title, locale)}</span>
           <p className="mt-6 font-display text-2xl sm:text-3xl text-white leading-snug">{L(d.audience, locale)}</p>
@@ -43,7 +43,7 @@ export const AudienceBlock = ({ macroSlug }) => {
           <p className="card-kicker">{L(SERVICE_TEXT.pains_title, locale)}</p>
           <ul className="mt-5 space-y-3">
             {d.pains.map((p, i) => (
-              <li key={i} className="flex gap-3 items-start bg-white/[0.04] border border-white/10 p-4 text-chrome-100 text-sm sm:text-base">
+              <li key={i} className="flex gap-3 items-start rounded-xl bg-white/[0.04] border border-white/10 p-4 text-chrome-100 text-sm sm:text-base">
                 <AlertCircle className="w-5 h-5 flex-shrink-0 text-chrome-200" /> {L(p, locale)}
               </li>
             ))}
@@ -66,7 +66,7 @@ export const MethodSteps = () => {
       </Reveal>
       <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {METHOD.map((s, i) => (
-          <Reveal key={i} delay={i * 90} as="li" className="relative bg-navy-900 border border-white/10 p-6 sm:p-7 h-full">
+          <Reveal key={i} delay={i * 90} as="li" className="relative rounded-2xl bg-navy-900 border border-white/10 p-6 sm:p-7 h-full">
             <div className="flex items-baseline justify-between">
               <span className="font-display text-5xl text-chrome leading-none">0{i + 1}</span>
               <span className="text-xs text-chrome-300">{L(s.time, locale)}</span>
@@ -109,7 +109,7 @@ export const ServiceCta = ({ macroSlug }) => {
   const { t, locale } = useI18n();
   return (
     <section className="container-prose mt-20 lg:mt-28">
-      <div className="relative overflow-hidden border border-white/15 bg-navy-900 p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-8 items-end">
+      <div className="relative overflow-hidden rounded-2xl border border-white/15 bg-navy-900 p-8 sm:p-12 lg:p-16 grid lg:grid-cols-12 gap-8 items-end">
         <div className="absolute inset-0 grain pointer-events-none" />
         <div className="lg:col-span-8 relative">
           <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white leading-tight">{L(SERVICE_TEXT.cta_title, locale)}</h2>

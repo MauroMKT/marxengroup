@@ -28,7 +28,7 @@ export const DayPicker = ({ value, onChange }) => {
                 type="button"
                 onClick={() => onChange(id)}
                 data-testid={`booking-day-${id}`}
-                className={`w-[4.6rem] py-3 flex flex-col items-center border transition-colors duration-200 ${on ? 'bg-white text-navy-800 border-white' : 'bg-white/[0.04] text-white border-white/15 hover:border-white/40'}`}
+                className={`w-[4.6rem] py-3 rounded-xl flex flex-col items-center border transition-colors duration-200 ${on ? 'bg-white text-navy-800 border-white' : 'bg-white/[0.04] text-white border-white/15 hover:border-white/40'}`}
               >
                 <span className="text-[0.68rem] uppercase opacity-70">{fmt(id, { weekday: 'short' })}</span>
                 <span className="font-display text-2xl leading-tight">{Number(id.slice(8))}</span>
@@ -70,7 +70,7 @@ export const SlotPicker = ({ day, onPick }) => {
               type="button"
               onClick={() => onPick(s)}
               data-testid={`booking-slot-${s}`}
-              className="py-3 text-sm font-semibold text-white bg-white/[0.04] border border-white/15 hover:bg-white hover:text-navy-800 transition-colors duration-200"
+              className="py-3 rounded-full text-sm font-semibold text-white bg-white/[0.04] border border-white/15 hover:bg-white hover:text-navy-800 transition-colors duration-200"
             >
               {new Date(s).toLocaleTimeString(BCP47[locale] || 'en-US', { hour: '2-digit', minute: '2-digit' })}
             </button>

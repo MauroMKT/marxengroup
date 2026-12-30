@@ -186,12 +186,17 @@ async def _notify_owner(lead: dict):
     if not owner:
         logger.warning("OWNER_NOTIFY_EMAIL not set, skipping lead notification")
         return
-    prefix = "Questionario ISO" if lead.get("quiz") else "Nuovo contatto"
+    priority = lead.get("interest") == "real-estate-marketing"
+    if priority:
+        subject = f"PRIORITÀ · Marketing immobiliare: {lead['name']} — Marxen Group"
+    else:
+        prefix = "Questionario ISO" if lead.get("quiz") else "Nuovo contatto"
+        subject = f"{prefix}: {lead['name']} — Marxen Group"
     try:
         await send_email(
             to=[owner],
-            subject=f"{prefix}: {lead['name']} — Marxen Group",
-            html=lead_notification_html(lead),
+            subject=subject,
+            html=lead_notification_html(lead, priority=priority),
             idempotency_key=f"lead-{lead['id']}",
         )
         logger.info("Lead notification sent for %s", lead["id"])

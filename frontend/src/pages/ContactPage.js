@@ -62,7 +62,7 @@ export default function ContactPage() {
   }
 
   return (
-    <main className="pt-32 pb-24" data-testid="contact-page">
+    <main className="bg-navy-950 pt-40 pb-24 overflow-x-hidden" data-testid="contact-page">
       <SEOHead
         title={`${t.contact.title_a} ${t.contact.title_b}${t.meta.suffix}`}
         description={t.contact.subtitle}
@@ -77,14 +77,14 @@ export default function ContactPage() {
           <span className="eyebrow">{t.contact.eyebrow}</span>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="font-display text-5xl md:text-6xl lg:text-7xl text-white mt-8 leading-[1.02] max-w-4xl">
+          <h1 data-testid="contact-title" className="font-display text-4xl sm:text-5xl lg:text-6xl text-white mt-6 leading-[1.05] tracking-tight max-w-4xl break-words">
             {t.contact.title_a}
             <br />
             <span className="text-chrome italic">{t.contact.title_b}</span>
           </h1>
         </Reveal>
         <Reveal delay={200}>
-          <p className="mt-8 max-w-2xl text-chrome-100 text-lg md:text-xl leading-relaxed">
+          <p className="mt-7 max-w-2xl text-chrome-100 text-base sm:text-lg leading-relaxed">
             {t.contact.subtitle}
           </p>
         </Reveal>
@@ -94,7 +94,7 @@ export default function ContactPage() {
         <Reveal className="lg:col-span-7">
           {status === 'success' ? (
             <div
-              className="bg-navy-800 border border-white/15 p-10 md:p-14"
+              className="rounded-2xl bg-navy-900 border border-white/15 p-10 md:p-14"
               data-testid="contact-success"
             >
               <CheckCircle2 className="w-10 h-10 text-chrome-200" strokeWidth={1.4} />
@@ -116,7 +116,7 @@ export default function ContactPage() {
           ) : (
             <form
               onSubmit={onSubmit}
-              className="bg-navy-800 border border-white/10 p-8 md:p-12 space-y-6"
+              className="rounded-2xl bg-navy-900 border border-white/10 p-6 sm:p-8 md:p-12 space-y-6"
               data-testid="contact-form"
             >
               {/* Honeypot — invisible to humans, irresistible for bots.
@@ -237,7 +237,7 @@ export default function ContactPage() {
 
               {status === 'error' && (
                 <div
-                  className="flex items-start gap-3 p-4 border border-red-300/40 bg-red-300/5 text-red-100"
+                  className="flex items-start gap-3 p-4 rounded-xl border border-red-300/40 bg-red-300/5 text-red-100"
                   data-testid="contact-error"
                 >
                   <AlertTriangle className="w-5 h-5 flex-shrink-0 mt-0.5" />
@@ -307,7 +307,7 @@ export default function ContactPage() {
             </p>
           </div>
 
-          <div className="bg-navy-800 border border-white/10 p-7">
+          <div className="rounded-2xl bg-navy-900 border border-white/10 p-7">
             <p className="text-chrome-200 text-xs uppercase tracking-[0.28em] mb-3">
               {localized({ it: 'Tempo di risposta', en: 'Response time' }, locale)}
             </p>

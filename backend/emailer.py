@@ -52,7 +52,7 @@ def _row(label: str, value) -> str:
             f'<td style="padding:8px 0;color:#0a1f44;font-size:15px">{v}</td></tr>')
 
 
-def lead_notification_html(lead: dict) -> str:
+def lead_notification_html(lead: dict, priority: bool = False) -> str:
     quiz = lead.get("quiz") or {}
     quiz_rows = ""
     if quiz:
@@ -60,13 +60,18 @@ def lead_notification_html(lead: dict) -> str:
                      + _row("Punteggio", f'{quiz.get("score")}% · {quiz.get("level", "")}'))
     message = escape(lead.get("message") or "").replace("\n", "<br>")
     email = escape(lead["email"])
+    head_bg = "#9a1b1b" if priority else "#0a1f44"
+    head = "MARXEN GROUP · PRIORITÀ" if priority else "MARXEN GROUP"
+    kicker = "Richiesta prioritaria · Marketing immobiliare (pagina riservata)" if priority else "Nuovo contatto dal sito"
+    reply_btn = (f'<a href="mailto:{email}" style="display:inline-block;margin-top:24px;background:#9a1b1b;color:#ffffff;'
+                 'padding:12px 22px;text-decoration:none;font-size:14px;font-weight:bold">Rispondi subito</a>') if priority else ""
     return (
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f3f4f6;padding:24px 0">'
         '<tr><td align="center"><table role="presentation" width="600" cellpadding="0" cellspacing="0" '
         'style="background:#ffffff;font-family:Arial,sans-serif">'
-        '<tr><td style="background:#0a1f44;padding:24px 32px;color:#ffffff;font-size:13px;letter-spacing:4px">MARXEN GROUP</td></tr>'
+        f'<tr><td style="background:{head_bg};padding:24px 32px;color:#ffffff;font-size:13px;letter-spacing:4px">{head}</td></tr>'
         '<tr><td style="padding:32px">'
-        '<p style="margin:0 0 4px;color:#7a8597;font-size:12px;letter-spacing:2px;text-transform:uppercase">Nuovo contatto dal sito</p>'
+        f'<p style="margin:0 0 4px;color:#7a8597;font-size:12px;letter-spacing:2px;text-transform:uppercase">{kicker}</p>'
         f'<h1 style="margin:0 0 24px;color:#0a1f44;font-size:24px">{escape(lead["name"])}</h1>'
         '<table role="presentation" width="100%" cellpadding="0" cellspacing="0">'
         + _row("Email", None).replace("—", f'<a href="mailto:{email}" style="color:#0a1f44">{email}</a>')
@@ -77,6 +82,7 @@ def lead_notification_html(lead: dict) -> str:
         + quiz_rows
         + '</table>'
         f'<div style="margin-top:24px;padding:20px;background:#f3f4f6;color:#0a1f44;font-size:15px;line-height:1.6">{message}</div>'
+        + reply_btn +
         '</td></tr>'
         '<tr><td style="padding:16px 32px;color:#7a8597;font-size:12px;border-top:1px solid #e5e7eb">'
         'Notifica automatica inviata da Marxen Group per ogni richiesta ricevuta dal modulo del sito.'
