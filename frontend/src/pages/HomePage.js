@@ -18,7 +18,7 @@ const FINAL_IMG = 'https://images.unsplash.com/photo-1480843669328-3f7e37d196ae?
 
 const U = (id) => `https://images.unsplash.com/photo-${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920`;
 const HERO_SLIDES = [
-  { city: 'München', img: 'https://images.pexels.com/photos/30766961/pexels-photo-30766961.jpeg?auto=compress&cs=tinysrgb&w=1920' },
+  { city: 'München', img: U('1595867818082-083862f3d630') },
   { city: 'Luxembourg', img: U('1588336899284-950764f07147') },
   { city: 'Madrid', img: U('1539037116277-4db20889f2d4') },
 ];
