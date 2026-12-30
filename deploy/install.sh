@@ -3,11 +3,13 @@
 set -euo pipefail
 APP=/var/www/marxen
 
-if ! command -v docker >/dev/null; then
-  apt-get update
-  apt-get install -y nginx git certbot python3-certbot-nginx docker.io docker-compose-v2
-  systemctl enable --now docker nginx
+rm -f /etc/apt/sources.list.d/mongodb-org-8.0.list
+apt-get update
+apt-get install -y nginx git curl certbot python3-certbot-nginx
+if ! docker compose version >/dev/null 2>&1; then
+  apt-get install -y docker.io docker-compose-v2 || curl -fsSL https://get.docker.com | sh
 fi
+systemctl enable --now docker nginx
 
 [ -f "$APP/backend/.env" ] || { echo "Manca $APP/backend/.env (copia deploy/backend.env.example e compilalo)"; exit 1; }
 
