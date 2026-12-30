@@ -68,7 +68,7 @@ export default function RealEstateSalesPage() {
       <Packages />
       <Proof />
       <BriefForm />
-      <div className="pb-24"><BookingSection macroSlug="marketing-digital" /></div>
+      <BookingSection macroSlug="marketing-digital" />
       <Faq />
     </main>
   );

@@ -70,7 +70,7 @@ export const HomeNumbers = () => {
     <section className="bg-navy-950 border-y border-white/10" data-testid="home-numbers">
       <div className="container-prose grid grid-cols-2 lg:grid-cols-4">
         {items.map((m, i) => (
-          <div key={i} className={`py-8 sm:py-10 px-2 sm:px-6 ${i % 2 ? 'border-s border-white/10' : ''} ${i > 1 ? 'border-t lg:border-t-0 border-white/10' : ''} ${i === 2 ? 'lg:border-s' : ''}`} data-testid={`home-number-${i}`}>
+          <div key={i} className={`py-8 sm:py-10 ${i % 2 ? 'border-s border-white/10 ps-4 sm:ps-6' : 'pe-4'} ${i === 2 ? 'lg:ps-6' : ''} ${i > 1 ? 'border-t lg:border-t-0 border-white/10' : ''} ${i === 2 ? 'lg:border-s' : ''}`} data-testid={`home-number-${i}`}>
             <span className="font-display text-4xl sm:text-5xl text-white" dir="ltr">{m.v}</span>
             <span className="block mt-2 text-[0.68rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{m.l}</span>
           </div>

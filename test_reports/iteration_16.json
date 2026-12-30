@@ -1,0 +1,32 @@
+{
+  "summary": "Frontend-only test of the new Starlink-style Home, the public real-estate sub-service, the hidden sales page /private/real-estate-marketing, and quick regression checks. Home: only 1 image (the hero). It has 4 numbers, 3 area rows (the 'Nuovo · Marketing immobiliare' badge is on marketing-digital), the RE spotlight (CTA goes to /services/marketing-digital/real-estate-marketing), 8 sectors, 5 cases, the map and 2 final CTAs. No page errors. All 9 locales are translated on Home and the offer page; the only shared strings are proper names (Business Development, Real Estate, Marketing Management & Digital Transformation). ar is dir=rtl and the layout mirrors correctly. No horizontal overflow at 1920/1280/768/390 (it/de/ar). Offer page: all 10 sections are present, robots=noindex,nofollow, and there are 0 links to /private in header/footer and 0 in sitemap.xml. It shows 3 real-estate cases, 3 packages and 4 FAQs. The CTAs scroll to #re-brief and #book-call. Brief form: an empty submit flags name/email/message as invalid and sends no request; a bad email is blocked. One valid submit (QA Test / qa-test@example.com) sent POST /api/leads with interest real-estate-marketing, got 201, and showed offer-success. Sub-service page: title, 4 include items and booking render, and it is listed in /services/marketing-digital (service-item-real-estate-marketing) and /sectors/real-estate (sector-page-service-real-estate-marketing). Regression: /about, /contact, /case-studies, /blog and /sectors render fine. I found and fixed 1 bug on the sub-service page: it showed a web-analytics dashboard hero and non-real-estate cases.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SubServicePage (real-estate-marketing)", "issue": "FIXED by tester: hero/OG image used macro.image (web-performance analytics dashboard) and related cases were helios-retail/andes-ecom/lattanzio (not real estate). Now uses RE_IMG and real-estate sector cases (residenze-batumi, fondo-madrid, sviluppatore-iso-milano).", "selector": "[data-testid^=subservice-case-]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Sub-service pages (/services/*/*)", "issues": ["Still use the old style: uppercase sans H1, square CTA and the old hero-shade. This doesn't match the new elegant Playfair + pill style on Home and the offer page, and the user lands here straight from the Home spotlight CTA. There is also a large empty band under the hero before the includes section."]},
+      {"screen": "Home numbers bar", "issues": ["Numbers sit 20px (desktop) / 8px (mobile) to the right of the container edge (px-6 / px-2 on the first cell), so they don't line up with the section headings below. Consider ps-0 on the first column."]},
+      {"screen": "Home world map", "issues": ["The caption 'OPERATIVITÀ DISTRIBUITA' under the map repeats the section eyebrow. It is redundant."]},
+      {"screen": "Offer page booking section", "issues": ["About 150-200px of empty space under the date strip before the FAQ (pb-24 wrapper plus section padding) while no day is selected."]}
+    ]
+  },
+  "test_report_links": ["/app/tests/check_overlay.mjs"],
+  "action_items": [
+    "Restyle SubServicePage (at least real-estate-marketing) to match the new design: Playfair title, pill CTAs and hero-drift, and remove the empty gap under the hero",
+    "Optional polish: align the Home numbers bar with the container, remove the duplicate map caption, and reduce the empty space under the offer page booking strip",
+    "Minor code: in BriefForm the initial `type` uses the locale at mount, so switching language afterwards leaves the select value in the old language until the user picks again"
+  ],
+  "critical_code_review_comments": [
+    "SubServicePage reused macro.image/getCasesByMacro for every sub-service. Vertical sub-services need their own media/cases (patched for RE).",
+    "BriefForm `empty` captures L(T.types[0]) at first render. After a locale change, setF(empty) resets to a stale label. Store the type index instead of the label."
+  ],
+  "updated_files": ["/app/frontend/src/pages/SubServicePage.js", "/app/tests/check_overlay.mjs"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "97%"},
+  "seed_data_creation": "Created 1 lead via the offer form: name 'QA Test', email qa-test@example.com, interest real-estate-marketing (POST /api/leads returned 201). It was not deleted because there is no delete endpoint in scope; the main agent can remove it by email.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use wait_until=domcontentloaded (networkidle never settles). Accept the cookie banner ('ACCETTA TUTTI'/'Accept all'). Translations come from data/i18n_overlay.json keyed by the IT string; run `cd /app/frontend/src/data && node /app/tests/check_overlay.mjs realEstate.js home.js` to check coverage. Hidden page: /private/real-estate-marketing."
+}

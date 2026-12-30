@@ -85,7 +85,7 @@ function casesByCountry(iso2) {
 }
 
 export default function WorldMap() {
-  const { locale } = useI18n();
+  const { t, locale } = useI18n();
   const [activeIso, setActiveIso] = React.useState(null);
 
   const headline = HEADLINE[locale] || HEADLINE.en;
@@ -284,7 +284,7 @@ export default function WorldMap() {
             data-testid="world-map-cta"
           >
             <span className="w-8 h-px bg-chrome/60" />
-            <span>{KICKER[locale] || KICKER.en}</span>
+            <span>{t.cta.cases}</span>
           </Link>
         </div>
       </div>

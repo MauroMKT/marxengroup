@@ -110,3 +110,10 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Pipeline traduzioni ora include anche pages/*.js con stringhe {it,en}
 - Tester iteration_15: corretti casi in evidenza mancanti in Home, testo metodo non tradotto, overflow titoli About (768) e Case detail (390 de/ru)
 - Componenti Starlink (Scene, PageHero, stili sl-*) restano nel codice ma non sono usati in Home/About/Contact/Cases
+
+## 2026-12-30 — Nuovo stile Starlink elegante + verticale Marketing Immobiliare
+- Home riscritta (components/home/HomeSections.js): una sola immagine hero, barra numeri, aree a righe, spotlight marketing immobiliare, settori, casi a righe, mappa, CTA; pulsanti pill (.pill/.pill-ghost)
+- Nuovo sotto-servizio /services/marketing-digital/real-estate-marketing (collegato al settore Real Estate)
+- Pagina di vendita nascosta /private/real-estate-marketing (noindex, non in sitemap/menu): problemi, metodo, scheda, processo, formule, casi, form brief (lead interest real-estate-marketing), booking, FAQ
+- Testi in data/realEstate.js tradotti in 9 lingue; sitemap 85 route
+- Tester iteration_16: 97%, fix applicati (sub-service in nuovo stile, allineamento numeri, didascalia mappa, spazio booking)
