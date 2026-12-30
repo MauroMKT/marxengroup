@@ -131,7 +131,7 @@ export const ServiceCta = ({ macroSlug }) => {
 export const BookingSection = ({ macroSlug }) => {
   const { locale } = useI18n();
   return (
-    <section id="book-call" className="container-prose mt-20 lg:mt-28 scroll-mt-28 grid lg:grid-cols-12 gap-8 lg:gap-12" data-testid="service-booking">
+    <section id="book-call" className="container-prose mt-20 lg:mt-28 scroll-mt-28 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12" data-testid="service-booking">
       <Reveal className="lg:col-span-4">
         <span className="eyebrow">{L(BOOKING_TEXT.eyebrow, locale)}</span>
         <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white mt-6 leading-tight">{L(BOOKING_TEXT.title, locale)}</h2>

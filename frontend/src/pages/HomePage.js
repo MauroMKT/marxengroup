@@ -13,14 +13,14 @@ import { localized, MACRO_CATEGORIES } from '../data/services';
 import { getCaseBySlug } from '../data/cases';
 import { HOME_TEXT as H } from '../data/home';
 
-const CITY_LIST = ['München', 'Luxembourg', 'Miami', 'New York', 'Roma', 'Madrid', 'Buenos Aires', 'Batumi', 'Lima', 'Milano'];
+const CITY_LIST = ['München', 'Luxembourg', 'Madrid', 'New York', 'Roma', 'Miami', 'Buenos Aires', 'Batumi', 'Lima', 'Milano'];
 const FINAL_IMG = 'https://images.unsplash.com/photo-1480843669328-3f7e37d196ae?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920';
 
 const U = (id) => `https://images.unsplash.com/photo-${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920`;
 const HERO_SLIDES = [
   { city: 'München', img: 'https://images.pexels.com/photos/30766961/pexels-photo-30766961.jpeg?auto=compress&cs=tinysrgb&w=1920' },
   { city: 'Luxembourg', img: U('1588336899284-950764f07147') },
-  { city: 'Miami', img: U('1719422244246-93f887d610fc') },
+  { city: 'Madrid', img: U('1539037116277-4db20889f2d4') },
 ];
 const HERO_IMG = HERO_SLIDES[0].img;
 const SLIDE_MS = 6500;
@@ -28,6 +28,7 @@ const SLIDE_MS = 6500;
 const HeroSlides = () => {
   const [active, setActive] = React.useState(0);
   const [loaded, setLoaded] = React.useState(1);
+  React.useEffect(() => setLoaded((l) => Math.max(l, active + 1)), [active]);
   React.useEffect(() => {
     const warm = setTimeout(() => setLoaded(HERO_SLIDES.length), 1500);
     const id = setInterval(() => setActive((a) => (a + 1) % HERO_SLIDES.length), SLIDE_MS);
@@ -45,10 +46,9 @@ const HeroSlides = () => {
         />
       ))}
       <div className="absolute inset-0 hero-shade" />
-      <div className="absolute z-[3] top-24 lg:top-auto lg:bottom-10 inset-x-6 lg:inset-x-auto lg:end-10 flex items-center gap-4" data-testid="hero-slides-nav">
+      <div className="absolute z-[3] top-24 lg:top-28 end-6 lg:end-10 flex items-center gap-3" data-testid="hero-slides-nav">
         {HERO_SLIDES.map((s, i) => (
-          <button key={s.city} type="button" onClick={() => setActive(i)} className="group flex flex-col items-start gap-2" aria-label={s.city} data-testid={`hero-slide-btn-${i}`}>
-            <span className={`text-[0.65rem] uppercase tracking-[0.2em] transition-colors [text-shadow:0_1px_8px_rgba(0,0,0,0.8)] ${i === active ? 'text-white' : 'text-chrome-300 group-hover:text-chrome-100'}`}>{s.city}</span>
+          <button key={s.city} type="button" onClick={() => setActive(i)} className="group py-3" aria-label={s.city} data-testid={`hero-slide-btn-${i}`}>
             <span className="block w-14 sm:w-20 h-px bg-white/25 overflow-hidden">
               <span key={i === active ? `on-${active}` : 'off'} className={`block h-full bg-white ${i === active ? 'hero-progress' : 'w-0'}`} style={{ animationDuration: `${SLIDE_MS}ms` }} />
             </span>

@@ -500,7 +500,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Real Estate Residenziale', en: 'Residential Real Estate' },
     client: 'Black Sea Residences',
     image:
-      'https://images.unsplash.com/photo-1776173097575-7b9a747b7787?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+      'https://images.unsplash.com/photo-1792316708867-7c556167704d?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
     title: {
       it: 'Lancio internazionale di un complesso residenziale sul Mar Nero',
       en: 'International launch of a residential complex on the Black Sea',

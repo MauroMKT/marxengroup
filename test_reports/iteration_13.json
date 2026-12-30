@@ -1,0 +1,36 @@
+{
+  "summary": "Frontend-only test of Starlink-style Home, sub-service pages, sector pages, 3 new real-estate case studies, SEO and translations (en/de/ar/zh), plus regression. Almost all features work. Found 1 HIGH bug: links to /services#book-call (hero primary CTA, home-final-primary, scene 'Book' secondaries) open /services but never scroll to the booking section (also on direct load). Found and FIXED 1 HIGH layout bug: at 390px every page with BookingSection (/services, /services/:macro, sub-service, sector) was 1290px wide (horizontal overflow; in Arabic RTL the first screen rendered blank). A few minor content and UX issues.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "BookingSection (components/service/ServiceExtras.js)", "issue": "FIXED BY TESTER. Below lg the grid had an implicit auto column, and the booking day strip (w-max) made it 1290px wide. Every page with booking scrolled sideways at 390px, and in Arabic RTL the viewport showed empty space. Added grid-cols-1, and scrollWidth now equals clientWidth at 390 and 768 on /services, /services/marketing-digital, sub-service pages (en/ar/de) and /sectors/real-estate.", "selector": "[data-testid=service-booking]", "priority": "HIGH (fixed)"},
+      {"component": "HeroSlides", "issue": "Slides 1 and 2 only mount after a 1500ms warm-up. Clicking hero-slide-btn-1/2 before then fades slide 0 out while the target slide is not in the DOM, so the hero is dark/empty for about 1.2s. Mount a slide when it becomes active (e.g. loaded = max(loaded, active+1)).", "selector": "[data-testid=hero-slide-btn-2]", "priority": "LOW"},
+      {"component": "Cookie banner vs hero-slides-nav", "issue": "At 1280x800 the cookie banner (bottom-end) covers the city buttons until it is dismissed. elementFromPoint on hero-slide-btn-0/1/2 returns the cookie buttons. At 1920 and on mobile there is no overlap.", "selector": "[data-testid=hero-slides-nav]", "priority": "LOW"}
+    ],
+    "integration_issues": [
+      {"flow": "Home 'Book the free call' -> /services#book-call", "issue": "Navigation works, but the page stays at scrollY 0 (#book-call is 2578px down) after client-side navigation and after a direct load of /services#book-call. RCA: components/ScrollToTop.js always calls scrollTo(0) on pathname change and nothing handles location.hash. Fix: in ScrollToTop, if location.hash is set, wait for the element (rAF/timeout retry) and scrollIntoView it, otherwise scroll to the top.", "affected_selectors": ["[data-testid=hero-primary-cta]", "[data-testid=home-final-primary]", "[data-testid=home-scene-marketing-digital-secondary]", "[data-testid=home-scene-business-development-secondary]"]}
+    ],
+    "design_issues": [
+      {"screen": "/case-studies", "issues": ["Subtitle still says 'Five per area of expertise' / 'Cinque per ogni area di competenza' but the counts are now 6/6/4 (16 total). Update the copy in all 9 locales in i18n/translations.js."]},
+      {"screen": "Batumi case / real-estate sector / home-scene-sectors", "issues": ["The image for residenze-batumi-georgia (also used as the /sectors/real-estate hero and the Home sectors scene) is an aerial view of Miami Beach / Bal Harbour, not Batumi on the Black Sea. Consider a Batumi image."]},
+      {"screen": "/sectors/:slug hero", "issues": ["The sector-book CTA label 'Explore the sector' scrolls to the booking form. The label does not match the action ('Book the free call' would fit)."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Handle location.hash in ScrollToTop so that /services#book-call scrolls to the booking section, both from in-app Links and on direct load",
+    "Update the cases page subtitle 'Five per area' in all locales",
+    "Optional: mount a hero slide on demand when it is clicked before the warm-up ends; use a Batumi image for the Batumi case"
+  ],
+  "critical_code_review_comments": [
+    "ScrollToTop ignores hash anchors, so any cross-page Link to '#id' is broken (root cause of the booking CTA bug).",
+    "Grid sections that contain horizontally scrolling children need grid-cols-1 / min-w-0 below their breakpoint. The same pattern exists elsewhere (lg:grid-cols-12 without a base column template); keep it in mind.",
+    "SubServicePage and SectorDetailPage call hooks before their early returns, so the hook order is correct."
+  ],
+  "updated_files": ["/app/frontend/src/components/service/ServiceExtras.js"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "94%"},
+  "seed_data_creation": "None. No bookings submitted.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified passing: hero 3 slides (München/Luxembourg/Miami) crossfade auto every 6.5s and on click, uppercase title, hero-secondary-cta -> /services; all scenes reveal (opacity 1) with correct primary/secondary hrefs; no overflow on Home at 1920/1280/768/390; on mobile the hero-slides-nav sits at top 96px and does not overlap the CTAs. Sub-service pages (performance-marketing, market-entry, crm-erp-development, iso-9001-qualita, iso-14001-ambiente): title, back, 3 includes, method, 3 cases, booking-widget, service-faq, others, quiz button only on SIG; invalid sub -> macro, invalid macro -> /services; title = sub — macro — Marxen Group; canonical + 9 hreflang + x-default; JSON-LD Organization/Service/BreadcrumbList/FAQPage. Sectors: 7 blocks, real-estate first, links ok; sector pages for all 7 render; real-estate shows the 3 new cases and 4 service links to sub pages; /sectors/unknown -> /sectors. 3 new cases render in en/ar with images; All=16. Sitemap: 693 urls = 77x9, includes performance-marketing and sectors/real-estate. Translations en/de/ar/zh: no Italian prose (only shared English brand terms); AR hero subtitle has no العقار. Regression: header nav, cookie accept/reject, booking day->slot->form (not submitted), /admin -> /sign-in all OK. Note: Playwright locator.click on hero-slide-btn at 1280x800 scrolls the page because the cookie banner covers it; use mouse.click or dismiss the cookie banner first. The browser defaults to EN without ?lang."
+}

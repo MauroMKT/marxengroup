@@ -73,7 +73,7 @@ const it = {
     eyebrow: 'Casi studio',
     title: 'Storie reali, risultati misurabili',
     subtitle:
-      'Selezione di progetti tra USA, Perù, Italia, Spagna, Georgia, Germania e Argentina. Cinque per ogni area di competenza.',
+      'Selezione di progetti tra USA, Perù, Italia, Spagna, Georgia, Germania e Argentina.',
     filter_all: 'Tutti',
     challenge: 'Sfida',
     approach: 'Approccio',
@@ -193,7 +193,7 @@ const en = {
     eyebrow: 'Case Studies',
     title: 'Real stories, measurable outcomes',
     subtitle:
-      'A selection of projects across USA, Peru, Italy, Spain, Georgia, Germany and Argentina. Five per area of expertise.',
+      'A selection of projects across USA, Peru, Italy, Spain, Georgia, Germany and Argentina.',
     filter_all: 'All',
     challenge: 'Challenge',
     approach: 'Approach',

@@ -80,3 +80,11 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Prenotazioni: status active/cancelled, manage_token, link nell'email -> /booking/manage/:token per spostare o annullare (email al titolare)
 - Statistiche integrate (pageviews solo con consenso analytics, rate-limit per sessione) + Google Analytics pronto (env GA_MEASUREMENT_ID vuoto, serve ID G-...)
 - Header riprogettato: più spazio logo-menu, testi leggibili, menu mobile a tutto schermo
+
+## 2026-12 — Home stile Starlink, Real Estate, pagine SEO
+- Home: hero con 3 città che si alternano (München sera, Luxembourg e Madrid al tramonto), poi schermate intere stile Starlink (testo in basso a sinistra, titoli maiuscoli Manrope, 2 pulsanti), mappa, chiusura con prenotazione
+- Settore Real Estate + 3 casi (residenze-batumi-georgia, fondo-residenziale-madrid, sviluppatore-iso-milano); 16 casi totali
+- Nuove pagine SEO: /services/:macro/:sub (25) e /sectors/:slug (7) con Service/Breadcrumb/FAQPage JSON-LD; sitemap 77 route x 9 lingue
+- ScrollToTop gestisce i link #ancora (es. /services#book-call)
+## Backlog
+- Prerender/SSR per indicizzazione più rapida; dati societari reali nelle pagine legali; codice GA4; email reale per gli avvisi

@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, Check } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { localized, getMacroBySlug } from '../data/services';
 import { getCaseBySlug } from '../data/cases';
-import { SECTORS, SECTORS_TEXT } from '../data/extras';
+import { SECTORS, SECTORS_TEXT, BOOKING_TEXT } from '../data/extras';
 import { PAGE_TEXT } from '../data/home';
 import SEOHead from '../components/SEOHead';
 import ScrollReveal from '../components/ScrollReveal';
@@ -41,7 +41,7 @@ export default function SectorDetailPage() {
           </Link>
           <h1 className="scene-title mt-8 max-w-5xl" data-testid="sector-title">{name}</h1>
           <p className="mt-6 max-w-2xl text-chrome-100 text-base sm:text-lg md:text-xl leading-relaxed">{L(s.intro)}</p>
-          <a href="#book-call" className="mt-10 btn-primary" data-testid="sector-book">{L(PAGE_TEXT.explore_sector)} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></a>
+          <a href="#book-call" className="mt-10 btn-primary" data-testid="sector-book">{L(BOOKING_TEXT.cta)} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></a>
         </div>
       </section>
 
