@@ -23,7 +23,7 @@ import SubServicePage from './pages/SubServicePage';
 import RealEstateSalesPage from './pages/RealEstateSalesPage';
 import { CookieConsent } from './components/CookieConsent';
 import { SignIn, SignUp } from '@clerk/react';
-import ClerkAuthProvider from './components/auth/ClerkAuthProvider';
+import ClerkAuthProvider, { ClerkOnly } from './components/auth/ClerkAuthProvider';
 import AdminPage from './pages/AdminPage';
 import ManageBookingPage from './pages/ManageBookingPage';
 import { AnalyticsTracker } from './lib/analytics';
@@ -66,10 +66,10 @@ function AppShell() {
         <Route path="/sectors/:slug" element={<SectorDetailPage />} />
         <Route path="/services/:slug/:sub" element={<SubServicePage />} />
         <Route path="/private/real-estate-marketing" element={<RealEstateSalesPage />} />
-        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/admin" element={<ClerkOnly><AdminPage /></ClerkOnly>} />
         <Route path="/booking/manage/:token" element={<ManageBookingPage />} />
-        <Route path="/sign-in/*" element={<AuthShell><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthShell>} />
-        <Route path="/sign-up/*" element={<AuthShell><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthShell>} />
+        <Route path="/sign-in/*" element={<ClerkOnly><AuthShell><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthShell></ClerkOnly>} />
+        <Route path="/sign-up/*" element={<ClerkOnly><AuthShell><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthShell></ClerkOnly>} />
         <Route path="/privacy" element={<LegalPage />} />
         <Route path="/terms" element={<LegalPage />} />
         <Route path="/cookies" element={<LegalPage />} />
