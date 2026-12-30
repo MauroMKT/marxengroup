@@ -66,3 +66,11 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Casi e Blog: griglia uniforme 3/2/1 colonne, schede ad altezza uguale (CaseCard, BlogCard), articolo in evidenza nel blog, filtri a scorrimento con conteggi (FilterChips)
 - Mobile: spaziatura lettere ridotta, pulsanti più compatti; fix CTA header che copriva il logo (btn in @layer components); KPI dir=ltr in arabo
 - Sitemap 369 URL
+
+## 2026-12 — Banner cookie, Settori, Prenota call
+- Banner consenso (CookieConsent.js + lib/consent.js: getConsent/saveConsent/hasConsent/onConsent per caricare statistiche/marketing solo dopo consenso), link Preferenze cookie nel footer
+- Pagina /sectors con 6 settori, sfide, servizi collegati e casi studio; voce Settori in header e footer
+- Prenotazione call 30 min integrata (backend/booking.py, collezione bookings con indice unico su start): lun-ven 9-18 Europe/Rome, festività italiane escluse, orari nel fuso del visitatore; email al titolare + conferma al cliente in 9 lingue; su /services e su ogni pagina servizio (#book-call)
+- Header: menu completo da 1280px, hamburger sotto
+## Backlog
+- Area admin protetta per vedere lead e prenotazioni; link videochiamata automatico; annulla/sposta prenotazione dal link email; dati societari reali nelle pagine legali

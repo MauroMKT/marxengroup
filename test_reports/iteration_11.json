@@ -1,0 +1,36 @@
+{
+  "summary": "Iteration 11 retest of the iteration_10 fixes. Header: measured at 1280, 1366, 1440, 1536 and 1920 in en, de, fr, es, it, ru and pt (35 cases). There is no overlap and no overflow, the CTA stays inside the container and the viewport, and the desktop nav has 6 items. Below 1280 (1279 and 1024) the hamburger shows and the mobile menu has 7 items including Contact and Sectors. Booking: the new /api/booking/days returns 15 open days and skips weekends and holidays (12/31, 1/1 and 1/6 confirmed); holiday slots are [] and a POST on a holiday returns 422. The UI day buttons match the API exactly. The date labels only capitalise the first letter (it: 'Giovedì 21 gennaio alle ore 16:30', de: 'Mittwoch, 30. Dezember um 08:00'). The de API booking gave two 202 email sends, and the it UI booking also gave two 202s. Cookie banner reject/accept works, and /sectors loads. All new pytest tests pass (8/8).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Header fr at >=1536 (2xl)", "issues": ["No overlap, but the gap between the 'MARXEN GROUP' wordmark and 'ACCUEIL' is only about 3px. 'À PROPOS' is also about 3px from the language switcher border, so it looks cramped. Consider gap-6 instead of gap-8 at 2xl, or less tracking for fr. Other locales have 43px or more."]}
+    ]
+  },
+  "passed_tests": [
+    "Header: 35 combinations (7 locales x 5 widths). logo.right <= nav.left, nav.right <= lang.left, lang.right <= cta.left, cta.right <= container.right and <= viewport; logo and nav have no scroll overflow; nav has 6 links; hamburger hidden",
+    "Below 1280: hamburger visible, primary-nav hidden, mobile-menu has 7 links including mobile-nav-contact and mobile-nav-sectors; clicking Sectors navigates to /sectors and closes the menu",
+    "GET /api/booking/days: 15 sorted days, timezone Europe/Rome, no weekends or holidays, no open weekday skipped; count is clamped to 1..30; the first days have slots",
+    "GET /api/booking/slots returns [] for every weekday holiday within 45 days (12/31, 1/1, 1/6); POST /api/booking on a holiday returns 422 invalid_slot",
+    "POST /api/booking locale=de with delivered@resend.dev returns 201; extra to/subject/html fields are ignored; the slot is then removed from slots; the backend log shows 2 email sends with 202 Accepted",
+    "UI booking-day-* buttons equal /api/booking/days (15)",
+    "/services booking flow in it: CTA -> day -> 18 slots -> form -> submit -> 201 -> booking-success; the log shows 2 email sends with 202",
+    "booking-selected and booking-success-when have text-transform none and capitalise only the first letter",
+    "Cookie banner reject stores analytics/marketing false and the banner does not reappear after reload; accept stores true",
+    "/sectors loads (h1 'Conosciamo il vostro settore') with no error elements"
+  ],
+  "test_report_links": ["/app/backend/tests/test_iteration11_booking_days.py", "/app/test_reports/pytest/pytest_iter11.xml"],
+  "action_items": ["OPTIONAL: Widen the fr header spacing at 2xl, which is currently about 3px between the logo and the nav and between the nav and the language switcher."],
+  "critical_code_review_comments": [
+    "booking.py /days calls datetime.now(TZ) on every loop iteration and checks up to 18 slots per day. This is fine at this scale.",
+    "The notify() owner and client sends now use separate try blocks, and CLIENT_TEMPLATES covers all 9 locales. Good."
+  ],
+  "updated_files": ["/app/backend/tests/test_iteration11_booking_days.py"],
+  "success_rate": {"backend": "100%", "frontend": "100%"},
+  "test_credentials": "No auth in the app",
+  "seed_data_creation": "Created 2 bookings: 0ab86a63 (TEST_DE Booker, de, 2027-01-22T16:30Z) and 99cdfb34 (TEST_IT UI Booker, it, 2027-01-21T16:30Z). Both were deleted by id afterwards, and the bookings collection count is 0. 4 email sends were used.",
+  "retest_needed": false,
+  "should_main_agent_self_test": false,
+  "context_for_next_testing_agent": "test_iteration11_booking_days.py creates 1 booking per run, on the last slot of the last open day with locale de and delivered@resend.dev. Delete it by the printed CREATED_BOOKING_ID. The header check measures bounding rects of header-logo-link, primary-nav, language-switcher-desktop and header-contact-cta. The locale is set in localStorage 'marxen.locale'; consent is set in 'marxen_consent'."
+}

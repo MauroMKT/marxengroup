@@ -64,7 +64,7 @@ export default function Header() {
           </div>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-6 2xl:gap-8 whitespace-nowrap min-w-0" data-testid="primary-nav">
+        <nav className="hidden xl:flex items-center gap-6 whitespace-nowrap min-w-0 mx-6" data-testid="primary-nav">
           {navItems.filter((item) => item.to !== '/contact').map((item) => (
             <NavLink
               key={item.to}
