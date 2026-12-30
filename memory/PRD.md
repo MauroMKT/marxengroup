@@ -104,3 +104,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 
 ## 2026-12 — Home v4 (clone layout starlink.com attuale)
 - Solo la hero resta a tutto schermo (città che si alternano, titolo in minuscolo, pulsanti arrotondati); poi 3 schede servizi affiancate (immagine, titolo, 1 riga, 'Prima call gratuita', 2 pulsanti), link 'Aiutami a scegliere' -> /iso-readiness, 8 riquadri settori con icona, 3 casi recenti, mappa in scheda, chiusura in scheda. Componente Scene non più usato in Home
+
+## 2026-12-30 — Ritorno alla grafica iniziale (scelta utente)
+- HomePage ripristinata da commit cbcb66e; About/Contact/Cases/CaseDetail da 167528a (prima delle aperture stile Starlink); header migliorato mantenuto; tutte le funzioni mantenute
+- Pipeline traduzioni ora include anche pages/*.js con stringhe {it,en}
+- Tester iteration_15: corretti casi in evidenza mancanti in Home, testo metodo non tradotto, overflow titoli About (768) e Case detail (390 de/ru)
+- Componenti Starlink (Scene, PageHero, stili sl-*) restano nel codice ma non sono usati in Home/About/Contact/Cases

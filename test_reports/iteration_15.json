@@ -1,0 +1,40 @@
+{
+  "summary": "Frontend-only test after the restore of the original design (Home, About, Contact, Cases, Case detail) plus a regression run of all features. Home, About, Contact, Cases and Case detail render in it/en/de/fr/es/pt/ru/zh/ar (ar is RTL) with no page errors. I found 4 real bugs and FIXED all 4: (1) the 4-case block on Home showed only 2 cards, because 2 of its case slugs no longer exist; (2) one Home paragraph was in English in all 7 overlay languages because its translation was missing; (3) on /about at 768px in Russian the page scrolled sideways (786px wide); (4) on case detail at 390px, 8 de/ru case titles made the page scroll sideways (up to 525px wide). After the fixes there is no horizontal overflow on Home in any of the 9 languages at 1920/1280/768/390, on About, or on any of the 19 cases in 9 languages at 390. All regression checks pass.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "HomePage featured cases", "issue": "FIXED. featuredCases pointed to 'palmera-resort-peru' and 'manhattan-tower-usa', which were removed from cases.js, so only 2 of the 4 cards rendered. Replaced them with 'andes-ecom-peru' and 'meridian-health-usa'. Also changed the big card to lg:row-span-3, so the 3 small cards stack beside it instead of 1 card sitting alone in a third row.", "selector": "[data-testid^=featured-case-]", "priority": "HIGH"},
+      {"component": "HomePage method paragraph", "issue": "FIXED. The overlay had no entry for the Italian text 'Non applichiamo template...', so de/fr/es/pt/ru/zh/ar showed the English sentence. Added translations for all 7 languages to i18n_overlay.json.", "selector": "[data-testid=method-section] p", "priority": "MEDIUM"},
+      {"component": "AboutPage pillars", "issue": "FIXED. At 768px the md:text-3xl titles in 3 columns were wider than their cards, and in ru the page scrolled sideways (scrollWidth 786 vs 768). Titles are now text-2xl lg:text-3xl with hyphens-auto and break-words, and the card padding is p-6 lg:p-10.", "selector": "[data-testid=about-page] h3", "priority": "MEDIUM"},
+      {"component": "CaseDetailPage h1", "issue": "FIXED. At 390px, long de/ru words made the page scroll sideways in 8 cases (lattanzio, pampa, fondo-residenziale, sviluppatore-iso, meccanica, agroalimentare, tessile in de/ru). The h1 is now text-[2rem] sm:text-4xl, with hyphens-auto md:hyphens-manual and break-words. The related-case h3 got the same treatment. Re-checked: 0 overflow.", "selector": "main h1", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "WorldMap (home/about)", "issues": ["Says '1 CASE STUDIES' for Argentina (no singular form)", "The caption 'DISTRIBUTED OPERATIONS' under the map repeats the eyebrow text"]},
+      {"screen": "RTL (ar)", "issues": ["ArrowRight icons in the hero and CTA buttons are not mirrored in RTL, so they point away from the reading direction"]},
+      {"screen": "Case cards (de)", "issues": ["Long German compound titles are cut off with an ellipsis by line-clamp-3 (e.g. 'Sicherheitsmanagementsyst...'). Acceptable, but shorter titles would read better"]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: singular form for '1 case study' in WorldMap",
+    "Optional: mirror the arrow icons in RTL (rtl:rotate-180)",
+    "Optional: remove the duplicate 'Distributed operations' caption under the map"
+  ],
+  "critical_code_review_comments": [
+    "HomePage.js is 678 lines with many inline localized({it,en}) strings that rely on i18n_overlay.json. Any new string with no overlay entry silently falls back to English. Consider a dev-time warning when an overlay key is missing.",
+    "HomePage featuredCases is hard-coded by slug with filter(Boolean), so removed slugs fail silently. Consider a fallback to the first N cases when a slug is missing."
+  ],
+  "updated_files": [
+    "/app/frontend/src/pages/HomePage.js",
+    "/app/frontend/src/pages/AboutPage.js",
+    "/app/frontend/src/pages/CaseDetailPage.js",
+    "/app/frontend/src/components/CaseCard.js",
+    "/app/frontend/src/data/i18n_overlay.json"
+  ],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% after fixes (4 bugs found and fixed)"},
+  "seed_data_creation": "None. Nothing was submitted: contact, booking and the ISO lead form were filled but not sent. Verified 0 lead/contact/booking POSTs.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified: home links hero-primary-cta->/contact, hero-secondary-cta->/about, services-overview-cta, macro-card-<slug> (marketing-digital, business-development, sistemi-integrati-gestione), featured-cases-cta, featured-case-*, world-map-cta->/case-studies, home-strip-cta-primary/secondary. Italian-leftover scan: I compared the text lines of each language with it/en. The remaining matches ('Un solo principio' es, 'Manifesto Marxen' pt, 'Contact' fr) are correct words in those languages. Contact: HTML5 required on name/email/message, email type validation works, ar has no horizontal scroll at 1920/768/390. Cases: filters all=19, marketing=7, BD=7, SIG=5; each grid row has equal card heights. Case detail: back, macro link, 3 related links and the contact CTA (?interest=) work; an unknown slug falls back to the cases list. Booking widget on /services, /services/marketing-digital (de) and /services/sistemi-integrati-gestione (ar): 15 days, 7 slots, picking one opens booking-form with a localized date. Sub-service pages render (fr). /sectors has 8 sectors; moda and real-estate each show 3 articles. /blog has 18 cards; the fashion article renders. /privacy, /terms and /cookies render in en/ar. Cookie reject/customize-save/accept persist marxen_consent. The ISO quiz goes from 8 questions to a result with score and lead form, and restart works. /admin redirects to /sign-in. Header nav, CTA and logo work; the mobile menu works in en/ar and closes on navigation; all footer links resolve."
+}

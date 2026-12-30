@@ -56,8 +56,8 @@ export default function HomePage() {
       [
         CASE_STUDIES.find((c) => c.slug === 'helios-retail-usa'),
         CASE_STUDIES.find((c) => c.slug === 'caucasus-tech-georgia'),
-        CASE_STUDIES.find((c) => c.slug === 'palmera-resort-peru'),
-        CASE_STUDIES.find((c) => c.slug === 'manhattan-tower-usa'),
+        CASE_STUDIES.find((c) => c.slug === 'andes-ecom-peru'),
+        CASE_STUDIES.find((c) => c.slug === 'meridian-health-usa'),
       ].filter(Boolean),
     []
   );
@@ -256,7 +256,7 @@ export default function HomePage() {
                       <span className="font-display italic text-4xl text-chrome-200/30 absolute -top-7 -left-2">
                         ·{i + 1}·
                       </span>
-                      <h3 className="font-display text-xl text-white mb-3 mt-1">{p.t}</h3>
+                      <h3 className="font-display text-xl text-white mb-3 mt-1 hyphens-auto break-words">{p.t}</h3>
                       <p className="text-chrome-100 leading-relaxed text-[0.92rem]">{p.b}</p>
                     </div>
                   </Reveal>
@@ -537,7 +537,7 @@ export default function HomePage() {
           <div className="grid lg:grid-cols-12 gap-5 lg:gap-6">
             {/* Big featured */}
             {featuredCases[0] && (
-              <Reveal className="lg:col-span-7 lg:row-span-2">
+              <Reveal className="lg:col-span-7 lg:row-span-3">
                 <Link
                   to={`/case-studies/${featuredCases[0].slug}`}
                   className="group relative block overflow-hidden h-full min-h-[460px] lg:min-h-[640px]"

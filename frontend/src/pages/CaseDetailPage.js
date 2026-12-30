@@ -56,7 +56,7 @@ export default function CaseDetailPage() {
           <p className="eyebrow mt-10">{macro && localized(macro.name, locale)}</p>
         </Reveal>
         <Reveal delay={100}>
-          <h1 className="font-display text-4xl md:text-5xl lg:text-7xl text-white mt-6 leading-[1.02] max-w-5xl">
+          <h1 className="font-display text-[2rem] sm:text-4xl md:text-5xl lg:text-7xl text-white mt-6 leading-[1.05] max-w-5xl hyphens-auto md:hyphens-manual break-words">
             {localized(c.title, locale)}
           </h1>
         </Reveal>
@@ -188,7 +188,7 @@ export default function CaseDetailPage() {
                     <div className="text-chrome-200 text-xs uppercase tracking-[0.28em] mb-3">
                       {r.city} · {localized(r.countryLabel, locale)}
                     </div>
-                    <h3 className="font-display text-xl text-white leading-tight">
+                    <h3 className="font-display text-xl text-white leading-tight hyphens-auto lg:hyphens-manual break-words">
                       {localized(r.title, locale)}
                     </h3>
                   </div>

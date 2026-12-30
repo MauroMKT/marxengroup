@@ -81,12 +81,12 @@ export default function AboutPage() {
           const Icon = p.icon;
           return (
             <Reveal key={i} delay={i * 120}>
-              <div className="bg-navy-800 border border-white/10 p-8 lg:p-10 h-full">
+              <div className="bg-navy-800 border border-white/10 p-6 lg:p-10 h-full">
                 <Icon className="w-8 h-8 text-chrome-200" strokeWidth={1.4} />
                 <p className="mt-6 text-chrome-200 text-xs uppercase tracking-[0.28em]">
                   0{i + 1}
                 </p>
-                <h3 className="font-display text-2xl md:text-3xl text-white mt-3">{p.t}</h3>
+                <h3 className="font-display text-2xl lg:text-3xl text-white mt-3 hyphens-auto break-words">{p.t}</h3>
                 <p className="mt-4 text-chrome-100 leading-relaxed">{p.b}</p>
               </div>
             </Reveal>

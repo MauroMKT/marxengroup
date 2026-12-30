@@ -22,7 +22,7 @@ export const CaseCard = ({ c, testid }) => {
       </div>
       <div className="flex flex-col flex-1 p-6 sm:p-7">
         {macro && <span className="card-kicker">{localized(macro.name, locale)}</span>}
-        <h3 className="font-display text-xl sm:text-2xl text-white leading-snug mt-3 line-clamp-3">
+        <h3 className="font-display text-xl sm:text-2xl text-white leading-snug mt-3 line-clamp-3 break-words">
           {localized(c.title, locale)}
         </h3>
         <p className="text-chrome-300 text-sm leading-relaxed mt-3 line-clamp-2">{localized(c.summary, locale)}</p>
