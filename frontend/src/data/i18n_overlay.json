@@ -631,7 +631,17 @@
     "Vai al settore": "Ir al sector",
     "Vendite affidate solo a fiere e passaparola": "Ventas confiadas únicamente a ferias y al boca a boca",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "Le hemos enviado un correo electrónico de confirmación. Recibirá el enlace de la videollamada antes de la reunión.",
-    "Visibilità sui mercati esteri": "Visibilidad en los mercados exteriores"
+    "Visibilità sui mercati esteri": "Visibilidad en los mercados exteriores",
+    "Annulla la call": "Cancelar la llamada",
+    "Call annullata": "Llamada cancelada",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "Hecho, os hemos enviado una nueva confirmación por correo electrónico",
+    "Gestite la vostra call": "Gestionad vuestra llamada",
+    "La vostra prenotazione": "Vuestra reserva",
+    "Operazione non riuscita, riprovate tra qualche minuto": "No se ha podido completar la operación, volved a intentarlo en unos minutos",
+    "Prenotazione non trovata": "Reserva no encontrada",
+    "Sposta la call": "Reprogramar la llamada",
+    "Sì, annulla": "Sí, cancelar",
+    "Volete davvero annullare questa call?": "¿Queréis realmente cancelar esta llamada?"
   },
   "fr": {
     "ADR": "ADR",
@@ -1265,7 +1275,17 @@
     "Vai al settore": "Accéder au secteur",
     "Vendite affidate solo a fiere e passaparola": "Ventes reposant uniquement sur les salons professionnels et le bouche-à-oreille",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "Nous vous avons envoyé un e-mail de confirmation. Vous recevrez le lien de la visioconférence avant le rendez-vous.",
-    "Visibilità sui mercati esteri": "Visibilité sur les marchés étrangers"
+    "Visibilità sui mercati esteri": "Visibilité sur les marchés étrangers",
+    "Annulla la call": "Annuler l'appel",
+    "Call annullata": "Appel annulé",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "C'est fait, nous vous avons envoyé une nouvelle confirmation par e-mail",
+    "Gestite la vostra call": "Gérez votre appel",
+    "La vostra prenotazione": "Votre réservation",
+    "Operazione non riuscita, riprovate tra qualche minuto": "Échec de l'opération, veuillez réessayer dans quelques minutes",
+    "Prenotazione non trovata": "Réservation introuvable",
+    "Sposta la call": "Reporter l'appel",
+    "Sì, annulla": "Oui, annuler",
+    "Volete davvero annullare questa call?": "Souhaitez-vous vraiment annuler cet appel ?"
   },
   "de": {
     "ADR": "ADR",
@@ -1899,7 +1919,17 @@
     "Vai al settore": "Zum Sektor",
     "Vendite affidate solo a fiere e passaparola": "Vertrieb ausschließlich über Messen und Mundpropaganda",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "Wir haben Ihnen eine Bestätigungs-E-Mail gesendet. Den Link zum Videocall erhalten Sie vor dem Termin.",
-    "Visibilità sui mercati esteri": "Sichtbarkeit auf internationalen Märkten"
+    "Visibilità sui mercati esteri": "Sichtbarkeit auf internationalen Märkten",
+    "Annulla la call": "Call absagen",
+    "Call annullata": "Call abgesagt",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "Erledigt – wir haben Ihnen eine neue Bestätigung per E-Mail gesendet",
+    "Gestite la vostra call": "Verwalten Sie Ihre Call",
+    "La vostra prenotazione": "Ihre Buchung",
+    "Operazione non riuscita, riprovate tra qualche minuto": "Vorgang fehlgeschlagen. Bitte versuchen Sie es in einigen Minuten erneut",
+    "Prenotazione non trovata": "Buchung nicht gefunden",
+    "Sposta la call": "Call verschieben",
+    "Sì, annulla": "Ja, absagen",
+    "Volete davvero annullare questa call?": "Möchten Sie diese Call wirklich absagen?"
   },
   "pt": {
     "ADR": "ADR",
@@ -2533,7 +2563,17 @@
     "Vai al settore": "Ir para o setor",
     "Vendite affidate solo a fiere e passaparola": "Vendas dependentes apenas de feiras e do passa-palavra",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "Enviámos-lhe um e-mail de confirmação. Receberá o link da videochamada antes da reunião.",
-    "Visibilità sui mercati esteri": "Visibilidade nos mercados externos"
+    "Visibilità sui mercati esteri": "Visibilidade nos mercados externos",
+    "Annulla la call": "Cancelar a call",
+    "Call annullata": "Call cancelada",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "Feito, enviámos-vos uma nova confirmação por e-mail",
+    "Gestite la vostra call": "Gerir a vossa call",
+    "La vostra prenotazione": "A vossa reserva",
+    "Operazione non riuscita, riprovate tra qualche minuto": "Operação não concluída, tentem novamente dentro de alguns minutos",
+    "Prenotazione non trovata": "Reserva não encontrada",
+    "Sposta la call": "Reagendar a call",
+    "Sì, annulla": "Sim, cancelar",
+    "Volete davvero annullare questa call?": "Pretendem mesmo cancelar esta call?"
   },
   "ru": {
     "ADR": "ADR",
@@ -3167,7 +3207,17 @@
     "Vai al settore": "Перейти к отрасли",
     "Vendite affidate solo a fiere e passaparola": "Продажи только через выставки и «сарафанное радио»",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "Мы отправили вам письмо с подтверждением. Ссылку на видеозвонок вы получите перед встречей.",
-    "Visibilità sui mercati esteri": "Присутствие на зарубежных рынках"
+    "Visibilità sui mercati esteri": "Присутствие на зарубежных рынках",
+    "Annulla la call": "Отменить звонок",
+    "Call annullata": "Звонок отменён",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "Готово, мы отправили вам новое подтверждение по электронной почте",
+    "Gestite la vostra call": "Управляйте вашим звонком",
+    "La vostra prenotazione": "Ваше бронирование",
+    "Operazione non riuscita, riprovate tra qualche minuto": "Не удалось выполнить операцию, повторите попытку через несколько минут",
+    "Prenotazione non trovata": "Бронирование не найдено",
+    "Sposta la call": "Перенести звонок",
+    "Sì, annulla": "Да, отменить",
+    "Volete davvero annullare questa call?": "Вы действительно хотите отменить этот звонок?"
   },
   "zh": {
     "ADR": "ADR",
@@ -3801,7 +3851,17 @@
     "Vai al settore": "前往该行业",
     "Vendite affidate solo a fiere e passaparola": "销售仅依赖展会和口碑传播",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "我们已向您发送确认邮件。会议开始前,您将收到视频通话链接。",
-    "Visibilità sui mercati esteri": "提升海外市场的知名度"
+    "Visibilità sui mercati esteri": "提升海外市场的知名度",
+    "Annulla la call": "取消通话",
+    "Call annullata": "通话已取消",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "已完成，我们已通过电子邮件向您发送了新的确认函",
+    "Gestite la vostra call": "管理您的通话",
+    "La vostra prenotazione": "您的预约",
+    "Operazione non riuscita, riprovate tra qualche minuto": "操作未成功，请几分钟后重试",
+    "Prenotazione non trovata": "未找到预约",
+    "Sposta la call": "改期通话",
+    "Sì, annulla": "是，取消",
+    "Volete davvero annullare questa call?": "您确定要取消此次通话吗？"
   },
   "ar": {
     "ADR": "متوسط السعر اليومي ADR",
@@ -4435,6 +4495,16 @@
     "Vai al settore": "انتقل إلى القطاع",
     "Vendite affidate solo a fiere e passaparola": "مبيعات تعتمد حصرًا على المعارض والتوصيات الشفهية",
     "Vi abbiamo inviato una email di conferma. Riceverete il link della videochiamata prima dell'incontro.": "لقد أرسلنا إليكم رسالة تأكيد عبر البريد الإلكتروني. وستصلكم رابط مكالمة الفيديو قبل موعد اللقاء.",
-    "Visibilità sui mercati esteri": "الحضور في الأسواق الخارجية"
+    "Visibilità sui mercati esteri": "الحضور في الأسواق الخارجية",
+    "Annulla la call": "إلغاء المكالمة",
+    "Call annullata": "تم إلغاء المكالمة",
+    "Fatto, vi abbiamo inviato una nuova conferma via email": "تم الأمر، وقد أرسلنا إليكم تأكيدًا جديدًا عبر البريد الإلكتروني",
+    "Gestite la vostra call": "إدارة مكالمتكم",
+    "La vostra prenotazione": "حجزكم",
+    "Operazione non riuscita, riprovate tra qualche minuto": "تعذّر إتمام العملية، يُرجى المحاولة مرة أخرى بعد دقائق قليلة",
+    "Prenotazione non trovata": "لم يتم العثور على الحجز",
+    "Sposta la call": "تغيير موعد المكالمة",
+    "Sì, annulla": "نعم، إلغاء",
+    "Volete davvero annullare questa call?": "هل ترغبون فعلًا في إلغاء هذه المكالمة؟"
   }
 }

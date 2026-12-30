@@ -533,6 +533,28 @@ h3.font-display {
 .faq[open] summary { color: #fff; }
 
 /* ---------- Mobile readability ---------- */
+.nav-link {
+  position: relative;
+  padding: 0.55rem 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(226, 228, 233, 0.82);
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.nav-link:hover { color: #fff; background: rgba(255, 255, 255, 0.06); }
+.nav-link-active { color: #fff; }
+.nav-link-active::after {
+  content: '';
+  position: absolute;
+  inset-inline: 0.85rem;
+  bottom: 0.2rem;
+  height: 1px;
+  background: #c0c0c0;
+}
+:lang(ar) .nav-link, :lang(zh) .nav-link { letter-spacing: 0; font-size: 0.9rem; }
+
 @media (max-width: 639px) {
   .eyebrow { letter-spacing: 0.18em; font-size: 0.7rem; }
   .eyebrow::before { width: 20px; }

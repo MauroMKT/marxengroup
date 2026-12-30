@@ -2,7 +2,7 @@ import React from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useI18n } from '../i18n/I18nContext';
 import LanguageSwitcher from './LanguageSwitcher';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, ArrowRight } from 'lucide-react';
 import { localized } from '../data/services';
 import { SECTORS_TEXT } from '../data/extras';
 
@@ -16,17 +16,16 @@ export default function Header() {
   const location = useLocation();
 
   React.useEffect(() => {
-    function onScroll() {
-      setScrolled(window.scrollY > 24);
-    }
+    const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  React.useEffect(() => setOpen(false), [location.pathname]);
   React.useEffect(() => {
-    setOpen(false);
-  }, [location.pathname]);
+    document.body.style.overflow = open ? 'hidden' : '';
+  }, [open]);
 
   const navItems = [
     { to: '/', label: t.nav.home, end: true, testid: 'nav-home' },
@@ -41,52 +40,31 @@ export default function Header() {
   return (
     <header
       data-testid="site-header"
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? 'bg-navy-900/85 backdrop-blur-2xl border-b border-chrome-200/15'
-          : 'bg-gradient-to-b from-navy-950/40 to-transparent'
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,border-color] duration-500 border-b ${
+        scrolled || open ? 'bg-navy-950/92 backdrop-blur-2xl border-white/10' : 'bg-gradient-to-b from-navy-950/80 to-transparent border-transparent'
       }`}
     >
-      <div className="container-prose flex items-center justify-between h-20 lg:h-24">
-        <Link to="/" data-testid="header-logo-link" className="flex items-center gap-3 group shrink-0">
-          <img
-            src={LOGO_URL}
-            alt="Marxen Group"
-            className="h-10 lg:h-12 w-auto object-contain transition-transform duration-500 group-hover:scale-[1.05]"
-          />
-          <div className="hidden sm:flex xl:hidden 2xl:flex flex-col leading-none">
-            <span className="text-white text-sm font-semibold tracking-[0.32em] uppercase">
-              Marxen
-            </span>
-            <span className="text-chrome-200 text-[0.6rem] tracking-[0.4em] uppercase mt-1">
-              Group
-            </span>
-          </div>
+      <div className="container-prose flex items-center h-[4.5rem] lg:h-20">
+        <Link to="/" data-testid="header-logo-link" className="flex items-center gap-3.5 shrink-0 me-auto xl:me-14 2xl:me-20 group">
+          <img src={LOGO_URL} alt="Marxen Group" className="h-9 lg:h-10 w-auto object-contain" />
+          <span className="hidden sm:flex flex-col leading-none border-s border-white/20 ps-3.5">
+            <span className="text-white text-[0.8rem] font-bold tracking-[0.22em] uppercase">Marxen</span>
+            <span className="text-chrome-300 text-[0.6rem] tracking-[0.3em] uppercase mt-1.5">Group</span>
+          </span>
         </Link>
 
-        <nav className="hidden xl:flex items-center gap-6 whitespace-nowrap min-w-0 mx-6" data-testid="primary-nav">
-          {navItems.filter((item) => item.to !== '/contact').map((item) => (
+        <nav className="hidden xl:flex items-center gap-1 me-auto" data-testid="primary-nav">
+          {navItems.filter((i) => i.to !== '/contact').map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               end={item.end}
               data-testid={item.testid}
               className={({ isActive }) =>
-                `relative text-[0.8rem] 2xl:text-sm tracking-[0.12em] 2xl:tracking-[0.16em] uppercase transition-colors ${
-                  isActive ? 'text-white' : 'text-chrome-100 hover:text-white'
-                }`
+                `nav-link whitespace-nowrap ${isActive ? 'nav-link-active' : ''}`
               }
             >
-              {({ isActive }) => (
-                <>
-                  <span>{item.label}</span>
-                  <span
-                    className={`absolute -bottom-2 left-0 h-px bg-chrome-200 transition-all duration-300 ${
-                      isActive ? 'w-full' : 'w-0'
-                    }`}
-                  />
-                </>
-              )}
+              {item.label}
             </NavLink>
           ))}
         </nav>
@@ -95,45 +73,41 @@ export default function Header() {
           <div className="hidden xl:block">
             <LanguageSwitcher id="desktop" />
           </div>
-          <Link
-            to="/contact"
-            className="hidden xl:inline-flex whitespace-nowrap btn-primary text-xs"
-            data-testid="header-contact-cta"
-          >
+          <Link to="/contact" className="hidden xl:inline-flex whitespace-nowrap btn-primary !py-3 !px-5 text-xs" data-testid="header-contact-cta">
             {t.cta.contact}
           </Link>
           <button
             type="button"
             onClick={() => setOpen((v) => !v)}
-            className="xl:hidden p-2 text-white border border-white/15"
+            className="xl:hidden w-11 h-11 flex items-center justify-center text-white border border-white/20 hover:bg-white/10 transition-colors"
             data-testid="mobile-menu-toggle"
             aria-label="Menu"
+            aria-expanded={open}
           >
             {open ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
           </button>
         </div>
       </div>
 
-      {/* Mobile menu */}
       {open && (
-        <div className="xl:hidden bg-navy-900/95 backdrop-blur-xl border-t border-white/10" data-testid="mobile-menu">
-          <div className="container-prose py-8 flex flex-col gap-6">
-            {navItems.map((item) => (
+        <div className="xl:hidden h-[calc(100dvh-4.5rem)] lg:h-[calc(100dvh-5rem)] overflow-y-auto bg-navy-950" data-testid="mobile-menu">
+          <div className="container-prose py-8 flex flex-col">
+            {navItems.map((item, i) => (
               <NavLink
                 key={item.to}
                 to={item.to}
                 end={item.end}
                 data-testid={`mobile-${item.testid}`}
+                style={{ animationDelay: `${i * 40}ms` }}
                 className={({ isActive }) =>
-                  `text-lg tracking-[0.18em] uppercase ${
-                    isActive ? 'text-white' : 'text-chrome-100'
-                  }`
+                  `reveal-in flex items-center justify-between py-4 border-b border-white/10 font-display text-3xl sm:text-4xl ${isActive ? 'text-white' : 'text-chrome-100'}`
                 }
               >
                 {item.label}
+                <ArrowRight className="w-5 h-5 text-chrome-300 rtl:rotate-180" />
               </NavLink>
             ))}
-            <div className="flex items-center justify-between pt-6 border-t border-white/10">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-8">
               <LanguageSwitcher id="mobile" />
               <Link to="/contact" className="btn-primary text-xs" data-testid="mobile-contact-cta">
                 {t.cta.contact}

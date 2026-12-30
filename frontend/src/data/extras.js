@@ -184,3 +184,18 @@ export const SECTORS = [
     cases: ['borgo-italy-bd'],
   },
 ];
+
+export const MANAGE_TEXT = {
+  eyebrow: { it: 'La vostra prenotazione', en: 'Your booking' },
+  title: { it: 'Gestite la vostra call', en: 'Manage your call' },
+  current: { it: 'Call prenotata', en: 'Booked call' },
+  cancelled: { it: 'Call annullata', en: 'Call cancelled' },
+  reschedule: { it: 'Sposta la call', en: 'Reschedule' },
+  cancel: { it: 'Annulla la call', en: 'Cancel the call' },
+  confirm_q: { it: 'Volete davvero annullare questa call?', en: 'Do you really want to cancel this call?' },
+  confirm_yes: { it: 'Sì, annulla', en: 'Yes, cancel' },
+  moved: { it: 'Fatto, vi abbiamo inviato una nuova conferma via email', en: 'Done, we have sent you a new confirmation by email' },
+  taken: { it: 'Questo orario è appena stato prenotato, sceglietene un altro', en: 'This time was just booked, please choose another' },
+  error: { it: 'Operazione non riuscita, riprovate tra qualche minuto', en: 'Something went wrong, please try again in a few minutes' },
+  not_found: { it: 'Prenotazione non trovata', en: 'Booking not found' },
+};

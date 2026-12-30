@@ -14,6 +14,8 @@ import logging
 
 from emailer import send_email, lead_notification_html
 from booking import build_router as build_booking_router
+from clerk_auth import clerk_router
+from admin import build_admin_router
 
 ROOT_DIR = Path(__file__).parent
 load_dotenv(ROOT_DIR / ".env")
@@ -201,9 +203,20 @@ app.include_router(api_router)
 app.include_router(build_booking_router(db, _rate_check, _client_ip, lambda: os.environ.get("OWNER_NOTIFY_EMAIL")))
 
 
+app.include_router(clerk_router)
+app.include_router(build_admin_router(db))
+
+
 @app.on_event("startup")
 async def ensure_indexes():
-    await db.bookings.create_index("start", unique=True)
+    await db.bookings.update_many({"status": {"$exists": False}}, {"$set": {"status": "active"}})
+    if "start_1" in await db.bookings.index_information():
+        await db.bookings.drop_index("start_1")
+    await db.bookings.create_index("start", unique=True, name="active_start",
+                                   partialFilterExpression={"status": "active"})
+    await db.bookings.create_index("manage_token", unique=True, sparse=True)
+    await db.users.create_index("user_id", unique=True)
+    await db.pageviews.create_index("ts")
 
 app.add_middleware(
     CORSMiddleware,

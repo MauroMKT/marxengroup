@@ -19,6 +19,11 @@ import IsoQuizPage from './pages/IsoQuizPage';
 import LegalPage from './pages/LegalPage';
 import SectorsPage from './pages/SectorsPage';
 import { CookieConsent } from './components/CookieConsent';
+import { SignIn, SignUp } from '@clerk/react';
+import ClerkAuthProvider from './components/auth/ClerkAuthProvider';
+import AdminPage from './pages/AdminPage';
+import ManageBookingPage from './pages/ManageBookingPage';
+import { AnalyticsTracker } from './lib/analytics';
 
 function NotFound() {
   const { t } = useI18n();
@@ -34,6 +39,10 @@ function NotFound() {
     </main>
   );
 }
+
+const AuthShell = ({ children }) => (
+  <main className="min-h-screen pt-32 pb-24 flex items-center justify-center px-4" data-testid="auth-page">{children}</main>
+);
 
 function AppShell() {
   return (
@@ -51,6 +60,10 @@ function AppShell() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/iso-readiness" element={<IsoQuizPage />} />
         <Route path="/sectors" element={<SectorsPage />} />
+        <Route path="/admin" element={<AdminPage />} />
+        <Route path="/booking/manage/:token" element={<ManageBookingPage />} />
+        <Route path="/sign-in/*" element={<AuthShell><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthShell>} />
+        <Route path="/sign-up/*" element={<AuthShell><SignUp routing="path" path="/sign-up" signInUrl="/sign-in" /></AuthShell>} />
         <Route path="/privacy" element={<LegalPage />} />
         <Route path="/terms" element={<LegalPage />} />
         <Route path="/cookies" element={<LegalPage />} />
@@ -58,6 +71,7 @@ function AppShell() {
       </Routes>
       <Footer />
       <CookieConsent />
+      <AnalyticsTracker />
     </div>
   );
 }
@@ -67,7 +81,9 @@ export default function App() {
     <I18nProvider>
       <BrowserRouter>
         <ScrollToTop />
-        <AppShell />
+        <ClerkAuthProvider>
+          <AppShell />
+        </ClerkAuthProvider>
       </BrowserRouter>
     </I18nProvider>
   );
