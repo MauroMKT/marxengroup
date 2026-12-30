@@ -55,6 +55,16 @@ export const HOME_TEXT = {
   },
 };
 
+export const HOME_V4 = {
+  areas_title: { it: 'Tre aree, un solo partner', en: 'Three areas, one partner' },
+  areas_sub: { it: 'Scegliete da dove partire: ogni progetto inizia con una call gratuita di 30 minuti.', en: 'Choose where to start: every project begins with a free 30-minute call.' },
+  free_call: { it: 'Prima call gratuita · 30 min', en: 'Free first call · 30 min' },
+  help: { it: 'Non sapete quale servizio fa per voi?', en: 'Not sure which service is right for you?' },
+  help_link: { it: 'Aiutami a scegliere', en: 'Help me choose' },
+  sectors_title: { it: 'Per ogni settore', en: 'For every sector' },
+  cases_title: { it: 'Risultati recenti', en: 'Recent results' },
+};
+
 export const PAGE_TEXT = {
   learn_more: { it: 'Approfondisci', en: 'Learn more' },
   more_in_area: { it: 'Altri servizi in quest\'area', en: 'More services in this area' },

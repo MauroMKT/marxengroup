@@ -101,3 +101,6 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - PageHero (components/PageHero.js) a tutto schermo su Chi siamo, Contatti, Casi studio e dettaglio caso (titolo ridotto sl-hero-sm, a capo con sillabazione)
 - SECTORS[].posts: 3 articoli per settore mostrati in /sectors/:slug (sector-articles)
 - Fix tester: honeypot contatti in RTL causava scroll orizzontale (insetInlineStart)
+
+## 2026-12 — Home v4 (clone layout starlink.com attuale)
+- Solo la hero resta a tutto schermo (città che si alternano, titolo in minuscolo, pulsanti arrotondati); poi 3 schede servizi affiancate (immagine, titolo, 1 riga, 'Prima call gratuita', 2 pulsanti), link 'Aiutami a scegliere' -> /iso-readiness, 8 riquadri settori con icona, 3 casi recenti, mappa in scheda, chiusura in scheda. Componente Scene non più usato in Home

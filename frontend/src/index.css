@@ -703,3 +703,35 @@ h3.font-display {
 [dir='rtl'] .scene-shade { transform: none; }
 :lang(ar) .sl-hero, :lang(ar) .scene-title { font-family: 'Tajawal', sans-serif !important; letter-spacing: 0; line-height: 1.25; }
 :lang(zh) .sl-hero, :lang(zh) .scene-title { letter-spacing: 0; line-height: 1.2; }
+
+/* ---------- Home v4: Starlink.com card layout ---------- */
+.sl-h2 { font-family: 'Manrope', sans-serif; font-weight: 700; font-size: clamp(1.6rem, 3vw, 2.4rem); line-height: 1.15; color: #fff; letter-spacing: -0.01em; }
+.sl-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #0b1a36;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 300ms ease, transform 350ms cubic-bezier(.2,.7,.2,1);
+}
+.sl-card:hover { border-color: rgba(192, 192, 192, 0.4); }
+.sl-card:hover .card-img { transform: scale(1.04); }
+.sl-btn-sm { padding: 0.7rem 1.2rem; font-size: 0.72rem; border-radius: 999px; }
+.sl-tile {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 9rem;
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: #0b1a36;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: border-color 250ms ease, background-color 250ms ease;
+}
+.sl-tile:hover { border-color: rgba(192, 192, 192, 0.45); background: #102347; }
+[data-testid='home-page'] .sl-btn { border-radius: 999px; }
+:lang(ar) .sl-h2 { font-family: 'Tajawal', sans-serif; }
+[data-testid='home-page'] .sl-hero { text-transform: none; font-weight: 700; letter-spacing: -0.02em; font-size: clamp(2.3rem, 5.2vw, 4.6rem); }
+[data-testid='home-page'] .card-uniform { border-radius: 14px; }

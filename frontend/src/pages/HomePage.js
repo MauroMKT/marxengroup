@@ -4,17 +4,18 @@ import { ArrowDown } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import SEOHead from '../components/SEOHead';
 import WorldMap from '../components/WorldMap';
-import Marquee from '../components/Marquee';
 import Reveal from '../components/Reveal';
 import ScrollReveal from '../components/ScrollReveal';
-import { Scene } from '../components/home/Scene';
+import { CaseCard } from '../components/CaseCard';
+import { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, Shirt, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { websiteSchema } from '../lib/jsonld';
 import { localized, MACRO_CATEGORIES } from '../data/services';
 import { getCaseBySlug } from '../data/cases';
-import { HOME_TEXT as H } from '../data/home';
+import { HOME_TEXT as H, HOME_V4 as V } from '../data/home';
+import { SECTORS } from '../data/extras';
 
-const CITY_LIST = ['München', 'Luxembourg', 'Madrid', 'New York', 'Roma', 'Miami', 'Buenos Aires', 'Batumi', 'Lima', 'Milano'];
-const FINAL_IMG = 'https://images.unsplash.com/photo-1480843669328-3f7e37d196ae?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920';
+const ICONS = { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, Shirt };
+const FEATURED = ['residenze-batumi-georgia', 'brand-moda-milano-germania', 'meccanica-iso9001-italia'];
 
 const U = (id) => `https://images.unsplash.com/photo-${id}?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920`;
 const HERO_SLIDES = [
@@ -92,73 +93,105 @@ const Hero = () => {
 export default function HomePage() {
   const { t, locale } = useI18n();
   const L = (f) => localized(f, locale);
-  const book = { to: '/services#book-call', label: L(H.book) };
   const copy = {
-    'marketing-digital': [H.macro_1_title, H.macro_1_body, book],
-    'business-development': [H.macro_2_title, H.macro_2_body, book],
-    'sistemi-integrati-gestione': [H.macro_3_title, H.macro_3_body, { to: '/iso-readiness', label: L(H.quiz_cta) }],
+    'marketing-digital': [H.macro_1_title, H.macro_1_body],
+    'business-development': [H.macro_2_title, H.macro_2_body],
+    'sistemi-integrati-gestione': [H.macro_3_title, H.macro_3_body],
   };
 
   return (
-    <main data-testid="home-page" className="overflow-x-hidden">
+    <main data-testid="home-page" className="overflow-x-hidden bg-navy-950">
       <SEOHead title={`${t.hero.title_a} ${t.hero.title_b}${t.meta.suffix}`} description={t.hero.subtitle} image={HERO_IMG} jsonLd={websiteSchema({ locale })} />
       <Hero />
 
-      <div id="home-services">
-        {MACRO_CATEGORIES.map((m) => {
-          const [title, body, second] = copy[m.slug];
-          return (
-            <Scene
-              key={m.slug}
-              image={m.image}
-              eyebrow={L(m.name)}
-              title={L(title)}
-              body={L(body)}
-              primary={{ to: `/services/${m.slug}`, label: L(H.explore) }}
-              secondary={second}
-              testid={`home-scene-${m.slug}`}
-            />
-          );
-        })}
-      </div>
+      <section id="home-services" className="container-prose pt-20 sm:pt-28 scroll-mt-20" data-testid="home-areas">
+        <ScrollReveal>
+          <h2 className="sl-h2">{L(V.areas_title)}</h2>
+          <p className="mt-3 text-chrome-200 text-base sm:text-lg max-w-2xl">{L(V.areas_sub)}</p>
+        </ScrollReveal>
+        <div className="mt-10 grid md:grid-cols-3 gap-4 lg:gap-6">
+          {MACRO_CATEGORIES.map((m, i) => {
+            const [title, body] = copy[m.slug];
+            return (
+              <ScrollReveal key={m.slug} delay={i * 100} className="h-full">
+                <article className="sl-card group" data-testid={`home-area-${m.slug}`}>
+                  <Link to={`/services/${m.slug}`} className="block aspect-[4/3] overflow-hidden" tabIndex={-1}>
+                    <img src={m.image} alt="" loading="lazy" className="card-img" />
+                  </Link>
+                  <div className="flex flex-col flex-1 p-6 sm:p-7">
+                    <p className="text-xs uppercase tracking-[0.12em] text-chrome-300">{L(m.name)}</p>
+                    <h3 className="mt-3 text-white text-xl sm:text-2xl font-bold leading-snug">{L(title)}</h3>
+                    <p className="mt-3 text-chrome-200 text-sm leading-relaxed">{L(body)}</p>
+                    <p className="mt-5 text-sm text-white">{L(V.free_call)}</p>
+                    <div className="mt-auto pt-6 flex flex-wrap items-center gap-3">
+                      <Link to={`/services/${m.slug}`} className="btn-primary sl-btn-sm" data-testid={`home-area-${m.slug}-primary`}>{L(H.explore)}</Link>
+                      <Link to="/services#book-call" className="btn-secondary sl-btn-sm" data-testid={`home-area-${m.slug}-secondary`}>{L(H.book)}</Link>
+                    </div>
+                  </div>
+                </article>
+              </ScrollReveal>
+            );
+          })}
+        </div>
+        <ScrollReveal className="mt-8 text-chrome-200 text-sm sm:text-base">
+          {L(V.help)}{' '}
+          <Link to="/iso-readiness" className="text-white underline underline-offset-4 hover:text-chrome-200" data-testid="home-help-link">{L(V.help_link)}</Link>
+        </ScrollReveal>
+      </section>
 
-      <Scene
-        image={getCaseBySlug('residenze-batumi-georgia')?.image}
-        eyebrow={L(H.sectors_eyebrow)}
-        title={L(H.sectors_title)}
-        body={L(H.sectors_body)}
-        primary={{ to: '/sectors', label: L(H.sectors_all) }}
-        secondary={{ to: '/sectors/real-estate', label: 'Real Estate' }}
-        testid="home-scene-sectors"
-      />
-      <Scene
-        image={getCaseBySlug('helios-retail-usa')?.image}
-        eyebrow={L(H.cases_eyebrow)}
-        title={L(H.cases_title)}
-        body={L(H.cases_body)}
-        primary={{ to: '/case-studies', label: L(H.cases_all) }}
-        secondary={{ to: '/blog', label: t.nav.blog }}
-        testid="home-scene-cases"
-      />
-
-      <section className="py-24 sm:py-32 bg-navy-950" data-testid="home-map">
-        <div className="container-prose">
-          <ScrollReveal><p className="sl-eyebrow">{L(H.map_eyebrow)}</p></ScrollReveal>
-          <ScrollReveal delay={100}><h2 className="scene-title mt-3 max-w-4xl">{L(H.map_title)}</h2></ScrollReveal>
-          <ScrollReveal delay={200}><p className="mt-5 text-chrome-100 text-base sm:text-lg max-w-xl">{L(H.map_body)}</p></ScrollReveal>
-          <ScrollReveal delay={300} className="mt-12"><WorldMap /></ScrollReveal>
+      <section className="container-prose pt-20 sm:pt-28" data-testid="home-sectors">
+        <ScrollReveal className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="sl-h2">{L(V.sectors_title)}</h2>
+          <Link to="/sectors" className="text-sm text-white inline-flex items-center gap-2 hover:text-chrome-200" data-testid="home-sectors-all">{L(H.sectors_all)} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></Link>
+        </ScrollReveal>
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-3 lg:gap-4">
+          {SECTORS.map((s, i) => {
+            const Icon = ICONS[s.icon];
+            return (
+              <ScrollReveal key={s.slug} delay={i * 50}>
+                <Link to={`/sectors/${s.slug}`} className="sl-tile group" data-testid={`home-sector-${s.slug}`}>
+                  <Icon className="w-6 h-6 text-chrome-200 group-hover:text-white transition-colors" strokeWidth={1.4} />
+                  <span className="mt-6 text-white text-sm sm:text-base font-semibold leading-snug">{L(s.name)}</span>
+                  <ArrowUpRight className="absolute top-4 end-4 w-4 h-4 text-chrome-300 group-hover:text-white rtl:-scale-x-100" />
+                </Link>
+              </ScrollReveal>
+            );
+          })}
         </div>
       </section>
-      <Marquee items={CITY_LIST} />
 
-      <Scene
-        image={FINAL_IMG}
-        title={L(H.final_title)}
-        body={L(H.final_body)}
-        primary={{ to: '/services#book-call', label: L(H.final_book) }}
-        secondary={{ to: '/contact', label: t.cta.contact }}
-        testid="home-final"
-      />
+      <section className="container-prose pt-20 sm:pt-28" data-testid="home-cases">
+        <ScrollReveal className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="sl-h2">{L(V.cases_title)}</h2>
+          <Link to="/case-studies" className="text-sm text-white inline-flex items-center gap-2 hover:text-chrome-200" data-testid="home-cases-all">{L(H.cases_all)} <ArrowRight className="w-4 h-4 rtl:rotate-180" /></Link>
+        </ScrollReveal>
+        <div className="mt-8 grid md:grid-cols-3 gap-4 lg:gap-6">
+          {FEATURED.map(getCaseBySlug).filter(Boolean).map((c, i) => (
+            <ScrollReveal key={c.slug} delay={i * 100} className="h-full"><CaseCard c={c} testid={`home-case-${c.slug}`} /></ScrollReveal>
+          ))}
+        </div>
+      </section>
+
+      <section className="container-prose pt-20 sm:pt-28" data-testid="home-map">
+        <ScrollReveal>
+          <h2 className="sl-h2">{L(H.map_title)}</h2>
+          <p className="mt-3 text-chrome-200 text-base sm:text-lg max-w-2xl">{L(H.map_body)}</p>
+        </ScrollReveal>
+        <ScrollReveal delay={150} className="mt-8 sl-card p-4 sm:p-8"><WorldMap /></ScrollReveal>
+      </section>
+
+      <section className="container-prose py-20 sm:py-28" data-testid="home-final">
+        <ScrollReveal className="sl-card p-8 sm:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div>
+            <h2 className="sl-h2">{L(H.final_title)}</h2>
+            <p className="mt-3 text-chrome-200 text-base sm:text-lg max-w-xl">{L(H.final_body)}</p>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link to="/services#book-call" className="btn-primary sl-btn" data-testid="home-final-book">{L(H.final_book)}</Link>
+            <Link to="/contact" className="btn-secondary sl-btn" data-testid="home-final-contact">{t.cta.contact}</Link>
+          </div>
+        </ScrollReveal>
+      </section>
     </main>
   );
 }
