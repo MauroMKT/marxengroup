@@ -10,7 +10,7 @@ import sys
 from datetime import date
 from pathlib import Path
 
-SITE = "https://marxen-transform.preview.emergentagent.com"
+SITE = "https://marxengroup.com"
 DEFAULT_LOCALE = "it"
 LOCALES = ["it", "en", "es", "fr", "de", "pt", "ru", "zh", "ar"]
 TODAY = date.today().isoformat()

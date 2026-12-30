@@ -14,8 +14,24 @@ EMAIL_REPLY_TO = None
 BILLING_CODES = ("insufficient_credits", "integration_disabled", "daily_limit_reached")
 
 
+async def _send_resend(key: str, to: list[str], subject: str, html: str, idempotency_key: str | None) -> str:
+    headers = {"Authorization": f"Bearer {key}"}
+    if idempotency_key:
+        headers["Idempotency-Key"] = idempotency_key[:256]
+    payload = {"from": os.environ["EMAIL_FROM"], "to": to, "subject": subject, "html": html}
+    async with httpx.AsyncClient(timeout=30) as client:
+        resp = await client.post("https://api.resend.com/emails", headers=headers, json=payload)
+    if resp.status_code in (200, 202):
+        return resp.json().get("id", "")
+    logger.error("Resend send failed: %s %s", resp.status_code, resp.text[:200])
+    raise HTTPException(429 if resp.status_code == 429 else 502, "Failed to send email")
+
+
 async def send_email(*, to: list[str], subject: str, html: str, idempotency_key: str | None = None) -> str:
     _assert_safe_email(subject, html)
+    own_key = os.environ.get("RESEND_API_KEY")
+    if own_key:
+        return await _send_resend(own_key, to, subject, html, idempotency_key)
     key = os.environ.get("EMERGENT_EMAIL_KEY")
     if not key:
         raise HTTPException(503, "Email is not configured yet")

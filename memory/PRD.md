@@ -141,3 +141,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - BlogDetailPage: apertura testo, meta in una riga, immagine arrotondata, sidebar sticky a linee (overflow-x-clip), correlati a righe; liste numerate nel markdown; rimossi tag (erano solo in italiano)
 - Header: spazio garantito tra menu e selettore lingua (verificato 7 lingue, 1280–1920)
 - Verifica: screenshot + misure overflow (self-test, no testing agent)
+
+## 2026-12-30 — Preparazione VPS Hostinger (marxengroup.com)
+- URL canonico/SEO/sitemap ora https://marxengroup.com (jsonld.js, SEOHead.js, generate_seo.py; sitemap rigenerata 765 URL)
+- emailer.py: se RESEND_API_KEY presente usa Resend diretto (mittente EMAIL_FROM), altrimenti email gestita Emergent
+- deploy/: install.sh (Ubuntu: nginx, node20, yarn, mongodb 8, venv, build, systemd), nginx-marxen.conf, marxen-backend.service, backend.env.example
+- Clerk proprio: chiavi pk_live/sk_live + proxy /api/__clerk già supportato

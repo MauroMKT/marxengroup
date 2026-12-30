@@ -1,7 +1,7 @@
 // schema.org JSON-LD builders used by SEOHead.
 // All builders return plain JSON objects (no @context); SEOHead wraps them.
 
-const SITE = 'https://marxen-transform.preview.emergentagent.com';
+const SITE = 'https://marxengroup.com';
 const DEFAULT_LOCALE = 'it';
 const ORG_ID = `${SITE}/#organization`;
 const LOGO = 'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png';

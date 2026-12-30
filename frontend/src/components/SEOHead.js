@@ -59,9 +59,9 @@ function addJsonLd(obj) {
 // Sitewide Organization payload — emitted on every page.
 const ORG_NODE = {
   '@type': 'Organization',
-  '@id': 'https://marxen-transform.preview.emergentagent.com/#organization',
+  '@id': 'https://marxengroup.com/#organization',
   name: 'Marxen Group',
-  url: 'https://marxen-transform.preview.emergentagent.com/',
+  url: 'https://marxengroup.com/',
   logo: 'https://customer-assets.emergentagent.com/job_ad6efc3b-d3b6-480c-9493-bf203d365a7b/artifacts/ufpud4ok_logo-marxen-fase-1.png',
   sameAs: [],
   contactPoint: [
@@ -82,7 +82,7 @@ const ORG_NODE = {
 };
 
 function buildLocaleUrl(pathname, code) {
-  const url = new URL(pathname, SITE_ORIGIN || 'https://marxen-transform.preview.emergentagent.com');
+  const url = new URL(pathname, SITE_ORIGIN || 'https://marxengroup.com');
   if (code === DEFAULT_LOCALE) {
     url.searchParams.delete('lang');
   } else {
