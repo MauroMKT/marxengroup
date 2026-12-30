@@ -5,9 +5,9 @@ import { useI18n } from '../../i18n/I18nContext';
 import Reveal from '../Reveal';
 import { localized, MACRO_CATEGORIES } from '../../data/services';
 import { CASE_STUDIES } from '../../data/cases';
-import { SECTORS } from '../../data/extras';
 import { HOME_TEXT, HOME_V4 } from '../../data/home';
 import { RE_TEXT, RE_PATH } from '../../data/realEstate';
+import { CaseRow, SectorGrid } from '../ListRows';
 
 export const HERO_IMG =
   'https://images.unsplash.com/photo-1645451365229-676df30167f0?crop=entropy&cs=srgb&fm=jpg&w=2400&q=85';
@@ -142,14 +142,7 @@ export const HomeSectors = () => {
           body={L(HOME_TEXT.sectors_body)}
           action={<Link to="/sectors" className="link-chrome mt-5 text-xs uppercase tracking-[0.25em] font-semibold text-chrome-100" data-testid="home-sectors-all">{L(HOME_TEXT.sectors_all)} <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" /></Link>}
         />
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-white/10 border border-white/10 rounded-2xl overflow-hidden">
-          {SECTORS.map((s) => (
-            <Link key={s.slug} to={`/sectors/${s.slug}`} className="group bg-navy-950 p-6 lg:p-7 flex items-center justify-between gap-4 transition-colors duration-300 hover:bg-navy-900" data-testid={`home-sector-${s.slug}`}>
-              <span className="text-white text-[1.05rem]">{L(s.name)}</span>
-              <ArrowRight className="w-4 h-4 text-chrome-400 transition-transform duration-300 group-hover:translate-x-1 group-hover:text-white rtl:rotate-180" />
-            </Link>
-          ))}
-        </div>
+        <SectorGrid />
       </div>
     </section>
   );
@@ -170,18 +163,7 @@ export const HomeCases = () => {
           action={<Link to="/case-studies" className="link-chrome mt-5 text-xs uppercase tracking-[0.25em] font-semibold text-chrome-100" data-testid="featured-cases-cta">{L(HOME_TEXT.cases_all)} <ArrowUpRight className="w-4 h-4 rtl:-scale-x-100" /></Link>}
         />
         <div className="border-t border-white/10">
-          {cases.map((c, i) => (
-            <Reveal key={c.slug} delay={i * 70}>
-              <Link to={`/case-studies/${c.slug}`} className="group grid grid-cols-12 gap-3 lg:gap-8 py-7 border-b border-white/10 items-center row-hover" data-testid={`featured-case-${c.slug}`}>
-                <span className="col-span-12 lg:col-span-3 text-[0.7rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{c.city} · {L(c.countryLabel)}</span>
-                <span className="col-span-12 lg:col-span-6 font-display text-xl sm:text-2xl text-white leading-snug">{L(c.title)}</span>
-                {c.kpis?.[0] && (
-                  <span className="col-span-10 lg:col-span-2 text-chrome-100 text-sm"><span className="text-white font-semibold text-lg me-2" dir="ltr">{c.kpis[0].value}</span>{L(c.kpis[0].label)}</span>
-                )}
-                <span className="col-span-2 lg:col-span-1 flex justify-end"><ArrowUpRight className="w-5 h-5 text-chrome-300 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1 group-hover:text-white rtl:-scale-x-100" /></span>
-              </Link>
-            </Reveal>
-          ))}
+          {cases.map((c, i) => <CaseRow key={c.slug} c={c} i={i} testid={`featured-case-${c.slug}`} />)}
         </div>
       </div>
     </section>

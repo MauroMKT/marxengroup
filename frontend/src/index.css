@@ -758,3 +758,4 @@ h3.font-display {
 .card-arrow { border-radius: 9999px; }
 @keyframes mega-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 .mega-in { animation: mega-in .28s ease-out both; }
+.chip { border-radius: 9999px; }

@@ -205,7 +205,7 @@ async def translate_body(it_body, locale, max_retries=2):
 # ---------------------- Orchestration ----------------------
 
 async def run():
-    files = ["services.js", "cases.js", "blog.js", "isoQuiz.js", "serviceDetails.js", "legal.js", "extras.js", "home.js", "realEstate.js", "../pages/HomePage.js", "../pages/AboutPage.js", "../pages/ContactPage.js", "../pages/CaseDetailPage.js", "../pages/ServiceDetailPage.js", "../pages/BlogDetailPage.js"]
+    files = ["services.js", "cases.js", "blog.js", "isoQuiz.js", "serviceDetails.js", "legal.js", "extras.js", "home.js", "realEstate.js", "serviceDeep.js", "../pages/HomePage.js", "../pages/AboutPage.js", "../pages/ContactPage.js", "../pages/CaseDetailPage.js", "../pages/ServiceDetailPage.js", "../pages/BlogDetailPage.js"]
     all_short_it = set()
     for f in files:
         text = (DATA_DIR / f).read_text(encoding="utf-8")

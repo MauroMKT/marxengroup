@@ -80,10 +80,10 @@ export const MethodSteps = () => {
   );
 };
 
-export const FaqList = ({ macroSlug }) => {
+export const FaqList = ({ macroSlug, extra = [] }) => {
   const { locale } = useI18n();
-  const items = FAQ[macroSlug];
-  if (!items) return null;
+  const items = [...extra, ...(FAQ[macroSlug] || [])];
+  if (!items.length) return null;
   return (
     <section className="container-prose mt-20 lg:mt-28 grid lg:grid-cols-12 gap-8 lg:gap-12" data-testid="service-faq">
       <Reveal className="lg:col-span-4">
