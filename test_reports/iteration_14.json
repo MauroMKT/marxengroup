@@ -1,0 +1,33 @@
+{
+  "summary": "Frontend-only test of the new PageHero on /about, /contact, /case-studies and /case-studies/:slug, the new sector-articles section, responsive layout (1920/1280/768/390) in it/de/ar plus a title-overflow scan of all 19 cases in 9 languages, and regression checks. Most features work. Found and FIXED 1 HIGH bug: on /contact in Arabic (RTL) the page was about 10,700px wide at every viewport, caused by the honeypot's left:-10000px. Found 1 MEDIUM bug, not fixed: long words in case-detail hero titles are cut off at 390px in 41 of 171 case/language combinations, mostly German and Russian. Some CTA labels are wrong (minor).",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ContactPage honeypot", "issue": "FIXED BY TESTER. The honeypot wrapper used position:absolute; left:-10000px. In RTL (ar) this made the document scrollable sideways (scrollWidth 10366 at 390, 10744 at 768, 10705 at 1280). I changed it to insetInlineStart:'-10000px'. The page is now 390/768/1280 wide in ar, it and en, and #website-url is still present.", "selector": "#website-url", "priority": "HIGH (fixed)"},
+      {"component": "PageHero title (.sl-hero) on case detail", "issue": "At 390px the minimum font size of clamp(2.6rem,…) is 41.6px. Long uppercase words do not fit in the 342px content width and get cut off by the section's overflow-hidden (scrollWidth stays 390, so there is no scrollbar, but the text is clipped). Examples of the right edge: de sviluppatore-iso-milano 748px, de fondo-residenziale-madrid 612, de pampa-foods-argentina 608, ru pampa-foods-argentina 649, ru agroalimentare-iso14001-spagna 624, de residenze-batumi-georgia 397 ('INTERNATIONALER'), it lattanzio-italy 400, es moda-italiana-usa-retail 423. Affected: 12 de, 4 it, 1 en, 2 fr, 5 es, 14 ru and 3 pt combinations. About, contact and cases heroes are fine in all 9 languages. Fix: lower the mobile minimum (e.g. clamp(1.9rem, 6.4vw, 5.6rem)) or add a smaller size for the case-hero, and/or add overflow-wrap:anywhere; hyphens:auto to .sl-hero (html lang is set).", "selector": "[data-testid=case-hero-title]", "priority": "MEDIUM"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/case-studies hero", "issues": ["The primary button cases-hero-action-0 is labelled 'ALL' (t.cases.filter_all). As a hero CTA it reads oddly. It only scrolls to #cases-list and does not reset the filter. Use a label like 'Explore the cases'."]},
+      {"screen": "/contact hero", "issues": ["contact-hero-action-0 is labelled 'SEND MESSAGE' but only scrolls to the form. contact-hero-action-1 is labelled 'SERVICES' but goes to /services#book-call (booking). Labels like 'Write to us' and 'Book the free call' would match the actions."]},
+      {"screen": "/case-studies hero (mobile, zh)", "issues": ["The grey subtitle has low contrast where it sits on the bright part of the Madrid image at 390px. Consider a stronger bottom shade or a lighter subtitle color."]},
+      {"screen": "Mobile heroes", "issues": ["The cookie banner covers the lower hero (title/CTAs) on the first visit until it is dismissed. Accepting it works, so it does not block permanently. Same behavior as before."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Fix case-detail hero titles being cut off at 390px for long words (de/ru/it/es/pt/fr): lower the .sl-hero mobile minimum font size and/or add overflow-wrap:anywhere + hyphens:auto",
+    "Rename hero CTA labels: cases-hero-action-0 ('All'), contact-hero-action-0 ('Send message' only scrolls), contact-hero-action-1 ('Services' goes to booking)",
+    "Optional: improve the cases-hero subtitle contrast on mobile"
+  ],
+  "critical_code_review_comments": [
+    "Any off-screen hiding that uses physical left:-Npx breaks RTL layouts. Use inset-inline-start or a clip-based visually-hidden pattern (applied to the ContactPage honeypot).",
+    "PageHero's section has overflow-hidden, so title overflow is clipped silently instead of showing a scrollbar. Scrollbar-based overflow checks miss it, so check text rects."
+  ],
+  "updated_files": ["/app/frontend/src/pages/ContactPage.js"],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "90%"},
+  "seed_data_creation": "None. The contact form and bookings were not submitted. Only typed into the name field.",
+  "retest_needed": true,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Verified passing: about/contact/cases/case heroes start at top 0 (header transparent over the image, no empty band), image is full width (1920x1080 about; 78svh on contact/cases), uppercase white titles with italic accent. about-hero-action-0 -> /services#book-call (scrolls, #book-call top 266), action-1 -> /case-studies. contact-hero-action-0 (#contact-form) scrolls the form to top 112, inputs are typeable, honeypot present, action-1 -> booking scroll OK. cases-hero-action-0 scrolls to the filters (top 112), action-1 is booking. Filters: all=19, BD=7. Case detail: hero uses the case image, back link -> /case-studies, meta shows city/year/sector, macro link, 3 related cases and contact CTA present. Sector articles: moda, real-estate (exact 3 slugs) and tecnologia-finanza-salute each show 3 blog-card-<slug> with /blog/<slug> hrefs; clicking opens the article at scrollY 0. Label translated in en/de/ar/zh/es. RTL ar: titles and buttons right-aligned. Buttons are side by side at >=768 and stacked full width at 390. Regression: home hero slide click, hero-primary-cta -> /services#book-call scroll, booking-widget present, /blog 18 cards, all footer internal links render. No page errors."
+}

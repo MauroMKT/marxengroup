@@ -5,6 +5,8 @@ import { MACRO_CATEGORIES, localized } from '../data/services';
 import { createLead } from '../lib/api';
 import Reveal from '../components/Reveal';
 import { PageHero } from '../components/PageHero';
+import { PAGE_TEXT } from '../data/home';
+import { BOOKING_TEXT } from '../data/extras';
 import SEOHead from '../components/SEOHead';
 import { contactPageSchema } from '../lib/jsonld';
 import { Send, CheckCircle2, AlertTriangle, Mail, MapPin, Phone } from 'lucide-react';
@@ -79,7 +81,7 @@ export default function ContactPage() {
         title={t.contact.title_a}
         accent={t.contact.title_b}
         subtitle={t.contact.subtitle}
-        actions={[{ href: '#contact-form', label: t.contact.submit || t.cta.contact }, { to: '/services#book-call', label: t.nav.services }]}
+        actions={[{ href: '#contact-form', label: localized(PAGE_TEXT.write_us, locale) }, { to: '/services#book-call', label: localized(BOOKING_TEXT.cta, locale) }]}
         tall={false}
         testid="contact-hero"
       />
@@ -121,7 +123,7 @@ export default function ContactPage() {
                 aria-hidden="true"
                 style={{
                   position: 'absolute',
-                  left: '-10000px',
+                  insetInlineStart: '-10000px',
                   width: '1px',
                   height: '1px',
                   overflow: 'hidden',

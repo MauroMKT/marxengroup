@@ -48,6 +48,7 @@ export default function CaseDetailPage() {
         eyebrow={macro && localized(macro.name, locale)}
         title={localized(c.title, locale)}
         testid="case-hero"
+        small
         back={
           <Link to="/case-studies" className="inline-flex items-center gap-2 text-chrome-200 text-xs uppercase tracking-[0.2em] hover:text-white mb-8" data-testid="case-detail-back">
             <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {t.cases.eyebrow}

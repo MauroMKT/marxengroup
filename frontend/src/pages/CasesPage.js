@@ -7,6 +7,7 @@ import SEOHead from '../components/SEOHead';
 import { FilterChips } from '../components/FilterChips';
 import { CaseCard } from '../components/CaseCard';
 import { PageHero } from '../components/PageHero';
+import { HOME_TEXT } from '../data/home';
 
 export default function CasesPage() {
   const { t, locale } = useI18n();
@@ -30,7 +31,7 @@ export default function CasesPage() {
         eyebrow={t.cases.eyebrow}
         title={t.cases.title}
         subtitle={t.cases.subtitle}
-        actions={[{ href: '#cases-list', label: t.cases.filter_all }, { to: '/services#book-call', label: t.cta.contact }]}
+        actions={[{ href: '#cases-list', label: localized(HOME_TEXT.cases_all, locale) }, { to: '/services#book-call', label: t.cta.contact }]}
         tall={false}
         testid="cases-hero"
       />

@@ -693,7 +693,8 @@ h3.font-display {
   color: #fff;
   text-shadow: 0 2px 24px rgba(0, 0, 0, 0.35);
 }
-.sl-hero { font-size: clamp(2.6rem, 6.4vw, 5.6rem); }
+.sl-hero { font-size: clamp(1.9rem, 6.4vw, 5.6rem); overflow-wrap: break-word; hyphens: auto; }
+.sl-hero-sm { font-size: clamp(1.7rem, 4.4vw, 4.2rem); }
 .sl-hero .font-display { font-family: 'Playfair Display', serif; font-weight: 600; letter-spacing: -0.02em; }
 .scene-title { font-size: clamp(2rem, 4.6vw, 4rem); }
 .sl-btn { min-width: 13rem; justify-content: center; padding-top: 1rem; padding-bottom: 1rem; }

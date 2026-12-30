@@ -62,5 +62,6 @@ export const PAGE_TEXT = {
   sector_services: { it: 'Servizi per questo settore', en: 'Services for this sector' },
   other_sectors: { it: 'Altri settori', en: 'Other sectors' },
   related_cases: { it: 'Casi studio correlati', en: 'Related case studies' },
+  write_us: { it: 'Scrivici', en: 'Write to us' },
   explore_sector: { it: 'Scopri il settore', en: 'Explore the sector' },
 };

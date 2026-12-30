@@ -96,3 +96,8 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - 3 articoli blog moda (ecommerce-moda-vendita-diretta-2026, brand-moda-italiano-stati-uniti, sostenibilita-filiera-moda-iso-14001) tradotti 9 lingue; 18 articoli; sitemap 84 route
 - Fix header: opacità sfondo non valida (/92 -> /95)
 - Hero: foto con movimento cinematografico (zoom e panoramiche diverse per città, bagliore caldo, grana pellicola), scelto dall utente al posto del video
+
+## 2026-12 — Pagine interne stile Starlink + articoli nei settori
+- PageHero (components/PageHero.js) a tutto schermo su Chi siamo, Contatti, Casi studio e dettaglio caso (titolo ridotto sl-hero-sm, a capo con sillabazione)
+- SECTORS[].posts: 3 articoli per settore mostrati in /sectors/:slug (sector-articles)
+- Fix tester: honeypot contatti in RTL causava scroll orizzontale (insetInlineStart)
