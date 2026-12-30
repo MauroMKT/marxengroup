@@ -128,3 +128,10 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - Marketing immobiliare: aggiunti 'Campagne per venditori' e 'Ricerca agenti immobiliari' (sezione offer-extras pagina riservata, opzioni form, includes sotto-servizio, riga spec in Home)
 - Header: mega menu stile Starlink (components/header/MegaMenu.js) per Servizi (3 colonne + card Marketing immobiliare) e Settori; mobile con accordion; CTA header nascosta sotto 1280px
 - Tester iteration_18: 100% dopo fix (parole lunghe DE, altezza pannello, card); fix extra: un solo elemento attivo, ArrowDown nel pannello, chiusura menu mobile, bidi arabo
+
+## 2026-12-30 — Settori/Casi/Blog stile pulito + servizi ampliati
+- components/ListRows.js (CaseRow, BlogRow, SectorGrid, SideBlock, NumberedRows) usati da Home, Settori, Dettaglio settore, Casi, Blog, Sotto-servizi
+- Settori: elenco a righe numerate; dettaglio settore apertura testo + 1 immagine arrotondata + blocchi a righe
+- Casi: righe con filtri; Blog: articolo in evidenza + righe
+- Sotto-servizi (26): nuova apertura pulita + sezioni Il servizio (2 paragrafi + tempi), Per chi è, Cosa include, Cosa ottieni, 2 FAQ specifiche (data/serviceDeep.js generato con scripts/gen_service_deep.py, tradotto 9 lingue)
+- Metodo in 4 fasi a linee; tester iteration_19: 99%, fix applicati

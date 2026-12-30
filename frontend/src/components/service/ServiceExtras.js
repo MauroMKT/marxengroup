@@ -64,11 +64,11 @@ export const MethodSteps = () => {
           {L(SERVICE_TEXT.method_title, locale)}
         </h2>
       </Reveal>
-      <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+      <ol className="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
         {METHOD.map((s, i) => (
-          <Reveal key={i} delay={i * 90} as="li" className="relative rounded-2xl bg-navy-900 border border-white/10 p-6 sm:p-7 h-full">
+          <Reveal key={i} delay={i * 90} as="li" className="relative border-t border-white/20 pt-6 h-full">
             <div className="flex items-baseline justify-between">
-              <span className="font-display text-5xl text-chrome leading-none">0{i + 1}</span>
+              <span className="text-chrome-400 text-sm font-semibold tracking-[0.2em]" dir="ltr">0{i + 1}</span>
               <span className="text-xs text-chrome-300">{L(s.time, locale)}</span>
             </div>
             <h3 className="font-display text-xl text-white mt-6">{L(s.title, locale)}</h3>

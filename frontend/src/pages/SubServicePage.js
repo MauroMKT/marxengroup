@@ -106,7 +106,7 @@ export default function SubServicePage() {
           <div className="grid md:grid-cols-3 gap-8 lg:gap-10">
             {deep.outcomes.map((o, i) => (
               <Reveal key={i} delay={i * 90} className="border-t border-white/20 pt-6">
-                <h3 className="font-display text-2xl text-white leading-tight">{L(o.t)}</h3>
+                <h3 className="font-display text-xl lg:text-2xl text-white leading-tight break-words hyphens-auto">{L(o.t)}</h3>
                 <p className="mt-3 text-chrome-300 leading-relaxed">{L(o.b)}</p>
               </Reveal>
             ))}

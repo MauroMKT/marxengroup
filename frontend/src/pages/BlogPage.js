@@ -38,9 +38,11 @@ export default function BlogPage() {
 
       <section className="container-prose mt-10">
         {featured && <Reveal><BlogCard p={featured} featured /></Reveal>}
-        <div className="mt-14 border-t border-white/10" data-testid="blog-grid">
-          {rest.map((p, i) => <BlogRow key={p.slug} p={p} i={i} />)}
-        </div>
+        {rest.length > 0 && (
+          <div className="mt-14 border-t border-white/10" data-testid="blog-grid">
+            {rest.map((p, i) => <BlogRow key={p.slug} p={p} i={i} />)}
+          </div>
+        )}
       </section>
     </main>
   );

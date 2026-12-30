@@ -18,7 +18,7 @@ export const CaseRow = ({ c, i = 0, testid }) => {
     <Reveal delay={(i % 6) * 60}>
       <Link to={`/case-studies/${c.slug}`} className="group grid grid-cols-12 gap-3 lg:gap-8 py-7 border-b border-white/10 items-center row-hover" data-testid={testid || `case-row-${c.slug}`}>
         <span className="col-span-12 lg:col-span-3 text-[0.7rem] uppercase tracking-[0.22em] text-chrome-300 font-semibold">{c.city} · {L(c.countryLabel)} · {c.year}</span>
-        <span className="col-span-12 lg:col-span-6 font-display text-xl sm:text-2xl text-white leading-snug break-words hyphens-auto">{L(c.title)}</span>
+        <span className="col-span-12 lg:col-span-6 font-display text-xl sm:text-2xl text-white leading-snug break-words max-sm:hyphens-auto">{L(c.title)}</span>
         {c.kpis?.[0] && (
           <span className="col-span-10 lg:col-span-2 text-chrome-100 text-sm"><span className="text-white font-semibold text-lg me-2" dir="ltr">{c.kpis[0].value}</span>{L(c.kpis[0].label)}</span>
         )}

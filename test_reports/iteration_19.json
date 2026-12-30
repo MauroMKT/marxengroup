@@ -1,0 +1,31 @@
+{
+  "summary": "Frontend-only test of the new clean style on Sectors, Sector detail, Case studies and Blog, plus the expanded sub-service pages. No forms were submitted. STATIC DATA CHECK (node): SERVICE_DEEP has 26 entries that match the 26 sub-service slugs in services.js. Each has 2 overview paragraphs, 3 forWho rows, 3 outcomes, a timing and 2 FAQs. All 421 {it,en} strings (and DEEP_TEXT) have an overlay translation in es/fr/de/pt/ru/zh/ar. None of those translations is identical to the IT or EN source. UI CHECK, ALL 26 SUB-SERVICES (1280px, locales rotated so every locale was covered): every page renders the back link, title, rounded image, subservice-overview (2 paragraphs + subservice-timing), subservice-for-who (3 rows), subservice-includes (3 rows; 6 for real-estate-marketing), subservice-outcomes (3 columns), method, subservice-cases (3 rows), #book-call booking and 5 service-faq-item-* (the 2 service-specific questions come first and are in the current locale). subservice-others shows 8 or 7 links. AR is dir=rtl. No Italian words in non-IT text, no page errors. OVERFLOW: 8 key pages x de/ru/ar/fr x 390/768/1280/1920 had no horizontal overflow. One heading overflowed: at 768 in RU, the subservice-outcomes h3 (text-2xl in a 3-column grid) ran past its column on real-estate-marketing. I FIXED it (text-xl lg:text-2xl break-words hyphens-auto). After the fix, all 26 sub-services x ru/de/fr/pt/es at 768 are clean. SECTORS: /sectors shows the PageIntro, 8 numbered sector-<slug> rows (each with name, intro, 3 service names and an arrow), and the home-cta-strip at the end. Clicking a row opens /sectors/<slug>. All 8 sector details render sector-back (/sectors), sector-title, sector-book (scrolls to #book-call), 1 image, sector-challenges (3 rows), sector-page-service-* (3-4 rows; clicking one opens the sub-service), sector-page-case-* (1-3), sector-articles (3), booking, and sector-other-* (7). CASES: the counts on the filter pills match the rows shown: all 19, marketing 7, business development 7, SIG 5. Each row shows city · country · year, title, KPI and an arrow, and opens the case detail. BLOG: Tutti 18 = 1 featured card + 17 blog-row-*, and the filtered counts are correct. Each row shows date · read time, category, title and excerpt, and opens the post. HOME: 5 featured-case-* rows and 8 home-sector-* links render. Design is consistent with the Home style: thin rules, side labels, Playfair headings and good contrast.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "SubServicePage outcomes h3", "issue": "At 768 in RU, long words in the 3-column outcomes grid ran past their column. FIXED by testing agent.", "selector": "[data-testid=subservice-outcomes] h3", "priority": "LOW"}
+    ],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "Sectors", "issues": ["There are 8 sectors, not the 9 in the brief (SECTORS in extras.js). /sectors/industria redirects to /sectors because the real slug is industria-manifattura."]},
+      {"screen": "Blog filter Sistemi Integrati (1 post)", "issues": ["Only the featured card shows, followed by an empty blog-grid with a lone border-t line. Hide blog-grid when rest is empty."]},
+      {"screen": "Sub-service", "issues": ["The MethodSteps section still uses boxed cards, while the rest of the page now uses line-based rows. A slight style break; optional.", "hyphens-auto splits words on wide desktop in case rows (e.g. 'in-dustrial'). Consider applying hyphens only below sm."]}
+    ]
+  },
+  "test_report_links": [],
+  "action_items": [
+    "Optional: hide the empty blog-grid border when a filter only has the featured post",
+    "Optional: add a 9th sector if the user expects 9",
+    "Optional: limit hyphens-auto to small screens for case/blog row titles"
+  ],
+  "critical_code_review_comments": [
+    "serviceDeep.js is 1442 lines (data only). Consider splitting it per macro.",
+    "Related cases on sub-service pages are picked by macro (getCasesByMacro), not by sub-service, so all 9 marketing sub-services show the same 3 cases. Acceptable, but generic."
+  ],
+  "updated_files": ["/app/frontend/src/pages/SubServicePage.js"],
+  "success_rate": {"backend": "N/A", "frontend": "99%"},
+  "seed_data_creation": "none",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Use ?lang=xx and wait_until='domcontentloaded'. The cookie button is 'Accetta tutti' in IT and 'Accept all' in EN, or remove [data-testid*=cookie] instead. The sectors final CTA is data-testid=home-cta-strip. Sector slugs: real-estate, moda, retail-ecommerce, industria-manifattura, agroalimentare, tecnologia-finanza-salute, costruzioni-energia, turismo-hospitality. Sub-service rows in NumberedRows are '.grid.grid-cols-12' inside each section testid. The overlay translations are keyed by the IT string in data/i18n_overlay.json."
+}
