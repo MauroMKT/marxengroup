@@ -50,3 +50,12 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 
 ## 2026-12 — Casi studio QHSE
 - Aggiunti 3 casi studio macro sistemi-integrati-gestione: ISO 9001 (Brescia, IT), ISO 45001 (Arequipa, PE), ISO 14001 (Valencia, ES); tradotti in 9 lingue; sitemap 333 URL
+
+## 2026-12 — PWA, avviso email, questionario ISO
+- PWA: manifest.json, sw.js (network-first, offline fallback), icone 192/512/maskable/apple; pulsante Installa app nel footer (Android prompt / hint iOS)
+- Email al titolare per ogni lead (Emergent managed email, backend/emailer.py, background task); destinatario env OWNER_NOTIFY_EMAIL (ora delivered@resend.dev, DA SOSTITUIRE con indirizzo reale)
+- Questionario /iso-readiness: ISO 9001/14001/45001, 8 domande, punteggio, livelli, priorità, form lead con quiz salvato; CTA su pagina servizio QHSE e link footer; tradotto 9 lingue
+- Sicurezza: IP rate-limit dal 3° hop da destra di X-Forwarded-For (anti-spoof); rimosso GET /api/leads pubblico
+- Pipeline traduzioni ora su anthropic claude-sonnet-5-5 (gpt-5 dismesso)
+## Backlog
+- Indirizzo email reale del titolare; area admin protetta per consultare i lead; pagine privacy/termini/cookie reali

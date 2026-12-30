@@ -227,7 +227,6 @@ export const QUIZ_TEXT = {
   },
   choose: { it: 'Scegliete la norma', en: 'Choose the standard' },
   question: { it: 'Domanda', en: 'Question' },
-  of: { it: 'di', en: 'of' },
   back: { it: 'Indietro', en: 'Back' },
   restart: { it: 'Ricomincia', en: 'Start again' },
   score: { it: 'Il vostro punteggio', en: 'Your score' },

@@ -1,0 +1,40 @@
+{
+  "summary": "Iteration 8: tested PWA, owner email on new leads, and the ISO readiness quiz. Backend: 18/18 pytest passed. The manifest is valid and all 4 PNG icons load. sw.js and the sitemap's /iso-readiness entries are served, and index.html links the manifest and apple-touch-icon. A plain lead and a quiz lead each return 201, and the backend log shows a 202 from the email proxy plus 'Lead notification sent for <id>'. A honeypot lead sends no email and is not saved. An invalid quiz standard, a score of 101 or -1, or a level longer than 60 characters returns 422. The time-trap returns 400. Extra to/subject/html fields are ignored. Frontend: IT quiz flow checked end to end. Counter and back button work. Scores are correct: answers summing to 12/16 give 75% 'Pronti per la certificazione' with 3 gaps; 9/16 gives 56% 'Sulla buona strada' with 5 gaps; all No gives 0% with 8 gaps; all Yes gives 100% with the no-gaps text; all Partly gives 50%. Restart works. The lead form posts the quiz {standard, score, level} and shows iso-lead-success. A submit under 3s gets 400 and shows iso-lead-error, as expected. The service worker registers with no console errors. On desktop Chrome the install button is hidden, as expected. With an iOS user agent it shows and the hint toggles on and off. The CTA appears on /services/sistemi-integrati-gestione only, and both the CTA and the footer link go to /iso-readiness. Translations checked in fr, de, ar, zh, en, es, pt and ru: no Italian left (pt 'Ambiente' is correct Portuguese). AR is dir=rtl with Arabic text and the arrows flipped. No horizontal overflow on mobile. The /contact form regression passes: 201, success shown, email sent. 4 real emails sent in total.",
+  "backend_issues": {
+    "critical": [],
+    "minor": [
+      {"endpoint": "POST /api/leads", "issue": "The rate limit can be bypassed. _client_ip() uses the FIRST X-Forwarded-For value, which the client controls. Tests sent different spoofed XFF headers through the public ingress and each one got its own bucket. So a bot can skip the 5/hour/IP limit and flood the owner inbox and the email quota. Use the right-most trusted hop, or the ingress-provided real IP."},
+      {"endpoint": "GET /api/leads", "issue": "Not authenticated: it exposes all lead PII (name, email, phone, message, quiz) to anyone. This was already there, but it matters more now that leads contain more data."}
+    ]
+  },
+  "frontend_issues": {
+    "ui_bugs": [],
+    "integration_issues": [],
+    "design_issues": [
+      {"screen": "/iso-readiness?lang=zh", "issues": ["The question counter reads '问题 1 的 8', which is wrong Chinese. Use something like '第 1 题，共 8 题' or '问题 1 / 8'. The overlay key 'di' should be mapped to '/' or the phrase restructured."]}
+    ]
+  },
+  "test_report_links": ["/app/backend/tests/test_iteration8_pwa_notify_quiz.py", "/app/test_reports/pytest/pytest_iter8.xml"],
+  "action_items": [
+    "Fix the zh quiz counter wording ('问题 1 的 8').",
+    "Harden _client_ip against spoofed X-Forwarded-For (rate-limit bypass that leads to email flooding).",
+    "Optional: protect GET /api/leads with auth or remove it.",
+    "Optional: /app/backend/tests/test_marxen_api.py posts leads without elapsed_ms and has a hardcoded fallback BASE_URL. Every run now sends real owner emails, so mock or limit those tests."
+  ],
+  "critical_code_review_comments": [
+    "Email notification runs as a BackgroundTask. A failure is only logged and the lead is still saved. This is fine, but the owner gets no alert if email is down.",
+    "The email template has no form or input, escapes all user values, and its footer names Marxen Group. The only href is mailto:, and there are no external images.",
+    "The quiz sends the level label in Italian on purpose so the owner email is consistent. The visitor's locale is sent separately.",
+    "sw.js is network-first with a static cache name 'marxen-v1' and caches every same-origin GET response, so the cache grows without limit. Consider a limit, or bumping the version on deploys.",
+    "The honeypot response for quiz leads omits quiz (quiz is null in the fake response). Harmless.",
+    "There is no endpoint to delete leads, so test leads cannot be cleaned up via the API."
+  ],
+  "updated_files": ["/app/backend/tests/test_iteration8_pwa_notify_quiz.py"],
+  "success_rate": {"backend": "100% (18/18)", "frontend": "~98% (one zh wording issue)"},
+  "test_credentials": "N/A - no auth in app",
+  "seed_data_creation": "Created leads (no delete API, so they remain in db.leads): TEST_Notify, TEST_QuizNotify, TEST_QuizUI (id 1cf18334-da0e-4fb4-b664-ab4b7f624ea0), TEST_ContactReg (id 97fa5d73-1513-43a6-b999-9e455868bc6b), all with email delivered@resend.dev. Honeypot leads were not saved.",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Each successful POST /api/leads sends a real email to OWNER_NOTIFY_EMAIL (limit about 10 per 10 minutes). Use spoofed X-Forwarded-For values for rate-limit isolation in pytest. In Playwright, wait more than 3s after page load before submitting, or the time-trap returns 400. Browser requests come from ingress IP 34.16.56.64. The quiz overlay translations live in i18n_overlay.json, keyed by the Italian string.",
+  "rca of the issue": "zh counter: QuestionStep builds '{question} {n} {of} {total}' and 'di' is translated literally to '的', which does not work in Chinese word order. XFF bypass: server._client_ip takes split(',')[0] of X-Forwarded-For, which the caller controls."
+}

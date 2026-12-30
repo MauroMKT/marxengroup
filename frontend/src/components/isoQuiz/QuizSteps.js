@@ -35,7 +35,7 @@ export const QuestionStep = ({ question, index, total, onAnswer, onBack }) => {
     <div data-testid="iso-question-step">
       <div className="flex items-center justify-between text-chrome-300 text-xs uppercase tracking-[0.28em]">
         <span data-testid="iso-question-counter">
-          {localized(QUIZ_TEXT.question, locale)} {index + 1} {localized(QUIZ_TEXT.of, locale)} {total}
+          {localized(QUIZ_TEXT.question, locale)} {index + 1} / {total}
         </span>
         <button type="button" onClick={onBack} className="flex items-center gap-2 hover:text-white" data-testid="iso-quiz-back">
           <ArrowLeft className="w-4 h-4 rtl:rotate-180" /> {localized(QUIZ_TEXT.back, locale)}

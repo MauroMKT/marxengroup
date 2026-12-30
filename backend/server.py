@@ -42,7 +42,9 @@ _rate_buckets: dict[str, deque] = {}
 def _client_ip(request: Request) -> str:
     fwd = request.headers.get("x-forwarded-for")
     if fwd:
-        return fwd.split(",")[0].strip()
+        # Chain is [client-supplied..., real client, CDN, load balancer]; ignore spoofable left entries.
+        hops = [h.strip() for h in fwd.split(",") if h.strip()]
+        return hops[-3] if len(hops) >= 3 else hops[0]
     return request.client.host if request.client else "unknown"
 
 
@@ -192,15 +194,6 @@ async def _notify_owner(lead: dict):
         logger.info("Lead notification sent for %s", lead["id"])
     except Exception as e:
         logger.error("Lead notification failed for %s: %s", lead["id"], e)
-
-
-@api_router.get("/leads", response_model=List[Lead])
-async def list_leads(limit: int = 100):
-    if limit < 1 or limit > 500:
-        raise HTTPException(status_code=400, detail="limit must be between 1 and 500")
-    cursor = db.leads.find({}, {"_id": 0}).sort("created_at", -1).limit(limit)
-    items = await cursor.to_list(length=limit)
-    return [Lead(**i) for i in items]
 
 
 app.include_router(api_router)
