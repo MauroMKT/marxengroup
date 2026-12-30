@@ -147,3 +147,9 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - emailer.py: se RESEND_API_KEY presente usa Resend diretto (mittente EMAIL_FROM), altrimenti email gestita Emergent
 - deploy/: install.sh (Ubuntu: nginx, node20, yarn, mongodb 8, venv, build, systemd), nginx-marxen.conf, marxen-backend.service, backend.env.example
 - Clerk proprio: chiavi pk_live/sk_live + proxy /api/__clerk già supportato
+
+## 2026-12-30 — Fix pagina vuota su VPS
+- Causa: ClerkAuthProvider restituiva null finché Clerk non era attivo (VPS senza chiavi Clerk)
+- Fix: se config enabled:false o fetch fallisce 3 volte (~3s) il sito si mostra senza Clerk; /admin, /sign-in, /sign-up protetti da ClerkOnly (messaggio 'Area riservata non ancora attiva')
+- Tester iteration_20: 3/3 ok; fix extra per config 404 verificato
+- VPS: Ubuntu 26.04, Docker (mongo:8 + backend python3.11), nginx host, certbot OK, repo MauroMKT/marxengroup in /var/www/marxen

@@ -34,7 +34,6 @@ export function ClerkOnly({ children }) {
 export default function ClerkAuthProvider({ children }) {
   const navigate = useNavigate();
   const [config, setConfig] = useState(null);
-  const [unavailable, setUnavailable] = useState(false);
   const [disabled, setDisabled] = useState(false);
 
   useEffect(() => {
@@ -46,7 +45,7 @@ export default function ClerkAuthProvider({ children }) {
         return cfg.enabled ? setConfig(cfg) : setDisabled(true);
       } catch {}
       if (cancelled) return;
-      if (attempt >= 20) return setUnavailable(true);
+      if (attempt >= 2) return setDisabled(true);
       setTimeout(() => load(attempt + 1), 1500);
     };
     load();
@@ -54,7 +53,6 @@ export default function ClerkAuthProvider({ children }) {
   }, []);
 
   if (disabled) return children;
-  if (unavailable) return <p style={{ padding: 24 }}>Sign-in is unavailable right now. Refresh the page to try again.</p>;
   if (!config) return null;
   return (
     <ClerkProvider

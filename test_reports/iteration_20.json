@@ -1,0 +1,28 @@
+{
+  "summary": "Frontend-only check of the blank-page fix for self-hosted sites without Clerk, run on the preview URL. (1) Config mocked as {enabled:false}: /, /services, /contact, /blog, /case-studies, /sectors and /private/real-estate-marketing all rendered (h1 present, full text, no page errors). /admin, /sign-in and /sign-up showed [data-testid=auth-disabled] with header and footer, no crash. (2) Real config with Clerk on: public pages render, window.Clerk.loaded is true, /admin and /sign-in show the Clerk widget ('Continue to Marxen Group', Google button readable on dark theme), no auth-disabled message. (3) Config request aborted for about 3s, then enabled:false: the app retried at 0.5s, 2.0s and 3.5s and rendered public pages at about 3.6s. EXTRA RISK FOUND: if /api/clerk/config returns HTTP 404/500 or HTML (for example the VPS reverse proxy does not forward /api, or the backend is down), the whole site stays blank. Measured: body text length 0 after 6s. Worst case is about 30s blank (20 retries x 1.5s), then only 'Sign-in is unavailable'. Public pages never render, so the same blank-page symptom can come back on Hostinger.",
+  "backend_issues": {"critical": [], "minor": []},
+  "frontend_issues": {
+    "ui_bugs": [
+      {"component": "ClerkAuthProvider", "issue": "If the config fetch fails (non-OK status, non-JSON body, network error), the provider returns null for up to about 30s and then shows only 'Sign-in is unavailable'. Public pages are never rendered. Reproduced by fulfilling /api/clerk/config with 404 text/html: page still blank after 6s.", "selector": "body", "priority": "HIGH"}
+    ],
+    "integration_issues": [],
+    "design_issues": []
+  },
+  "test_report_links": [],
+  "action_items": [
+    "In ClerkAuthProvider, do not block public pages on config failure. Option 1: render children without Clerk (same path as disabled) right away or after 1-2 failed attempts, keep retrying in the background, and mount ClerkProvider once enabled:true arrives. Option 2: after retries run out, call setDisabled(true) instead of setting the 'unavailable' full-page message, so only /admin, /sign-in and /sign-up show a fallback.",
+    "Check res.ok before res.json() so a 404/500 is treated as a failure explicitly.",
+    "Optional, not part of this fix: the home page logs a CORS error for https://ipapi.co/country/. The call is blocked in the browser. Move geo lookup to the backend or handle it silently."
+  ],
+  "critical_code_review_comments": [
+    "ClerkAuthProvider.jsx line 58: `if (!config) return null` blanks the whole app while loading and on failure. Public routes do not need Clerk. Only AdminPage and adminUtils (useAuth) and the SignIn/SignUp routes import @clerk/react, and all of them are inside ClerkOnly, so rendering children without Clerk is safe.",
+    "Rendering children first and wrapping ClerkProvider later remounts the route tree once. This is acceptable, but a short initial timeout (about 2s) before falling back avoids a flash."
+  ],
+  "updated_files": [],
+  "success_rate": {"backend": "N/A (skipped)", "frontend": "100% of requested scenarios (3/3); 1 extra robustness issue found"},
+  "seed_data_creation": "None",
+  "test_credentials": "Not needed; no sign-in performed",
+  "retest_needed": false,
+  "should_main_agent_self_test": true,
+  "context_for_next_testing_agent": "Simulate the server-side cases with page.route('**/api/clerk/config'): fulfill enabled:false; abort then fulfill; fulfill 404 HTML. The 404 HTML case is the one still failing. The live site marxengroup.com was not tested."
+}
