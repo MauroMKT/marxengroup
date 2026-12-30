@@ -21,8 +21,8 @@ export const LEGAL_DOCS = {
         id: 'controller',
         title: { it: 'Titolare del trattamento', en: 'Data controller' },
         body: [
-          { it: 'Il titolare del trattamento è [Ragione sociale], con sede legale in [Indirizzo sede legale], P.IVA [Partita IVA].', en: 'The data controller is [Company name], registered office at [Registered address], VAT number [VAT number].' },
-          { it: 'Per qualsiasi richiesta sulla privacy potete scrivere a [Email privacy].', en: 'For any privacy request you can write to [Privacy email].' },
+          { it: 'Il titolare del trattamento è Mauro Ferrante, titolare di Marxen Group, P.IVA (RUC) 15613786217.', en: 'The data controller is Mauro Ferrante, owner of Marxen Group, VAT number (RUC) 15613786217.' },
+          { it: 'Per qualsiasi richiesta sulla privacy potete scrivere a mauro@mauroferrante.com.', en: 'For any privacy request you can write to mauro@mauroferrante.com.' },
         ],
       },
       {
@@ -61,7 +61,7 @@ export const LEGAL_DOCS = {
         id: 'rights',
         title: { it: 'I vostri diritti', en: 'Your rights' },
         body: [
-          { it: 'Potete chiedere in ogni momento accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporvi al trattamento scrivendo a [Email privacy].', en: 'You may at any time request access, rectification, erasure, restriction, portability of your data and object to processing by writing to [Privacy email].' },
+          { it: 'Potete chiedere in ogni momento accesso, rettifica, cancellazione, limitazione, portabilità dei dati e opporvi al trattamento scrivendo a mauro@mauroferrante.com.', en: 'You may at any time request access, rectification, erasure, restriction, portability of your data and object to processing by writing to mauro@mauroferrante.com.' },
           { it: 'Avete inoltre il diritto di presentare reclamo all\'autorità di controllo del vostro paese; in Italia il Garante per la protezione dei dati personali.', en: 'You also have the right to lodge a complaint with the supervisory authority of your country; in Italy, the Garante per la protezione dei dati personali.' },
         ],
       },
@@ -78,7 +78,7 @@ export const LEGAL_DOCS = {
         id: 'owner',
         title: { it: 'Gestore del sito', en: 'Website operator' },
         body: [
-          { it: 'Il sito è gestito da [Ragione sociale], con sede legale in [Indirizzo sede legale], P.IVA [Partita IVA], email [Email contatti].', en: 'The website is operated by [Company name], registered office at [Registered address], VAT number [VAT number], email [Contact email].' },
+          { it: 'Il sito è gestito da Mauro Ferrante, titolare di Marxen Group, P.IVA (RUC) 15613786217, email mauro@mauroferrante.com.', en: 'The website is operated by Mauro Ferrante, owner of Marxen Group, VAT number (RUC) 15613786217, email mauro@mauroferrante.com.' },
         ],
       },
       {
@@ -155,7 +155,7 @@ export const LEGAL_DOCS = {
         body: [
           { it: 'Potete cancellare cookie e dati del sito in qualsiasi momento dalle impostazioni del vostro browser. Bloccare gli strumenti tecnici può impedire di ricordare la lingua scelta.', en: 'You can delete cookies and site data at any time from your browser settings. Blocking technical tools may prevent the site from remembering your chosen language.' },
           { it: 'Al primo accesso un banner vi permette di accettare, rifiutare o personalizzare le categorie Statistiche e Marketing. Potete cambiare scelta in qualsiasi momento dal link Preferenze cookie nel footer.', en: 'On your first visit a banner lets you accept, reject or customise the Statistics and Marketing categories. You can change your choice at any time from the Cookie preferences link in the footer.' },
-          { it: 'Per domande scrivete a [Email privacy].', en: 'For questions write to [Privacy email].' },
+          { it: 'Per domande scrivete a mauro@mauroferrante.com.', en: 'For questions write to mauro@mauroferrante.com.' },
         ],
       },
     ],

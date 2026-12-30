@@ -158,3 +158,6 @@ Multilingual website and mobile app for Marxen Group (international startup): Ma
 - install.sh non sovrascrive più la config nginx di certbot; reinstalla il certificato se manca listen 443
 - Verificato live: Home, sotto-servizi, www, /admin mostra 'Area riservata non ancora attiva'
 - Da fare: Resend (RESEND_API_KEY, EMAIL_FROM con dominio verificato) e Clerk produzione (pk_live/sk_live + proxy https://marxengroup.com/api/__clerk) nel backend/.env della VPS, poi 'docker compose -f /var/www/marxen/deploy/docker-compose.yml up -d' (ricarica env)
+
+## 2026-12-30 — Dati titolare nelle pagine legali
+- legal.js: titolare Mauro Ferrante (Marxen Group), P.IVA (RUC) 15613786217, email mauro@mauroferrante.com; tradotto 9 lingue. Rimane solo [Città del foro] nei Termini (legge italiana)
