@@ -20,8 +20,11 @@ docker run --rm -v "$APP/frontend":/src -w /src node:22 \
 cd "$APP/deploy"
 docker compose up -d --build
 
-cp "$APP/deploy/nginx-marxen.conf" /etc/nginx/sites-available/marxen
+[ -f /etc/nginx/sites-available/marxen ] || cp "$APP/deploy/nginx-marxen.conf" /etc/nginx/sites-available/marxen
 ln -sf /etc/nginx/sites-available/marxen /etc/nginx/sites-enabled/marxen
 rm -f /etc/nginx/sites-enabled/default
 nginx -t && systemctl reload nginx
+if [ -d /etc/letsencrypt/live/marxengroup.com ] && ! grep -q "listen 443" /etc/nginx/sites-available/marxen; then
+  certbot --nginx -d marxengroup.com -d www.marxengroup.com --reinstall --redirect -n
+fi
 echo "OK. Prima installazione? Esegui: certbot --nginx -d marxengroup.com -d www.marxengroup.com"
