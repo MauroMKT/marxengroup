@@ -64,6 +64,27 @@ export const SECTORS_TEXT = {
 
 export const SECTORS = [
   {
+    slug: 'real-estate',
+    icon: 'Building2',
+    name: { it: 'Real Estate', en: 'Real Estate' },
+    intro: {
+      it: 'Sviluppatori, fondi, agenzie e gestori immobiliari che devono vendere o affittare più in fretta, trovare capitali e costruire con standard certificati.',
+      en: 'Developers, funds, agencies and property managers who need to sell or let faster, raise capital and build to certified standards.',
+    },
+    challenges: [
+      { it: 'Vendere su carta ad acquirenti esteri', en: 'Selling off-plan to foreign buyers' },
+      { it: 'Trovare investitori e partner affidabili', en: 'Finding reliable investors and partners' },
+      { it: 'Requisiti ESG per accedere ai finanziamenti', en: 'ESG requirements to access financing' },
+    ],
+    services: [
+      ['marketing-digital', 'performance-marketing'],
+      ['marketing-digital', 'web-ecommerce-app-development'],
+      ['business-development', 'fundraising'],
+      ['sistemi-integrati-gestione', 'sistema-integrato'],
+    ],
+    cases: ['residenze-batumi-georgia', 'fondo-residenziale-madrid', 'sviluppatore-iso-milano'],
+  },
+  {
     slug: 'retail-ecommerce',
     icon: 'ShoppingBag',
     name: { it: 'Retail ed E-commerce', en: 'Retail and E-commerce' },

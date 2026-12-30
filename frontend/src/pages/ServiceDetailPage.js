@@ -5,6 +5,7 @@ import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
 import { QUIZ_TEXT } from '../data/isoQuiz';
 import { CaseCard } from '../components/CaseCard';
+import { PAGE_TEXT } from '../data/home';
 import { IncludesList, AudienceBlock, MethodSteps, FaqList, ServiceCta, BookingSection } from '../components/service/ServiceExtras';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
@@ -113,8 +114,9 @@ export default function ServiceDetailPage() {
               const SvcIcon = s.icon;
               return (
                 <Reveal key={s.slug} delay={i * 80}>
-                  <div
-                    className="group corner-chrome card-lift h-full bg-navy-800 border border-white/10 p-6 sm:p-8 lg:p-10 relative"
+                  <Link
+                    to={`/services/${macro.slug}/${s.slug}`}
+                    className="group corner-chrome card-lift h-full flex flex-col bg-navy-800 border border-white/10 p-6 sm:p-8 lg:p-10 relative"
                     data-testid={`service-item-${s.slug}`}
                   >
                     <div className="flex items-start justify-between mb-7">
@@ -132,7 +134,10 @@ export default function ServiceDetailPage() {
                       {localized(s.body, locale)}
                     </p>
                     <IncludesList macroSlug={macro.slug} serviceSlug={s.slug} />
-                  </div>
+                    <span className="mt-auto pt-6 inline-flex items-center gap-2 text-sm text-white group-hover:text-chrome-200">
+                      {localized(PAGE_TEXT.learn_more, locale)} <ArrowRight className="w-4 h-4 rtl:rotate-180" />
+                    </span>
+                  </Link>
                 </Reveal>
               );
             })}

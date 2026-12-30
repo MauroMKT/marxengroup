@@ -72,10 +72,10 @@ export function caseStudyArticleSchema({ caseItem, locale, headline, description
   };
 }
 
-export function serviceSchema({ macro, locale, name, description }) {
+export function serviceSchema({ macro, locale, name, description, path }) {
   return {
     '@type': 'Service',
-    '@id': `${urlFor(`/services/${macro.slug}`, locale)}#service`,
+    '@id': `${urlFor(path || `/services/${macro.slug}`, locale)}#service`,
     name,
     description,
     image: macro.image,
@@ -117,6 +117,17 @@ export function breadcrumbSchema({ items, locale }) {
       position: i + 1,
       name: it.name,
       item: urlFor(it.path, locale),
+    })),
+  };
+}
+
+export function faqSchema({ items }) {
+  return {
+    '@type': 'FAQPage',
+    mainEntity: items.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
     })),
   };
 }

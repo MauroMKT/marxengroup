@@ -50,6 +50,17 @@ def build_routes():
     ]
     for s in dict.fromkeys(macro_slugs()):
         routes.append(f"/services/{s}")
+    # Sub-service pages, from serviceDetails.js includes blocks
+    det = (DATA_DIR / "serviceDetails.js").read_text(encoding="utf-8")
+    for block in re.finditer(r"^  '([a-z-]+)': \{\n(.*?)^  \},", det, re.M | re.S):
+        inc = block.group(2).split("includes: {", 1)
+        if len(inc) == 2:
+            for sub in re.findall(r"^      '([a-z0-9-]+)': \[", inc[1], re.M):
+                routes.append(f"/services/{block.group(1)}/{sub}")
+    # Sector pages
+    ext = (DATA_DIR / "extras.js").read_text(encoding="utf-8").split("export const SECTORS = [", 1)[1]
+    for sec in re.findall(r"^    slug: '([a-z-]+)',", ext, re.M):
+        routes.append(f"/sectors/{sec}")
     # Case studies
     case_text = (DATA_DIR / "cases.js").read_text(encoding="utf-8")
     for s in dict.fromkeys(re.findall(r"slug:\s*'([^']+)'", case_text)):
@@ -75,7 +86,7 @@ def priority_for(path):
         return "0.9"
     if path in ("/about", "/contact", "/iso-readiness", "/sectors", "/privacy", "/terms", "/cookies"):
         return "0.7"
-    if path.startswith("/blog/") or path.startswith("/case-studies/") or path.startswith("/services/"):
+    if path.startswith(("/blog/", "/case-studies/", "/services/", "/sectors/")):
         return "0.8"
     return "0.6"
 

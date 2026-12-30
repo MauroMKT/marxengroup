@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, ArrowRight, Check } from 'lucide-react';
+import { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2, ArrowRight, Check } from 'lucide-react';
 import { useI18n } from '../i18n/I18nContext';
 import { localized, getMacroBySlug } from '../data/services';
 import { getCaseBySlug } from '../data/cases';
@@ -10,7 +10,7 @@ import SEOHead from '../components/SEOHead';
 import { PageIntro } from '../components/PageIntro';
 import { CaseCard } from '../components/CaseCard';
 
-const ICONS = { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel };
+const ICONS = { ShoppingBag, Factory, Wheat, Cpu, HardHat, Hotel, Building2 };
 
 const SectorBlock = ({ s, index }) => {
   const { locale } = useI18n();
@@ -25,7 +25,9 @@ const SectorBlock = ({ s, index }) => {
             <span className="w-12 h-12 border border-chrome-200/40 flex items-center justify-center"><Icon className="w-6 h-6 text-chrome-100" strokeWidth={1.4} /></span>
             <span className="font-display italic text-2xl text-chrome-300">{String(index + 1).padStart(2, '0')}</span>
           </div>
-          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white mt-6 leading-tight">{L(s.name)}</h2>
+          <h2 className="font-display text-3xl sm:text-4xl lg:text-5xl text-white mt-6 leading-tight">
+            <Link to={`/sectors/${s.slug}`} className="hover:text-chrome-200 transition-colors" data-testid={`sector-link-${s.slug}`}>{L(s.name)}</Link>
+          </h2>
           <p className="mt-5 text-chrome-100 text-base sm:text-lg leading-relaxed">{L(s.intro)}</p>
         </Reveal>
         <Reveal delay={120} className="lg:col-span-7 grid sm:grid-cols-2 gap-5">
@@ -45,7 +47,7 @@ const SectorBlock = ({ s, index }) => {
                 const item = m?.services.find((x) => x.slug === svc);
                 return item ? (
                   <li key={svc}>
-                    <Link to={`/services/${macro}`} className="flex gap-3 text-sm text-white hover:text-chrome-200 transition-colors" data-testid={`sector-service-${s.slug}-${svc}`}>
+                    <Link to={`/services/${macro}/${svc}`} className="flex gap-3 text-sm text-white hover:text-chrome-200 transition-colors" data-testid={`sector-service-${s.slug}-${svc}`}>
                       <Check className="w-4 h-4 mt-0.5 flex-shrink-0 text-chrome-200" />{L(item.title)}
                     </Link>
                   </li>

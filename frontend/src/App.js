@@ -18,6 +18,8 @@ import ContactPage from './pages/ContactPage';
 import IsoQuizPage from './pages/IsoQuizPage';
 import LegalPage from './pages/LegalPage';
 import SectorsPage from './pages/SectorsPage';
+import SectorDetailPage from './pages/SectorDetailPage';
+import SubServicePage from './pages/SubServicePage';
 import { CookieConsent } from './components/CookieConsent';
 import { SignIn, SignUp } from '@clerk/react';
 import ClerkAuthProvider from './components/auth/ClerkAuthProvider';
@@ -60,6 +62,8 @@ function AppShell() {
         <Route path="/contact" element={<ContactPage />} />
         <Route path="/iso-readiness" element={<IsoQuizPage />} />
         <Route path="/sectors" element={<SectorsPage />} />
+        <Route path="/sectors/:slug" element={<SectorDetailPage />} />
+        <Route path="/services/:slug/:sub" element={<SubServicePage />} />
         <Route path="/admin" element={<AdminPage />} />
         <Route path="/booking/manage/:token" element={<ManageBookingPage />} />
         <Route path="/sign-in/*" element={<AuthShell><SignIn routing="path" path="/sign-in" signUpUrl="/sign-up" withSignUp /></AuthShell>} />

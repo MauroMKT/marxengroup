@@ -490,6 +490,117 @@ export const CASE_STUDIES = [
       { value: '-22%', label: { it: 'emissioni CO2', en: 'CO2 emissions' } },
     ],
   }),
+  cs({
+    slug: 'residenze-batumi-georgia',
+    macro: 'marketing-digital',
+    country: 'GEO',
+    countryLabel: { it: 'Georgia', en: 'Georgia' },
+    city: 'Batumi',
+    year: 2025,
+    sector: { it: 'Real Estate Residenziale', en: 'Residential Real Estate' },
+    client: 'Black Sea Residences',
+    image:
+      'https://images.unsplash.com/photo-1776173097575-7b9a747b7787?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Lancio internazionale di un complesso residenziale sul Mar Nero',
+      en: 'International launch of a residential complex on the Black Sea',
+    },
+    summary: {
+      it: 'Marca, sito in 6 lingue e campagne digitali per vendere appartamenti a investitori di 14 paesi prima della fine dei lavori.',
+      en: 'Brand, 6-language website and digital campaigns to sell apartments to investors from 14 countries before completion.',
+    },
+    challenge: {
+      it: 'Un costruttore locale doveva vendere 180 unità su carta a investitori esteri, senza marchio riconosciuto, con materiali solo in georgiano e contatti gestiti su fogli di calcolo.',
+      en: 'A local developer had to sell 180 off-plan units to foreign investors, with no recognised brand, materials only in Georgian and leads managed in spreadsheets.',
+    },
+    approach: {
+      it: 'Posizionamento e identità del progetto, sito multilingua con tour virtuale e listino in tempo reale, campagne su Google e Meta in 6 mercati, CRM con risposta automatica in 5 minuti e rete di agenzie partner.',
+      en: 'Project positioning and identity, multilingual website with virtual tour and live price list, Google and Meta campaigns in 6 markets, CRM with automatic 5-minute response and a partner agency network.',
+    },
+    outcome: {
+      it: 'Il 72% delle unità venduto prima della consegna, con un costo per contatto qualificato ridotto di oltre la metà.',
+      en: '72% of units sold before handover, with cost per qualified lead cut by more than half.',
+    },
+    kpis: [
+      { value: '72%', label: { it: 'unità vendute su carta', en: 'units sold off-plan' } },
+      { value: '14', label: { it: 'paesi degli acquirenti', en: 'buyer countries' } },
+      { value: '-54%', label: { it: 'costo per contatto', en: 'cost per lead' } },
+    ],
+  }),
+  cs({
+    slug: 'fondo-residenziale-madrid',
+    macro: 'business-development',
+    country: 'ESP',
+    countryLabel: { it: 'Spagna', en: 'Spain' },
+    city: 'Madrid',
+    year: 2024,
+    sector: { it: 'Investimenti Immobiliari', en: 'Real Estate Investment' },
+    client: 'Castellana Living',
+    image:
+      'https://images.pexels.com/photos/24206191/pexels-photo-24206191.jpeg?auto=compress&cs=tinysrgb&w=1600',
+    title: {
+      it: 'Capitali e partner per un programma di affitti residenziali',
+      en: 'Capital and partners for a residential rental programme',
+    },
+    summary: {
+      it: 'Raccolta di capitale e accordi con gestori e costruttori per un portafoglio di appartamenti in affitto a Madrid e Valencia.',
+      en: 'Capital raising and agreements with operators and builders for a portfolio of rental apartments in Madrid and Valencia.',
+    },
+    challenge: {
+      it: 'Un operatore con buoni progetti ma pochi contatti internazionali doveva trovare investitori istituzionali e partner affidabili per costruire e gestire 420 appartamenti.',
+      en: 'An operator with strong projects but few international contacts needed institutional investors and reliable partners to build and manage 420 apartments.',
+    },
+    approach: {
+      it: 'Piano finanziario e materiali per investitori, selezione di 60 fondi e family office in Europa e Stati Uniti, negoziazione con costruttori e gestori, preparazione della due diligence.',
+      en: 'Financial plan and investor materials, shortlist of 60 funds and family offices in Europe and the United States, negotiation with builders and operators, due diligence preparation.',
+    },
+    outcome: {
+      it: 'Capitale raccolto in 9 mesi con due investitori istituzionali e accordi quadro con un costruttore e un gestore nazionale.',
+      en: 'Capital raised in 9 months with two institutional investors and framework agreements with a builder and a national operator.',
+    },
+    kpis: [
+      { value: '€48M', label: { it: 'capitale raccolto', en: 'capital raised' } },
+      { value: '420', label: { it: 'appartamenti in programma', en: 'apartments planned' } },
+      { value: '9', label: { it: 'mesi al closing', en: 'months to closing' } },
+    ],
+  }),
+  cs({
+    slug: 'sviluppatore-iso-milano',
+    macro: 'sistemi-integrati-gestione',
+    country: 'ITA',
+    countryLabel: { it: 'Italia', en: 'Italy' },
+    city: 'Milano',
+    year: 2025,
+    sector: { it: 'Sviluppo Immobiliare', en: 'Property Development' },
+    client: 'Navigli Sviluppo',
+    image:
+      'https://images.unsplash.com/photo-1601074231509-dce351c05199?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
+    title: {
+      it: 'Sistema integrato qualità, ambiente e sicurezza per uno sviluppatore immobiliare',
+      en: 'Integrated quality, environment and safety system for a property developer',
+    },
+    summary: {
+      it: 'Certificazioni ISO 9001, 14001 e 45001 in un unico sistema per accedere a finanziamenti green e a grandi committenti.',
+      en: 'ISO 9001, 14001 and 45001 certifications in a single system to access green financing and major clients.',
+    },
+    challenge: {
+      it: 'Banche e investitori chiedevano prove di qualità, sostenibilità e sicurezza nei cantieri per concedere finanziamenti green, ma l\'azienda non aveva procedure comuni tra i suoi 5 cantieri.',
+      en: 'Banks and investors required proof of quality, sustainability and site safety to grant green financing, but the company had no shared procedures across its 5 sites.',
+    },
+    approach: {
+      it: 'Analisi dei gap sulle tre norme, manuale unico, controllo fornitori e subappaltatori, piano di riduzione di rifiuti ed emissioni di cantiere, formazione del personale e audit combinato.',
+      en: 'Gap analysis on all three standards, single manual, supplier and subcontractor control, site waste and emissions reduction plan, staff training and a combined audit.',
+    },
+    outcome: {
+      it: 'Tre certificazioni ottenute con un solo audit, accesso a una linea di finanziamento green e rifiuti di cantiere avviati a recupero oltre il 90%.',
+      en: 'Three certifications achieved with a single audit, access to a green credit line and over 90% of site waste recovered.',
+    },
+    kpis: [
+      { value: '3', label: { it: 'certificazioni ISO', en: 'ISO certifications' } },
+      { value: '92%', label: { it: 'rifiuti recuperati', en: 'waste recovered' } },
+      { value: '-40%', label: { it: 'infortuni in cantiere', en: 'site injuries' } },
+    ],
+  }),
 ];
 
 export function getCasesByMacro(slug) {
