@@ -6,8 +6,7 @@ import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import { FilterChips } from '../components/FilterChips';
 import { CaseCard } from '../components/CaseCard';
-import { PageHero } from '../components/PageHero';
-import { HOME_TEXT } from '../data/home';
+import { PageIntro } from '../components/PageIntro';
 
 export default function CasesPage() {
   const { t, locale } = useI18n();
@@ -24,19 +23,11 @@ export default function CasesPage() {
   ];
 
   return (
-    <main className="pb-24" data-testid="cases-page">
+    <main className="pt-28 sm:pt-32 pb-24" data-testid="cases-page">
       <SEOHead title={`${t.cases.title}${t.meta.suffix}`} description={t.cases.subtitle} />
-      <PageHero
-        image="https://images.unsplash.com/photo-1539037116277-4db20889f2d4?crop=entropy&cs=srgb&fm=jpg&q=80&w=1920"
-        eyebrow={t.cases.eyebrow}
-        title={t.cases.title}
-        subtitle={t.cases.subtitle}
-        actions={[{ href: '#cases-list', label: localized(HOME_TEXT.cases_all, locale) }, { to: '/services#book-call', label: t.cta.contact }]}
-        tall={false}
-        testid="cases-hero"
-      />
+      <PageIntro eyebrow={t.cases.eyebrow} title={t.cases.title} subtitle={t.cases.subtitle} />
 
-      <section id="cases-list" className="container-prose mt-14 sm:mt-20 scroll-mt-28">
+      <section className="container-prose mt-10 sm:mt-14">
         <FilterChips items={filters} active={filter} onChange={setFilter} testidPrefix="cases" />
       </section>
 
