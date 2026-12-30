@@ -43,6 +43,9 @@ def build_routes():
         "/about",
         "/contact",
         "/iso-readiness",
+        "/privacy",
+        "/terms",
+        "/cookies",
     ]
     for s in dict.fromkeys(macro_slugs()):
         routes.append(f"/services/{s}")
@@ -69,7 +72,7 @@ def priority_for(path):
         return "1.0"
     if path in ("/services", "/case-studies", "/blog"):
         return "0.9"
-    if path in ("/about", "/contact", "/iso-readiness"):
+    if path in ("/about", "/contact", "/iso-readiness", "/privacy", "/terms", "/cookies"):
         return "0.7"
     if path.startswith("/blog/") or path.startswith("/case-studies/") or path.startswith("/services/"):
         return "0.8"

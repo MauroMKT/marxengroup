@@ -202,7 +202,7 @@ export const CASE_STUDIES = [
     sector: { it: 'Agrifood Export', en: 'Agrifood Export' },
     client: 'Pampa Foods',
     image:
-      'https://images.unsplash.com/photo-1592595896616-c37162298647?auto=format&fit=crop&w=1600&q=85',
+      'https://images.unsplash.com/photo-1665254369274-4b459f3ce48c?crop=entropy&cs=srgb&fm=jpg&q=85&w=1600',
     title: {
       it: 'Espansione di un brand agrifood argentino in Europa',
       en: 'European expansion for an Argentine agrifood brand',

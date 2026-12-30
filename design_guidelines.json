@@ -1,12 +1,24 @@
 {
   "theme": "dark",
   "archetype": "5 (Jewel & Luxury)",
+  "app_type": "marketing_site",
+  "multilingual": {
+    "supported_languages": ["it", "en", "es", "fr", "de", "ru", "zh", "ar", "pt"],
+    "rtl_languages": ["ar"],
+    "cjk_languages": ["zh"],
+    "typography_rules": {
+      "ar": "Font Tajawal/Cairo/Noto Naskh Arabic; letter-spacing must be 0 (no negative tracking which breaks Arabic ligature joining)",
+      "zh": "Font Noto Serif SC/Source Han Serif SC/PingFang SC; letter-spacing must be 0",
+      "ru": "Playfair Display with Cyrillic support, tracking -0.01em"
+    }
+  },
   "colors": {
     "background": {
-      "primary": "#0A1F44",
+      "primary": "#050D1F",
       "secondary": "#081630",
+      "navy_card": "#0A1F44",
       "surface": "#122854",
-      "glass": "rgba(255, 255, 255, 0.03)"
+      "glass": "rgba(255, 255, 255, 0.04)"
     },
     "text": {
       "primary": "#FFFFFF",
@@ -16,43 +28,100 @@
     },
     "border": {
       "subtle": "rgba(255, 255, 255, 0.1)",
-      "strong": "rgba(192, 192, 192, 0.4)"
+      "medium": "rgba(255, 255, 255, 0.2)",
+      "strong": "rgba(192, 192, 192, 0.4)",
+      "chrome_accent": "rgba(192, 192, 192, 0.7)"
     },
     "brand": {
-      "navy": "#0B1E3F",
+      "navy_dark": "#050D1F",
+      "navy_deep": "#081630",
+      "navy_primary": "#0A1F44",
+      "navy_accent": "#122854",
       "silver": "#C0C0C0",
       "chrome_gradient": "linear-gradient(135deg, #FFFFFF 0%, #C0C0C0 50%, #8A8D91 100%)"
     }
   },
   "typography": {
     "fonts": {
-      "heading": "Playfair Display, serif",
-      "body": "Manrope, sans-serif"
+      "heading": "Playfair Display, Georgia, serif",
+      "body": "Manrope, system-ui, sans-serif"
     },
     "scales": {
-      "h1": "text-5xl md:text-6xl tracking-tighter leading-tight",
-      "h2": "text-4xl md:text-5xl tracking-tight leading-tight",
-      "h3": "text-2xl md:text-3xl tracking-tight",
-      "body_lg": "text-lg leading-relaxed",
-      "body": "text-base leading-relaxed"
+      "h1": "text-4xl sm:text-5xl lg:text-6xl tracking-tight leading-tight",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl tracking-tight leading-snug",
+      "h3": "text-xl sm:text-2xl tracking-tight",
+      "h4": "text-lg sm:text-xl",
+      "body_lg": "text-base sm:text-lg leading-relaxed",
+      "body": "text-sm sm:text-base leading-relaxed",
+      "eyebrow": "text-xs tracking-[0.2em] sm:tracking-[0.28em] uppercase font-semibold text-chrome-200"
+    },
+    "mobile_readability_rules": [
+      "Avoid large tracking (tracking-[0.36em]) on mobile headers and badges; cap at tracking-[0.18em] on screens under 640px to prevent word-wrapping bugs.",
+      "Never use uppercase tracking on multi-line body text or long descriptions.",
+      "Headings on mobile must scale down gracefully: H1 clamp(2.2rem, 6vw, 4rem), H2 text-2xl sm:text-3xl lg:text-4xl."
+    ]
+  },
+  "layout_solutions": {
+    "case_studies_page": {
+      "problem_resolved": "Eliminated messy alternating col-spans (7/5/4/4/4/12) that broke vertical alignment and looked distorted on mobile viewports.",
+      "grid_pattern": "Strict responsive uniform grid: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'.",
+      "featured_hero_pattern": "Optional first item hero: 'col-span-full' ONLY if deliberately highlighted, with clean 2-column layout (image 55%, content 45% on desktop; stacked on mobile). All subsequent items must be equal-height 3-column cards.",
+      "card_structure": "Uniform aspect ratio for imagery ('aspect-[16/10]' or 'h-56 w-full object-cover'), flex flex-col justify-between h-full bg-[#081630] border border-white/10 p-6 sm:p-8 hover:border-[#C0C0C0]/50 transition-all duration-300.",
+      "filter_bar": "Mobile-first horizontal scroll chip container: 'flex items-center gap-2 overflow-x-auto no-scrollbar py-2 px-1 -mx-2 sm:mx-0 sm:flex-wrap sm:justify-start'."
+    },
+    "blog_page": {
+      "problem_resolved": "Eliminated fragile 12-col row with date|text|image|arrow that collapsed into unreadable narrow columns on phones.",
+      "grid_pattern": "Uniform editorial cards grid: 'grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'.",
+      "card_structure": "Each article is an equal-height card: top image with clean 'aspect-[16/10] overflow-hidden', meta row with category chip + date + readMinutes, H3 title line-clamp-2, excerpt line-clamp-3, bottom action link with arrow icon. Container uses 'flex flex-col justify-between h-full bg-[#081630] border border-white/10 p-6 sm:p-7 hover:border-chrome-200/50 transition-all'.",
+      "filter_bar": "Horizontal scrollable chips on mobile with active state 'bg-white text-[#0A1F44] font-semibold' vs inactive 'bg-white/5 text-white/80 border border-white/10 hover:bg-white/10'."
+    },
+    "service_detail_page": {
+      "new_sections_architecture": [
+        {
+          "section": "Target Audience ('A chi si rivolge' / 'For Whom')",
+          "layout": "High-contrast editorial callout with 1px chrome border, 'bg-[#081630]/80 border-l-4 border-l-[#C0C0C0] p-6 sm:p-10 my-10', split into audience badge, pain points, and strategic fit."
+        },
+        {
+          "section": "Sub-Services with 'What is Included' ('Cosa include')",
+          "layout": "2 or 3-column uniform grid ('grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6'). Each card lists 3 concrete bullet points with custom silver check/diamond icons: 'space-y-3 mt-4 text-sm text-white/80'."
+        },
+        {
+          "section": "4-Step Implementation Process ('Metodo in 4 Fasi')",
+          "layout": "Linear progression timeline: 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6'. Each step has large numeral ('01', '02', '03', '04' in Playfair Display), bold phase title, timeframe, and deliverables."
+        },
+        {
+          "section": "FAQ Accordion",
+          "layout": "Shadcn accordion styled for Marxen dark chrome theme: 'border-b border-white/10 py-4 text-left font-medium text-white hover:text-[#C0C0C0]' with smooth collapse and accessible aria attributes."
+        }
+      ]
+    },
+    "legal_pages": {
+      "layout": "Desktop split layout: 'grid grid-cols-1 lg:grid-cols-12 gap-12'.",
+      "sticky_toc": "Sticky Table of Contents on 'lg:col-span-4 lg:sticky lg:top-28 h-fit bg-[#081630] border border-white/10 p-6', highlighting active section on scroll.",
+      "content_body": "Main document text on 'lg:col-span-8 space-y-10 prose prose-invert max-w-none text-white/80 text-base leading-relaxed', with anchor IDs matching TOC items."
     }
   },
-  "layout": {
-    "spacing": "Generous spacing philosophy (p-12 to p-24 for sections)",
-    "container": "max-w-7xl mx-auto px-6",
-    "grid": "Bento Grid Protocol Mode A (Tetris Grid) for Marketing/Case Studies. Wide gaps (gap-8 to gap-12)."
-  },
   "components": {
+    "header": {
+      "style": "fixed top-0 w-full z-50 bg-[#050D1F]/85 backdrop-blur-xl border-b border-white/10 h-20 transition-all",
+      "mobile_nav": "Full-screen or high-contrast drawer with 'bg-[#081630] text-white border-b border-white/15 p-6' ensuring readability across all 9 languages.",
+      "language_selector": "Glassmorphism popover/dropdown 'bg-[#081630] border border-white/20 shadow-2xl p-2 rounded-none z-50' with flags or 2-letter codes, fully supporting RTL alignment."
+    },
     "buttons": {
-      "primary": "bg-white text-[#0B1E3F] rounded-none px-8 py-4 font-semibold hover:bg-[#C0C0C0] transition-colors",
-      "secondary": "bg-transparent border border-white/20 text-white rounded-none px-8 py-4 hover:bg-white/5 backdrop-blur-md transition-all"
+      "primary": "inline-flex items-center justify-center gap-2 bg-white text-[#0A1F44] rounded-none px-6 sm:px-8 py-3.5 sm:py-4 font-bold text-xs sm:text-sm uppercase tracking-wider hover:bg-[#C0C0C0] transition-colors duration-200 border border-white shadow-lg",
+      "secondary": "inline-flex items-center justify-center gap-2 bg-transparent border border-white/30 text-white rounded-none px-6 sm:px-8 py-3.5 sm:py-4 font-semibold text-xs sm:text-sm uppercase tracking-wider hover:bg-white/10 hover:border-white/70 transition-all duration-200 backdrop-blur-md"
+    },
+    "filter_chip": {
+      "active": "px-4 py-2 bg-white text-[#0A1F44] text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-all border border-white",
+      "inactive": "px-4 py-2 bg-white/5 text-white/80 text-xs font-semibold uppercase tracking-wider whitespace-nowrap hover:bg-white/10 hover:text-white transition-all border border-white/10"
     },
     "cards": {
-      "glass": "bg-white/5 backdrop-blur-xl border border-white/10 rounded-none p-8 shadow-[0_8px_32px_rgba(0,0,0,0.2)]",
-      "solid": "bg-[#081630] border border-white/10 rounded-none p-8 hover:-translate-y-1 transition-transform"
+      "case_card": "group flex flex-col justify-between h-full bg-[#081630] border border-white/10 rounded-none overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#C0C0C0]/60 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]",
+      "blog_card": "group flex flex-col justify-between h-full bg-[#081630] border border-white/10 rounded-none overflow-hidden transition-all duration-300 hover:-translate-y-1 hover:border-[#C0C0C0]/60 hover:shadow-[0_20px_40px_rgba(0,0,0,0.5)]",
+      "service_detail_card": "bg-[#081630] border border-white/10 p-6 sm:p-8 hover:border-[#C0C0C0]/40 transition-colors duration-300"
     },
-    "header": {
-      "style": "fixed w-full z-50 bg-[#0A1F44]/80 backdrop-blur-xl border-b border-white/10"
+    "footer": {
+      "style": "bg-[#050D1F] border-t border-white/10 pt-16 pb-12 text-white/70 text-sm"
     }
   },
   "media": {
@@ -81,16 +150,21 @@
     }
   },
   "instructions_to_main_agent": [
-    "Build the UI strictly using React (.js files, NOT .tsx) and Tailwind CSS with Shadcn components where necessary.",
-    "Brand colors are deep navy (#0A1F44) and metallic silver. Never use purple or teal gradients. Backgrounds should be primarily #0A1F44 or #081630.",
-    "Implement the 'Crystal Glass' variant for the sticky multilingual header (bg-[#0A1F44]/80, backdrop-blur-xl, border-b border-white/10).",
-    "Typography MUST NOT use Inter or Roboto. Use 'Playfair Display' for high-end headings and 'Manrope' for body/UI text.",
-    "Every key interaction element (buttons, form inputs, language switcher) MUST include a 'data-testid' attribute (e.g., data-testid='language-switcher-button').",
-    "Hero section must overlay text on the provided abstract_growth or global_network images using bg-black/40 or bg-[#0A1F44]/40 overlay so text is readable.",
-    "Implement the language translation system. The prompt requires English, Italian, Spanish, French, German, Russian, Chinese, Arabic, Portuguese. Make sure the dropdown is beautifully styled with glassmorphism.",
-    "Layouts should be spacious (p-12, p-16, p-24) to create a premium, editorial feel.",
-    "For case studies, implement a Bento Grid layout. The 15 case studies (5 per category) should use the provided city skylines.",
-    "Forms must use Shadcn components customized to match the brand (no Vercel look). Input backgrounds should be bg-white/5 with border-white/20.",
-    "Animations: Use framer-motion for smooth entrance transitions, staggering lists, and subtle hover lifts (-translate-y-1). Avoid bouncy or overly fast animations; keep it cinematic and smooth."
+    "REVISE CASES PAGE: Replace the uneven bento grid (col-spans 7/5/4/4/4/12) with a uniform 3-column card grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) with identical card aspect ratios and heights so cards are no longer 'disordinate o di misure diverse'.",
+    "REVISE BLOG LIST PAGE: Discard the 12-col horizontal row layout. Implement a modern editorial 3-column card grid (grid-cols-1 md:grid-cols-2 lg:grid-cols-3) with top image (aspect-[16/10]), category badge, reading time, date, clamp-2 title, clamp-3 excerpt, and view article arrow link.",
+    "FILTER INTERACTION ON MOBILE: Ensure both Case Studies and Blog pages use horizontal scrollable filter chips with 'flex gap-2 overflow-x-auto no-scrollbar' so filters never wrap awkwardly or push content down on small screens.",
+    "EXPAND ALL SERVICE DETAIL PAGES: Provide rich, clear sections: (1) 'For Whom / A chi si rivolge' target audience block; (2) Detailed sub-services grid with 'What is Included' 3 bullet checklist items; (3) 4-step execution methodology (01 Diagnosi, 02 Strategia, 03 Implementazione, 04 Ottimizzazione); (4) FAQ accordion using accessible disclosure states.",
+    "MOBILE READABILITY FIXES: Reduce excessive letter-spacing on small viewports (max tracking-[0.18em] on mobile), ensure H1 scales down via clamp or responsive steps (text-3xl sm:text-5xl lg:text-6xl), and prevent text overflow in all 9 supported languages.",
+    "LEGAL PAGES IMPLEMENTATION: Build Privacy, Terms, and Cookies pages with a sticky Table of Contents on desktop (lg:col-span-4 lg:sticky lg:top-28) and structured prose (lg:col-span-8) with direct jump anchors.",
+    "MAINTAIN RTL COMPLIANCE: Ensure text alignments, margins, and directional chevron arrows correctly adapt when lang='ar' or dir='rtl' is active.",
+    "MANDATORY TESTING ATTRIBUTE: Every button, link, filter chip, FAQ accordion trigger, and form input MUST carry a data-testid attribute (e.g. data-testid='case-filter-all', data-testid='blog-card-link-1')."
+  ],
+  "UNIVERSAL_GUIDELINES_FOR_MAIN_AGENT": [
+    "You tend to converge toward generic outputs; avoid AI slop by strictly using the Marxen high-contrast Navy (#050D1F, #081630, #0A1F44) and metallic Silver (#C0C0C0) luxury palette.",
+    "NEVER use full transparency on sticky headers, dropdown menus, or modals over page content. Always use high opacity glassmorphism (bg-[#050D1F]/85 backdrop-blur-xl).",
+    "Ensure all cards have internal padding (p-6 to p-8) and equal height (h-full flex flex-col justify-between).",
+    "Do NOT apply universal transitions like 'transition: all'. Apply targeted transitions for opacity, transform, background-color, and border-color.",
+    "Never use generic AI emojis for icons; use sharp Lucide icons or inline SVG metallic marks.",
+    "All .js files must use pure React and Tailwind CSS without TypeScript annotations."
   ]
 }

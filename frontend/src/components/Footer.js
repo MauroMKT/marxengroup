@@ -100,9 +100,9 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mt-8 text-xs text-chrome-300">
           <p>© {year} Marxen Group. {t.footer.rights}</p>
           <div className="flex flex-wrap gap-6">
-            <a href="#" className="hover:text-white">{t.footer.privacy}</a>
-            <a href="#" className="hover:text-white">{t.footer.terms}</a>
-            <a href="#" className="hover:text-white">{t.footer.cookies}</a>
+            <Link to="/privacy" className="hover:text-white" data-testid="footer-privacy">{t.footer.privacy}</Link>
+            <Link to="/terms" className="hover:text-white" data-testid="footer-terms">{t.footer.terms}</Link>
+            <Link to="/cookies" className="hover:text-white" data-testid="footer-cookies">{t.footer.cookies}</Link>
           </div>
         </div>
       </div>

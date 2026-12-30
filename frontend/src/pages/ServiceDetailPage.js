@@ -4,10 +4,12 @@ import { useI18n } from '../i18n/I18nContext';
 import { getMacroBySlug, localized } from '../data/services';
 import { getCasesByMacro } from '../data/cases';
 import { QUIZ_TEXT } from '../data/isoQuiz';
+import { CaseCard } from '../components/CaseCard';
+import { IncludesList, AudienceBlock, MethodSteps, FaqList, ServiceCta } from '../components/service/ServiceExtras';
 import Reveal from '../components/Reveal';
 import SEOHead from '../components/SEOHead';
 import { serviceSchema, breadcrumbSchema } from '../lib/jsonld';
-import { ArrowLeft, ArrowRight, MapPin } from 'lucide-react';
+import { ArrowLeft, ArrowRight } from 'lucide-react';
 
 export default function ServiceDetailPage() {
   const { slug } = useParams();
@@ -84,6 +86,8 @@ export default function ServiceDetailPage() {
         </div>
       </section>
 
+      <AudienceBlock macroSlug={macro.slug} />
+
       {/* SERVICE LIST */}
       <section className="relative mt-24 lg:mt-32">
         <div className="container-prose">
@@ -110,7 +114,7 @@ export default function ServiceDetailPage() {
               return (
                 <Reveal key={s.slug} delay={i * 80}>
                   <div
-                    className="group corner-chrome card-lift h-full bg-navy-800 border border-white/10 p-8 lg:p-10 relative"
+                    className="group corner-chrome card-lift h-full bg-navy-800 border border-white/10 p-6 sm:p-8 lg:p-10 relative"
                     data-testid={`service-item-${s.slug}`}
                   >
                     <div className="flex items-start justify-between mb-7">
@@ -127,6 +131,7 @@ export default function ServiceDetailPage() {
                     <p className="text-chrome-100 leading-relaxed">
                       {localized(s.body, locale)}
                     </p>
+                    <IncludesList macroSlug={macro.slug} serviceSlug={s.slug} />
                   </div>
                 </Reveal>
               );
@@ -134,6 +139,8 @@ export default function ServiceDetailPage() {
           </div>
         </div>
       </section>
+
+      <MethodSteps />
 
       {/* TECH STACK — only on marketing-digital */}
       {macro.slug === 'marketing-digital' && (
@@ -279,31 +286,10 @@ export default function ServiceDetailPage() {
               </h2>
             </Reveal>
 
-            <div className="grid md:grid-cols-3 gap-6">
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5 lg:gap-7">
               {cases.map((c, i) => (
-                <Reveal key={c.slug} delay={i * 120}>
-                  <Link
-                    to={`/case-studies/${c.slug}`}
-                    className="group block relative overflow-hidden bg-navy-800 border border-white/10 hover:border-white/30 transition-colors h-full"
-                    data-testid={`related-case-${c.slug}`}
-                  >
-                    <div className="aspect-[4/3] overflow-hidden">
-                      <img
-                        src={c.image}
-                        alt=""
-                        loading="lazy"
-                        className="w-full h-full object-cover transition-transform duration-[1200ms] group-hover:scale-110"
-                      />
-                    </div>
-                    <div className="p-6">
-                      <div className="text-chrome-200 text-xs uppercase tracking-[0.28em] flex items-center gap-2 mb-3">
-                        <MapPin className="w-3 h-3" /> {c.city}, {localized(c.countryLabel, locale)}
-                      </div>
-                      <h3 className="font-display text-xl text-white leading-tight">
-                        {localized(c.title, locale)}
-                      </h3>
-                    </div>
-                  </Link>
+                <Reveal key={c.slug} delay={i * 100} className="h-full">
+                  <CaseCard c={c} testid={`related-case-${c.slug}`} />
                 </Reveal>
               ))}
             </div>
@@ -319,29 +305,8 @@ export default function ServiceDetailPage() {
         </section>
       )}
 
-      {/* CTA */}
-      <section className="relative mt-28 lg:mt-36">
-        <div className="container-prose">
-          <div className="border border-white/10 p-10 md:p-16 bg-navy-900 relative overflow-hidden">
-            <div className="absolute inset-0 grain pointer-events-none" />
-            <Reveal>
-              <h2 className="font-display text-3xl md:text-4xl lg:text-5xl text-white leading-tight max-w-3xl">
-                {t.contact.title_a}{' '}
-                <span className="text-chrome italic">{t.contact.title_b}</span>
-              </h2>
-            </Reveal>
-            <Reveal delay={150}>
-              <Link
-                to={`/contact?interest=${macro.slug}`}
-                className="mt-8 inline-flex btn-primary"
-                data-testid="service-detail-contact-cta"
-              >
-                {t.cta.contact} <ArrowRight className="w-4 h-4" />
-              </Link>
-            </Reveal>
-          </div>
-        </div>
-      </section>
+      <FaqList macroSlug={macro.slug} />
+      <ServiceCta macroSlug={macro.slug} />
     </main>
   );
 }
